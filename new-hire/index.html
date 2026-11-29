@@ -154,6 +154,29 @@ body[data-role=sales] [data-role=recruit],body[data-role=recruit] [data-role=sal
 .osub{display:flex;flex-direction:column;gap:6px;border-left:2px solid #dbe5ee;margin-left:10px;padding-left:10px}
 .osub i{font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-top:4px}
 @media(max-width:900px){.obr{grid-template-columns:1fr;border-top:0;padding-top:0}.ocol:before{display:none}.otop:after{display:none}.otop{padding-bottom:12px}}
+.mkts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}.mkts span{font-weight:800;font-size:14.5px;border-radius:999px;padding:9px 16px;background:var(--soft);border:1px solid #d6e9f7;color:var(--navy)}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0}
+.sg{border:1px solid var(--line);border-radius:22px;padding:18px 20px;background:#fff}
+.sg.hl{border:2px solid var(--orange);box-shadow:0 16px 34px rgba(249,92,21,.12)}
+.sgh{margin-bottom:10px}.sgh .tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:5px 10px;background:var(--soft);color:var(--blue)}
+.sg.hl .sgh .tag{background:#fff0e8;color:#d4490c}.sgh b{display:block;font-size:20px;font-weight:900;letter-spacing:-.02em;margin-top:8px}
+.sg ul{margin:0;padding:0;list-style:none}.sg li{position:relative;padding-left:16px;margin:9px 0;font-size:14.5px;color:#3b4f63;line-height:1.5}.sg li:before{content:"";position:absolute;left:2px;top:9px;width:6px;height:6px;border-radius:50%;background:var(--sky)}
+.sg.hl li:before{background:var(--orange)}.sg li b{color:var(--ink)}
+@media(max-width:1100px){.seg{grid-template-columns:1fr}}@media(max-width:600px){.rhythm{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tmap{margin:12px 0 18px}.tmap img{display:block;width:100%;height:auto;border-radius:20px;box-shadow:0 18px 40px rgba(7,41,66,.18)}.tmap figcaption{font-size:13.5px;color:var(--mut);margin-top:8px;text-align:center}
+.rhythm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.rhythm div{position:relative;border-radius:18px;padding:14px 16px;background:#fff;border:1px solid var(--line);border-top:4px solid var(--blue)}
+.rhythm div:nth-child(5){border-top-color:var(--orange)}.rhythm div:nth-child(6){border-top-color:var(--navy);background:linear-gradient(180deg,#f6f9fc,#fff)}
+.rhythm b{display:block;font-size:16px;font-weight:900;color:var(--navy);letter-spacing:-.01em}.rhythm span{display:block;margin-top:4px;font-size:13.5px;color:var(--mut);line-height:1.4}
+.pb{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px;margin:12px 0}
+.pb div{border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:0 16px 16px 0;padding:14px 16px;background:#fff}
+.pb b{display:block;margin-bottom:6px;font-size:15.5px}.pb p{margin:0;font-size:14.5px;color:#3b4f63}
+.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin:14px 0}
+.levels div{border-radius:20px;padding:16px 18px;background:#fff;border:1px solid var(--line)}
+.levels div:nth-child(2){border-color:#bfe6fa;background:#f2fafe}.levels div:nth-child(3){border-color:transparent;background:linear-gradient(135deg,var(--navy),#0f4a72);color:#fff}
+.levels span{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}.levels div:nth-child(3) span{color:var(--sky)}
+.levels b{display:block;margin:6px 0 4px;font-size:16px;font-weight:900}.levels p{margin:0;font-size:14px;opacity:.85}
+tr.grp td{background:var(--soft)!important;font-weight:800;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--navy)}
 footer{text-align:center;color:#7a8a9a;font-size:13px;padding:0 20px 50px}
 @media(max-width:900px){html{scroll-padding-top:70px}.layout{grid-template-columns:minmax(0,1fr);padding:18px 14px 40px}
  nav.toc{position:sticky;top:0;z-index:5;display:flex;overflow-x:auto;gap:4px;padding:8px;border-radius:0 0 18px 18px;margin:0 -14px;scrollbar-width:none}nav.toc::-webkit-scrollbar{display:none}
@@ -293,16 +316,32 @@ footer{text-align:center;color:#7a8a9a;font-size:13px;padding:0 20px 50px}
  </div>
 
  <h3>1. Know where you&rsquo;re hunting</h3>
- <div class="grid">
-  <div class="card b"><h4>North New Jersey</h4></div><div class="card b"><h4>Central New Jersey</h4></div><div class="card b"><h4>New York City</h4></div>
-  <div class="card b"><h4>Fairfield County, CT</h4></div><div class="card b"><h4>Westchester</h4></div>
+ <figure class="tmap"><img src="territory-core.jpg" alt="Northeast core territory map: North NJ, Central NJ, NYC, Westchester &amp; Rockland, and Fairfield County" loading="lazy"><figcaption>Our core territory: North NJ, Central NJ, New York City, Westchester and Fairfield County.</figcaption></figure>
+ <p>Most of your list should be small and mid-market companies, with only one or two large enterprises. Each size buys differently, so know what you&rsquo;re walking into.</p>
+ <div class="seg">
+  <div class="sg"><div class="sgh"><span class="tag">Small business</span><b>50&ndash;249 employees</b></div>
+   <ul>
+    <li><b>Project-driven.</b> Needs come in bursts around a project, a system change or growth, not steady volume.</li>
+    <li><b>Fewer layers.</b> You often talk straight to the person who decides, sometimes the owner or the one IT leader.</li>
+    <li><b>Easier contracts.</b> Simpler paperwork and faster, more flexible negotiations.</li>
+    <li><b>Long-term value.</b> A healthy way to build relationships over time. People leave and move to mid-market and enterprise companies, and they bring you with them.</li>
+   </ul></div>
+  <div class="sg hl"><div class="sgh"><span class="tag">Mid-market &middot; your core</span><b>250&ndash;2,499 employees</b></div>
+   <ul>
+    <li><b>Real, ongoing tech needs</b> across several teams, with budget to bring in help.</li>
+    <li><b>Reachable decision-makers.</b> Directors own the work and can say yes without a long chain of approvals.</li>
+    <li><b>Room to grow.</b> One contractor can turn into several teams, a permanent leader, a project and more.</li>
+    <li><b>Where most of your 20 should come from.</b></li>
+   </ul></div>
+  <div class="sg"><div class="sgh"><span class="tag">Enterprise &middot; only 1 or 2</span><b>2,500+ employees</b></div>
+   <ul>
+    <li><b>Often procurement, VMS or MSP driven.</b> Staffing runs through a vendor list, a vendor management system or a managed service provider. Learn how they buy before you invest time.</li>
+    <li><b>Your sweet spot is one layer down.</b> Skip procurement and the CIO at first; go to the directors and senior managers who own the work inside a business unit.</li>
+    <li><b>Slower and more layered.</b> More stakeholders, longer cycles, more formal contracts.</li>
+    <li><b>Worth it when you&rsquo;re in.</b> Once you have a contract and a champion, the volume can be big.</li>
+   </ul></div>
  </div>
- <div class="grid">
-  <div class="card o"><span class="tag">Most of your list</span><h4>Small and mid-market</h4><p>50 to 2,499 employees. Real tech needs, and you can reach the person who decides.</p></div>
-  <div class="card"><span class="tag">Only 1 or 2</span><h4>Large enterprises</h4><p>2,500+ employees. They buy much more slowly and very differently.</p></div>
-  <div class="card t"><span class="tag">Be patient</span><h4>Every account opens on its own clock</h4><p>Some open in two months, some take two-plus years.</p></div>
- </div>
-
+ <div class="note"><b>Be patient.</b> Every account opens on its own clock: some open in two months, some take two-plus years.</div>
  <h3>2. Pick your 20 with three questions, in order</h3>
  <ol class="steps">
   <li><b>Do they use agencies, or do we have a contract with them?</b>A company that already brings in outside help can say yes. Check our placement history and contract list, ask your recruiters, look for job posts that mention contractors, and search LinkedIn for contractors there.</li>
@@ -384,7 +423,7 @@ footer{text-align:center;color:#7a8a9a;font-size:13px;padding:0 20px 50px}
  <p>The opening burst helps them learn your name. Then settle into a steady rhythm that never goes quiet.</p>
  <div class="rhythm">
   <div><b>Day 1</b><span>LinkedIn + email + voicemail</span></div><div><b>Day 4</b><span>Second touch</span></div><div><b>Day 7</b><span>Third touch</span></div>
-  <div><b>Day 14</b><span>Fourth touch</span></div><div><b>Every 2 weeks</b><span>Until they reply</span></div><div><b>Every 21&ndash;30 days</b><span>Once you&rsquo;re talking, paced by priority</span></div>
+  <div><b>Day 14</b><span>Fourth touch</span></div><div><b>Every 2 weeks</b><span>Until they reply</span></div><div><b>Every 21&ndash;30 days</b><span>Once they&rsquo;re a core target account, they hear from you every 21&ndash;30 days</span></div>
  </div>
  <h3>Keep following up: it takes 7&ndash;12 touches</h3>
  <div class="funnel"><div><b>7&ndash;12</b><span>touches before most people respond</span></div><div><b>2 weeks</b><span>between follow-ups until they respond</span></div><div><b>3&ndash;6 months</b><span>is what 7&ndash;12 touches takes. Don&rsquo;t quit early.</span></div></div>
