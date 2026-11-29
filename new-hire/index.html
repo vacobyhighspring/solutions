@@ -140,6 +140,20 @@ body[data-role=sales] [data-role=recruit],body[data-role=recruit] [data-role=sal
 .rc:nth-child(even) .ic{background:linear-gradient(135deg,var(--orange),var(--orange2));color:#fff}
 .rc h4{margin:0 0 8px;font-size:17px;font-weight:900;letter-spacing:-.01em}
 .rc ul{margin:0;padding:0;list-style:none}.rc li{position:relative;padding-left:16px;margin:5px 0;font-size:14.5px;color:#3b4f63}.rc li:before{content:"";position:absolute;left:2px;top:9px;width:6px;height:6px;border-radius:50%;background:var(--sky)}
+.org{margin:16px 0 4px}
+.otop{display:flex;justify-content:center;position:relative;padding-bottom:22px}
+.otop:after{content:"";position:absolute;bottom:0;left:50%;width:2px;height:22px;background:#cdd9e5}
+.obr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;position:relative;padding-top:22px;border-top:2px solid #cdd9e5}
+.ocol{position:relative;display:flex;flex-direction:column;gap:8px;background:#f7fafd;border:1px solid var(--line);border-radius:20px;padding:12px}
+.ocol:before{content:"";position:absolute;top:-24px;left:50%;width:2px;height:22px;background:#cdd9e5}
+.ohd{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);text-align:center;padding:2px 0 4px}
+.op{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;text-align:center}
+.op b{display:block;font-size:14.5px;font-weight:800;line-height:1.25}.op span{display:block;font-size:12px;color:var(--mut);line-height:1.35;margin-top:2px}
+.op.lead{background:linear-gradient(135deg,var(--navy),#0f4a72);border-color:transparent;color:#fff}.op.lead span{color:#a9c4d8}
+.otop .op{min-width:240px;box-shadow:0 12px 28px rgba(7,41,66,.18)}
+.osub{display:flex;flex-direction:column;gap:6px;border-left:2px solid #dbe5ee;margin-left:10px;padding-left:10px}
+.osub i{font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-top:4px}
+@media(max-width:900px){.obr{grid-template-columns:1fr;border-top:0;padding-top:0}.ocol:before{display:none}.otop:after{display:none}.otop{padding-bottom:12px}}
 footer{text-align:center;color:#7a8a9a;font-size:13px;padding:0 20px 50px}
 @media(max-width:900px){html{scroll-padding-top:70px}.layout{grid-template-columns:minmax(0,1fr);padding:18px 14px 40px}
  nav.toc{position:sticky;top:0;z-index:5;display:flex;overflow-x:auto;gap:4px;padding:8px;border-radius:0 0 18px 18px;margin:0 -14px;scrollbar-width:none}nav.toc::-webkit-scrollbar{display:none}
@@ -226,26 +240,18 @@ footer{text-align:center;color:#7a8a9a;font-size:13px;padding:0 20px 50px}
   <div class="rc"><span class="ic">&#9638;</span><h4>Enterprise Applications</h4><ul><li>ERP: NetSuite, D365, SAP, Oracle, Workday</li><li>Salesforce and ServiceNow specialists</li><li>Business systems analysts</li><li>Application support</li></ul></div>
   <div class="rc"><span class="ic">&#9733;</span><h4>Leadership &amp; Delivery</h4><ul><li>CIOs, CTOs and IT directors</li><li>Project and program managers</li><li>Business analysts</li><li>Transformation and interim leaders</li></ul></div>
  </div>
- <h3>Your team: who to ask</h3>
- <div class="tw"><table><tr><th>If you need help with&hellip;</th><th>Ask</th></tr>
-  <tr><td>Priorities, sales strategy, anything</td><td><b>Jeremy Darron</b>, Managing Partner</td></tr>
-  <tr><td>Client development</td><td><b>Liz Jaskiewicz</b>, VP Business Development, and her Client Solutions team (<b>Damian Smith</b>, <b>Matt Barbour</b>)</td></tr>
-  <tr><td>How recruiting works</td><td><b>Melissa Schneider</b>, Recruiting Director</td></tr>
-  <tr><td>Infrastructure candidates</td><td><b>Melanie Berry</b> or <b>Katrina Hoffman</b></td></tr>
-  <tr><td>Development and Data/AI candidates</td><td><b>Melissa</b>, <b>Kelly</b>, <b>Tim</b> or <b>Tiffany</b></td></tr>
-  <tr><td>Permanent placement</td><td><b>Kush Vallabh</b>, <b>Meggie Azydzik</b> or <b>Tulsi Patel</b></td></tr>
-  <tr><td>Salesforce and systems</td><td><b>Tulsi Patel</b></td></tr>
-  <tr><td>Job postings</td><td><b>Kylie Mathis</b></td></tr>
-  <tr><td>Contracts, start sheets, onboarding</td><td><b>Lisa D&rsquo;Amore</b>, Operations</td></tr></table></div>
- <details><summary>See the whole team</summary>
- <div class="tw"><table><tr><th>Team</th><th>Who</th></tr>
-  <tr><td><b>Leadership</b></td><td>Jeremy Darron, Managing Partner</td></tr>
-  <tr><td><b>Client development</b></td><td>Elizabeth (Liz) Jaskiewicz, VP Business Development. Damian Smith and Matt Barbour (Client Solutions) report to Liz.</td></tr>
-  <tr><td><b>Permanent placement</b></td><td>Kush Vallabh, Managing Director, Recruiting &amp; Client Services. Meggie Azydzik (Permanent Placement Recruiting) reports to Kush.</td></tr>
-  <tr><td><b>Perm recruiting (recruiting delivery)</b></td><td>Tulsi Patel, Senior Recruiting Associate</td></tr>
-  <tr><td><b>Infrastructure recruiting</b></td><td>Melanie Berry and Katrina Hoffman</td></tr>
-  <tr><td><b>Development &amp; Data/AI recruiting</b></td><td>Melissa Schneider (Recruiting Director); Kelly Clark, Tim Barbosa and Tiffany Mut (Recruiting Associate Directors)</td></tr>
-  <tr><td><b>Operations</b></td><td>Lisa D&rsquo;Amore (Operations Specialist), Kylie Mathis (Business Development Administrative Assistant)</td></tr></table></div></details>
+ <h3>Your team</h3>
+ <p>The Northeast Technology &amp; Digital team. Get to know everyone in your first week.</p>
+ <div class="org">
+  <div class="otop"><div class="op lead"><b>Jeremy Darron</b><span>Managing Partner</span></div></div>
+  <div class="obr">
+   <div class="ocol"><div class="ohd">Client development</div><div class="op lead"><b>Liz Jaskiewicz</b><span>VP, Business Development</span></div><div class="osub"><div class="op"><b>Damian Smith</b><span>Client Solutions</span></div><div class="op"><b>Matt Barbour</b><span>Client Solutions</span></div></div></div>
+   <div class="ocol"><div class="ohd">Permanent placement</div><div class="op lead"><b>Kush Vallabh</b><span>Managing Director, Recruiting &amp; Client Services</span></div><div class="osub"><div class="op"><b>Meggie Azydzik</b><span>Permanent Placement Recruiting</span></div></div></div>
+   <div class="ocol"><div class="ohd">Recruiting delivery</div><div class="op lead"><b>Melissa Schneider</b><span>Recruiting Director</span></div><div class="osub"><i>Development &amp; Data/AI</i><div class="op"><b>Kelly Clark</b><span>Recruiting Associate Director</span></div><div class="op"><b>Tim Barbosa</b><span>Recruiting Associate Director</span></div><div class="op"><b>Tiffany Mut</b><span>Recruiting Associate Director</span></div><i>Infrastructure</i><div class="op"><b>Melanie Berry</b><span>Recruiter</span></div><div class="op"><b>Katrina Hoffman</b><span>Senior Recruiting Associate</span></div><i>Perm</i><div class="op"><b>Tulsi Patel</b><span>Senior Recruiting Associate</span></div></div></div>
+   <div class="ocol"><div class="ohd">Operations</div><div class="op"><b>Lisa D&rsquo;Amore</b><span>Operations Specialist &middot; contracts, start sheets, onboarding</span></div><div class="op"><b>Kylie Mathis</b><span>BD Administrative Assistant &middot; job postings</span></div></div>
+  </div>
+ </div>
+
 </section>
 <section class="mod" id="s1" data-t="Step 1: How we sell" data-role="sales">
  <div class="kick">Step 1</div><h2>How we sell</h2>
@@ -767,7 +773,7 @@ footer{text-align:center;color:#7a8a9a;font-size:13px;padding:0 20px 50px}
   <dt>Springboard</dt><dd>Highspring&rsquo;s new-hire training program.</dd>
  </dl></div></details>
  <details class="tpl"><summary><b>Common questions</b><small>Mistakes, access, expectations</small></summary><div class="bd">
-  <p><b>I don&rsquo;t know something.</b> Ask your manager or the person in &ldquo;Who to ask.&rdquo;</p>
+  <p><b>I don&rsquo;t know something.</b> Ask your manager, or check the team chart in Ask your manager or the person in &ldquo;Who to ask.&rdquo;ldquo;Who we areAsk your manager or the person in &ldquo;Who to ask.&rdquo;rdquo; for who owns it.</p>
   <p><b>I made a mistake.</b> Say so quickly and work with the right person to fix it.</p>
   <p><b>A client asked something I don&rsquo;t know.</b> Don&rsquo;t guess. Confirm and follow up.</p>
   <p><b>I can&rsquo;t get into a system.</b> Ask Tulsi or your manager.</p>
