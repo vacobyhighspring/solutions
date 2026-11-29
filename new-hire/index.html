@@ -133,6 +133,13 @@ body[data-role=sales] [data-role=recruit],body[data-role=recruit] [data-role=sal
 .rl b{display:block;font-size:14.5px}.rl small{display:block;color:var(--mut);font-size:12.5px;line-height:1.35}
 .rl em{flex:none;font-style:normal;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:4px 9px;background:#e8f7f0;color:#0f7a52}
 .rl div em{background:#f1f3f6;color:#7a8696}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin:14px 0 6px}
+.rc{border:1px solid var(--line);border-radius:20px;padding:18px 20px;background:linear-gradient(180deg,#f7fafd,#fff);transition:transform .2s,box-shadow .2s,border-color .2s}
+.rc:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(7,41,66,.08);border-color:#cfe1ef}
+.rc .ic{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--navy),#0f4a72);color:var(--sky);font-weight:900;font-size:16px;margin-bottom:12px}
+.rc:nth-child(even) .ic{background:linear-gradient(135deg,var(--orange),var(--orange2));color:#fff}
+.rc h4{margin:0 0 8px;font-size:17px;font-weight:900;letter-spacing:-.01em}
+.rc ul{margin:0;padding:0;list-style:none}.rc li{position:relative;padding-left:16px;margin:5px 0;font-size:14.5px;color:#3b4f63}.rc li:before{content:"";position:absolute;left:2px;top:9px;width:6px;height:6px;border-radius:50%;background:var(--sky)}
 footer{text-align:center;color:#7a8a9a;font-size:13px;padding:0 20px 50px}
 @media(max-width:900px){html{scroll-padding-top:70px}.layout{grid-template-columns:minmax(0,1fr);padding:18px 14px 40px}
  nav.toc{position:sticky;top:0;z-index:5;display:flex;overflow-x:auto;gap:4px;padding:8px;border-radius:0 0 18px 18px;margin:0 -14px;scrollbar-width:none}nav.toc::-webkit-scrollbar{display:none}
@@ -209,13 +216,16 @@ footer{text-align:center;color:#7a8a9a;font-size:13px;padding:0 20px 50px}
   <div class="card n"><span class="tag">HS</span><h4>Highspring</h4><p>Consulting, digital delivery, managed services and global delivery.</p></div>
  </div>
  <div class="tip"><b>Hear a finance or operations need?</b> Introduce the right Vaco team. It builds the relationship and grows the account for all of us.</div>
- <h3>Contract vs permanent, in plain words</h3>
- <div class="grid">
-  <div class="card"><h4>Contract</h4><p>The person works for the client but is paid by us, for a project or a set time. We earn on every hour they work.</p></div>
-  <div class="card"><h4>Permanent (direct hire)</h4><p>The client hires the person as their own employee. We earn a one-time placement fee.</p></div>
- </div>
  <h3>The tech roles we fill</h3>
- <p>Software engineers, data and AI, cloud and infrastructure, cybersecurity, ERP and Salesforce, IT leaders and project managers.</p>
+ <p>Contract, contract-to-hire and permanent, from individual contributors to the people who lead the team.</p>
+ <div class="roles">
+  <div class="rc"><span class="ic">&lt;/&gt;</span><h4>Software Engineering</h4><ul><li>Software developers</li><li>Full-stack, front-end and back-end engineers</li><li>Application architects</li><li>QA and test automation engineers</li></ul></div>
+  <div class="rc"><span class="ic">&#9672;</span><h4>Data, Analytics &amp; AI</h4><ul><li>Data engineers and architects</li><li>Data analysts and BI developers</li><li>Data scientists</li><li>AI and machine learning engineers</li></ul></div>
+  <div class="rc"><span class="ic">&#9729;</span><h4>Infrastructure &amp; Cloud</h4><ul><li>Cloud and DevOps engineers</li><li>Systems and network engineers</li><li>Infrastructure architects</li><li>Help desk and desktop support</li></ul></div>
+  <div class="rc"><span class="ic">&#9711;</span><h4>Cybersecurity</h4><ul><li>Security engineers and analysts</li><li>Identity and access management</li><li>Governance, risk and compliance</li><li>Security leaders (CISO, Director)</li></ul></div>
+  <div class="rc"><span class="ic">&#9638;</span><h4>Enterprise Applications</h4><ul><li>ERP: NetSuite, D365, SAP, Oracle, Workday</li><li>Salesforce and ServiceNow specialists</li><li>Business systems analysts</li><li>Application support</li></ul></div>
+  <div class="rc"><span class="ic">&#9733;</span><h4>Leadership &amp; Delivery</h4><ul><li>CIOs, CTOs and IT directors</li><li>Project and program managers</li><li>Business analysts</li><li>Transformation and interim leaders</li></ul></div>
+ </div>
  <h3>Your team: who to ask</h3>
  <div class="tw"><table><tr><th>If you need help with&hellip;</th><th>Ask</th></tr>
   <tr><td>Priorities, sales strategy, anything</td><td><b>Jeremy Darron</b>, Managing Partner</td></tr>
