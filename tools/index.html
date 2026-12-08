@@ -55,7 +55,7 @@ section{margin-top:30px}
 .cd.sel{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 30%,transparent),0 10px 24px rgba(7,41,66,.10)}
 .cd .ic{width:34px;height:34px;border-radius:9px}
 .cb{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
-.cd b{font-size:15px;font-weight:700;line-height:1.3;padding-right:26px}
+.mn{text-decoration:none;color:inherit}.mn:after{content:"";position:absolute;inset:0;border-radius:14px}.sl{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;position:relative;z-index:2}.sl a{font-size:12.5px;font-weight:600;color:var(--c);text-decoration:none;background:color-mix(in srgb,var(--c) 9%,#fff);border-radius:7px;padding:4px 9px}.sl a:hover{background:color-mix(in srgb,var(--c) 18%,#fff)}.cp{z-index:3}.cd b{font-size:15px;font-weight:700;line-height:1.3;padding-right:26px}
 .cd small{font-size:13px;color:var(--mut);line-height:1.45}
 .tg{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
 .tg em{font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.4px;border-radius:5px;padding:2px 7px;background:#eef3f7;color:#3b5068}
@@ -82,12 +82,10 @@ footer{text-align:center;color:#7a8a9a;font-size:12px;padding:10px 20px 34px}
 <div class="sbox" id="sbox"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
 <input id="q" type="search" placeholder="Search anything: pricing, salary, cold calls, case studies&hellip;" autocomplete="off" aria-label="Search the Tools Hub"><kbd>/</kbd><button id="clr" type="button">Clear</button></div>
 <div class="chips" id="cats"></div>
-<div class="chips" id="types" style="padding-top:2px"></div>
 </div></div>
 <main>
 <div id="home">
-<div class="lbl" id="recL" hidden><h3>Recently opened</h3><button id="recX" type="button">Clear</button></div><div class="quick" id="rec" hidden></div>
-<div class="lbl"><h3>Most used</h3></div><div class="quick" id="quick"></div>
+<div id="rec" hidden></div><div id="recL" hidden></div><div id="quick" hidden></div><button id="recX" hidden></button>
 <div id="secs"></div>
 </div>
 <div id="res"><div class="rh"><b id="rc"></b><span>&uarr;&darr; to move &middot; Enter to open</span></div><div class="grid" id="rg"></div><div id="rs"></div>
@@ -109,79 +107,50 @@ team:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a
 link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'};
 const ico=(k)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg>`;
 const CATS=[
-{id:'start',n:'Get Started',d:'New to the team? Begin here',c:'#1A8FCF',i:'rocket'},
-{id:'sell',n:'Sell & Prospect',d:'Lists, triggers, word tracks and meetings',c:'#F95C15',i:'target'},
-{id:'price',n:'Pricing & Pay',d:'Price deals, check margin, plan your year',c:'#0F8A5F',i:'calc'},
-{id:'salary',n:'Salary Guides 2027',d:'Tri-State pay ranges by role',c:'#286070',i:'chart'},
-{id:'client',n:'Client-Ready Pages',d:'Safe to send to clients and prospects',c:'#072942',i:'globe'},
-{id:'stories',n:'Case Studies',d:'Client success stories with PDF downloads',c:'#C2410C',i:'book'},
-{id:'acct',n:'Accounts & Territory',d:'Your book, top accounts and the territory map',c:'#2DBFF9',i:'map'},
-{id:'recruit',n:'Recruiting & Team',d:'Recruiting playbook, coverage and careers',c:'#6B4FB8',i:'team'}];
+{id:'start',n:'Producer Tools',d:'Training, pricing, pay and goals',c:'#1A8FCF',i:'calc'},
+{id:'client',n:'Client-Ready',d:'Pages, guides and case studies you can send',c:'#F95C15',i:'globe'},
+{id:'acct',n:'Accounts & Team',d:'Your book, territory, coverage and careers',c:'#072942',i:'map'}];
 const NH='../new-hire/';
 // t,u,cat,d,types,kw,flags(q=quick,x=external,l=locked),share
 const T=[
-['New Hire Training Guide',NH,'start','Your first 90 days and the relationship-sell playbook. Start here.',['Guide'],'onboarding training playbook first 90 days new hire','q'],
-['Start here: the relationship sell',NH+'#w','start','The mindset behind every call, email and meeting.',['Guide'],'mindset relationship basics'],
-['Who we are and what we sell',NH+'#who','start','Vaco and Highspring, our service lines and the Northeast team.',['Guide'],'service lines vt vf vr vs vaco technology finance resources staffing highspring org chart team'],
-['Why clients choose us',NH+'#why','start','Our differentiators, market demand drivers and what to say.',['Guide'],'differentiators pitch value proposition elevator why us demand drivers'],
-['Resources and links',NH+'#kit','start','Corporate training, Springboard and every learning resource.',['Guide','Training'],'training springboard learning t&d corporate resources links'],
-['Step 1: How we sell',NH+'#s1','sell','Every call and email has one goal: a meeting.',['Guide'],'sales process mindset meeting'],
-['Step 2: Build your list',NH+'#s2','sell','Pick your accounts and buyers before you dial.',['Guide'],'prospect list accounts buyers segments target 30-50 buyers'],
-['Step 3: Sales triggers 101',NH+'#s3','sell','Funding, new leaders, ERP projects: what to act on and when.',['Guide'],'triggers signals news new leader funding'],
-['Step 4: Plan your outreach',NH+'#s4','sell','Two-week blitz, then a touch every 21 to 30 days.',['Guide'],'cadence blitz touches outreach daily routine'],
-['Step 5: Prospecting word tracks',NH+'#s5','sell','What to write and say: emails, cold calls and voicemails.',['Guide','Word tracks'],'cold call script email voicemail word track phone objections'],
-['Step 6: Meetings and discovery',NH+'#s6','sell','Get meetings, get on-site and run great discovery.',['Guide'],'discovery meeting onsite on-site questions'],
-['Step 7: Grow the account',NH+'#s7','sell','Turn contacts into real relationships, month after month.',['Guide'],'account growth expand relationships'],
-['Job order intake',NH+'#job','sell','Three quick tools for every new req: the call, priority and the clock.',['Guide','Tool'],'job order req intake qualify priority sla'],
-['Commission & GM Calculator','../commission/','price','Catalyst, Accelerated Player and Perm Draw plans, guarantee and Year 1 comp.',['Calculator'],'commission comp pay plan catalyst accelerated perm draw guarantee earnings','q'],
-['Gross Margin Calculator','../gross-margin/','price','Pay rate, burden, bill rate, margin and markup, plus your share.',['Calculator'],'gm margin markup bill rate pay rate burden price a contractor pricing spread','q'],
-['Pricing and gross margin',NH+'#price','price','Target 34% GM or an 85% markup, and how to price a deal.',['Guide'],'pricing target 34% 85% markup gm rules'],
-['2027 Goal Setting','../goal-2027/','price','This year, your 2027 target, the increase needed and top-producer benchmarks.',['Tool'],'goals targets plan 2027 benchmark'],
-['Salary Guide Home','../salary-guide/','salary','All three 2027 Tri-State guides in one place.',['Web page'],'salary pay compensation ranges market rates','q','','salary-guide/'],
-['Technology & Digital Salary Guide','../salary-guide/technology/','salary','Pay ranges for tech and digital roles.',['Web page'],'salary tech it developer engineer data pay','','','salary-guide/technology/'],
-['Accounting & Finance Salary Guide','../salary-guide/accounting-finance/','salary','Pay ranges for accounting and finance roles.',['Web page'],'salary accounting finance cpa controller pay','','','salary-guide/accounting-finance/'],
-['Technology & Digital Salary Guide PDF','../salary-guide/pdf/Tri-State-Salary-Guide-2027-Technology-and-Digital.pdf','salary','Download to send or print.',['PDF'],'salary tech pdf download','','','salary-guide/pdf/Tri-State-Salary-Guide-2027-Technology-and-Digital.pdf'],
-['Accounting & Finance Salary Guide PDF','../salary-guide/pdf/Tri-State-Salary-Guide-2027-Accounting-and-Finance.pdf?v=3','salary','Download to send or print.',['PDF'],'salary accounting finance pdf download','','','salary-guide/pdf/Tri-State-Salary-Guide-2027-Accounting-and-Finance.pdf?v=3'],
-['HR & Operations Salary Guide PDF','../salary-guide/pdf/Tri-State-Salary-Guide-2027-HR-and-Operations.pdf','salary','Download to send or print.',['PDF'],'salary hr operations admin pdf download','','','salary-guide/pdf/Tri-State-Salary-Guide-2027-HR-and-Operations.pdf'],
-['Northeast Technology Talent Solutions','../technology/capabilities/','client','One page: our Northeast recruiting, how we work and Highspring services.',['Web page'],'capabilities one page overview talent advisory managed services data ai pitch','q','','technology/capabilities/'],
-['Northeast Technology Talent Solutions PDF','../technology/capabilities/Northeast-Technology-Talent-Solutions.pdf','client','The capabilities page as a PDF to attach or print.',['PDF'],'capabilities pdf leave behind','','','technology/capabilities/Northeast-Technology-Talent-Solutions.pdf'],
-['Solutions Home','../','client','All divisions in one place.',['Web page'],'solutions services overview divisions','','','' ],
-['Technology Solutions','../technology/','client','Technology and digital capabilities in full.',['Web page'],'technology digital services rings solutions guide','','','technology/'],
-['Accounting & Finance Solutions','../accounting-finance/','client','Accounting and finance capabilities.',['Web page'],'accounting finance services','','','accounting-finance/'],
-['HR & Operations Solutions','../hr-operations/','client','HR, operations and administrative staffing.',['Web page'],'hr operations admin staffing','','','hr-operations/'],
-['Supply Chain Solutions','../supply-chain/','client','Supply chain planning and optimization.',['Web page'],'supply chain planning optimization','','','supply-chain/'],
-['Philippines Delivery Guide','../philippines/','client','Dedicated Philippines teams with overnight and 24/7 coverage.',['Web page'],'offshore nearshore global delivery philippines 24/7','','','philippines/'],
-['Case Study Library','../stories/','stories','Every client success story and case study, searchable, with PDFs.',['Library'],'case studies stories proof examples references','q'],
+['New Hire Training Guide',NH,'start','Your first 90 days: how we sell, prospecting word tracks, job order intake, pricing and the recruiting playbook.',['Guide'],'onboarding training playbook first 90 days new hire mindset relationship who we are service lines vt vf vr vs org chart differentiators why us pitch demand drivers springboard t&d learning resources build your list triggers cadence blitz outreach cold call script email voicemail word tracks objections discovery meeting onsite grow account job order req intake qualify priority sla recruiting sourcing candidates close candidate submit offer checklist','q',[['Word tracks',NH+'#s5'],['Job order intake',NH+'#job'],['Pricing & GM',NH+'#price'],['Resources',NH+'#kit']]],
+['Commission & GM Calculator','../commission/','start','Catalyst, Accelerated Player and Perm Draw plans, guarantee and Year 1 comp.',['Calculator'],'commission comp pay plan catalyst accelerated perm draw guarantee earnings','q'],
+['Gross Margin Calculator','../gross-margin/','start','Pay rate, burden, bill rate, margin and markup, plus your share. Target 34% GM or an 85% markup.',['Calculator'],'gm margin markup bill rate pay rate burden price a contractor pricing spread target 34% 85%','q'],
+['2027 Goal Setting','../goal-2027/','start','This year, your 2027 target, the increase needed and top-producer benchmarks.',['Tool'],'goals targets plan 2027 benchmark'],
+['Northeast Technology Talent Solutions','../technology/capabilities/','client','One page: our Northeast recruiting, how we work and Highspring services. PDF version included.',['Web page','PDF'],'capabilities one page overview talent advisory managed services data ai pitch leave behind pdf','q','technology/capabilities/',[['PDF','../technology/capabilities/Northeast-Technology-Talent-Solutions.pdf']]],
+['Tri-State Salary Guide 2027','../salary-guide/','client','Technology, Accounting & Finance and HR & Operations pay ranges, with PDFs.',['Web page','PDF'],'salary pay compensation ranges market rates tech it accounting finance hr operations admin pdf download','q','salary-guide/',[['Technology','../salary-guide/technology/'],['Accounting & Finance','../salary-guide/accounting-finance/'],['Tech PDF','../salary-guide/pdf/Tri-State-Salary-Guide-2027-Technology-and-Digital.pdf'],['A&amp;F PDF','../salary-guide/pdf/Tri-State-Salary-Guide-2027-Accounting-and-Finance.pdf?v=3'],['HR &amp; Ops PDF','../salary-guide/pdf/Tri-State-Salary-Guide-2027-HR-and-Operations.pdf']]],
+['Case Study Library','../stories/','client','Every client success story and case study, searchable, with one-page PDFs.',['Library'],'case studies stories proof examples references','q'],
+['Solutions Home','../','client','All divisions in one place.',['Web page'],'solutions services overview divisions','','' ],
+['Technology Solutions','../technology/','client','Technology and digital capabilities in full.',['Web page'],'technology digital services rings solutions guide','','technology/'],
+['Accounting & Finance Solutions','../accounting-finance/','client','Accounting and finance capabilities.',['Web page'],'accounting finance services','','accounting-finance/'],
+['HR & Operations Solutions','../hr-operations/','client','HR, operations and administrative staffing.',['Web page'],'hr operations admin staffing','','hr-operations/'],
+['Supply Chain Solutions','../supply-chain/','client','Supply chain planning and optimization.',['Web page'],'supply chain planning optimization','','supply-chain/'],
+['Philippines Delivery Guide','../philippines/','client','Dedicated Philippines teams with overnight and 24/7 coverage.',['Web page'],'offshore nearshore global delivery philippines 24/7','','philippines/'],
 ['Northeast Tech Top Accounts','https://claude.ai/artifact/AAgCjYcPAcX4J61uFC4tA9','acct','Ranked accounts, new tech triggers, buyers, sponsors and openings. Updated Mondays.',['Claude app'],'top accounts ranked triggers buyers sponsors openings','x'],
 ['My Book: Northeast Tech Accounts','https://vacoss.sharepoint.com/sites/VacoHighspringAccountIntelligenceHub/Lists/Northeast%20Tech%20Accounts/My%20Book.aspx','acct','SharePoint Account Intelligence Hub. Opens your accounts list (Vaco sign-in).',['SharePoint'],'my book accounts sharepoint list','x'],
-['Northeast Territory 2027','../territory-2027/','acct','North and Central NJ, NYC, Long Island, Westchester and Fairfield County.',['Map'],'territory map counties coverage'],
-['Internal Territory Map','../territory-2027/internal/','acct','Accounts and prospects on the map. Passcode required.',['Map'],'internal map passcode prospects','l'],
-['How we recruit, in 6 steps',NH+'#r5','recruit','Sales wins the job; you find the person.',['Guide'],'recruiting sourcing playbook candidates'],
-['Close every candidate',NH+'#r6','recruit','The checks to cover before every submittal.',['Guide','Checklist'],'candidate closing submit offer checklist'],
-['Trello Coverage Dashboard','http://localhost:8826/#snapshot','recruit','VT NE Perm and Contract boards: P1/P2/P3 job orders, coverage and interviews. Runs on your computer.',['Dashboard'],'trello coverage job orders p1 p2 p3 interviews recruiters','x'],
-['Northeast Technology Careers','../careers/','recruit','Join the team: NJ, PA, NYC and CT.',['Web page'],'careers hiring jobs join recruiters','','','careers/']];
-const ITEMS=T.map((r,k)=>({k:'t'+k,t:r[0],u:r[1],cat:r[2],d:r[3],ty:r[4],kw:r[5]||'',q:(r[6]||'').includes('q'),x:(r[6]||'').includes('x'),lock:(r[6]||'').includes('l'),share:r[8]!==undefined?BASE+r[8]:null}));
+['Northeast Territory 2027','../territory-2027/','acct','North and Central NJ, NYC, Long Island, Westchester and Fairfield County. Internal map with passcode.',['Map'],'territory map counties coverage internal passcode prospects','',undefined,[['Internal map &#128274;','../territory-2027/internal/']]],
+['Trello Coverage Dashboard','http://localhost:8826/#snapshot','acct','VT NE Perm and Contract boards: P1/P2/P3 job orders, coverage and interviews. Runs on your computer.',['Dashboard'],'trello coverage job orders p1 p2 p3 interviews recruiters','x'],
+['Northeast Technology Careers','../careers/','acct','Join the team: NJ, PA, NYC and CT.',['Web page'],'careers hiring jobs join recruiters','','careers/']];
+const ITEMS=T.map((r,k)=>({k:'t'+k,t:r[0],u:r[1],cat:r[2],d:r[3],ty:r[4],kw:r[5]||'',q:(r[6]||'').includes('q'),x:(r[6]||'').includes('x'),lock:(r[6]||'').includes('l'),share:typeof r[7]==='string'?BASE+r[7]:null,sub:Array.isArray(r[7])?r[7]:(r[8]||[])}));
 const CM=Object.fromEntries(CATS.map(c=>[c.id,c]));
 const SYN={contractor:'pay rate bill rate burden margin',consultant:'pay rate bill rate',comp:'commission',pay:'salary commission',paid:'commission',money:'commission',margin:'gm margin',markup:'markup',rate:'bill rate pay',price:'pricing gm',pricing:'gm',salaries:'salary',wage:'salary',script:'word track',scripts:'word track',call:'cold call',email:'email',pitch:'differentiators',proof:'case studies',example:'case studies',examples:'case studies',reference:'case studies',story:'case',stories:'case',case:'case',map:'territory map',accounts:'accounts',book:'my book',onboarding:'new hire',training:'training',hiring:'careers recruiting',offshore:'philippines',nearshore:'philippines',it:'technology',tech:'technology',hospital:'healthcare',health:'healthcare',bank:'financial',banking:'financial',school:'education',university:'education',college:'education',erp:'erp',ai:'ai',cloud:'cloud',leave:'pdf',print:'pdf',download:'pdf'};
 let STORIES=[],cat='',type='',sel=-1,vis=[];
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function tags(it){let h=it.ty.map(t=>`<em class="${t==='PDF'?'pd':''}">${t}</em>`).join('');if(it.cat==='client'||it.share)h+='<em class="cr">Client-ready</em>';if(it.lock)h+='<em class="in">Passcode</em>';else if(it.x)h+='<em>Opens new tab</em>';return h}
 function hl(s,toks){s=esc(s);if(!toks.length)return s;const re=new RegExp('\\b('+toks.filter(t=>t.length>1).map(t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','gi');return toks.some(t=>t.length>1)?s.replace(re,'<mark>$1</mark>'):s}
-function card(it,toks=[]){const c=CM[it.cat];return `<a class="cd" style="--c:${c.c}" href="${esc(it.u)}"${it.x?' target="_blank" rel="noopener"':''} data-k="${it.k}"><span class="ic">${ico(c.i)}</span><span class="cb"><b>${hl(it.t,toks)}${it.lock?' &#128274;':''}</b><small>${hl(it.d,toks)}</small><span class="tg">${tags(it)}</span></span>${it.share?`<button class="cp" type="button" title="Copy client link" data-share="${esc(it.share)}">${ico('link')}</button>`:''}<span class="go">&rarr;</span></a>`}
+function card(it,toks=[]){const c=CM[it.cat],tg=it.x?' target="_blank" rel="noopener"':'';return `<div class="cd" style="--c:${c.c}"><span class="ic">${ico(c.i)}</span><span class="cb"><a class="mn" href="${esc(it.u)}"${tg} data-k="${it.k}"><b>${hl(it.t,toks)}${it.lock?' &#128274;':''}</b></a><small>${hl(it.d,toks)}</small>${it.sub&&it.sub.length?`<span class="sl">${it.sub.map(x=>`<a href="${x[1]}">${x[0]}</a>`).join('')}</span>`:''}<span class="tg">${tags(it)}</span></span>${it.share?`<button class="cp" type="button" title="Copy client link" data-share="${esc(it.share)}">${ico('link')}</button>`:''}<span class="go">&rarr;</span></div>`}
 function qcard(it){const c=CM[it.cat];return `<a class="qk" style="--c:${c.c}" href="${esc(it.u)}"${it.x?' target="_blank" rel="noopener"':''} data-k="${it.k}"><span class="ic">${ico(c.i)}</span><b>${esc(it.t)}</b></a>`}
 function renderHome(){
  $('#quick').innerHTML=ITEMS.filter(i=>i.q).map(qcard).join('');
  $('#secs').innerHTML=CATS.filter(c=>!cat||c.id===cat).map(c=>{let its=ITEMS.filter(i=>i.cat===c.id&&(!type||i.ty.includes(type)||(type==='Client-ready'&&(i.share||i.cat==='client'))));
-  let extra='';if(c.id==='stories'&&STORIES.length&&!type){const ne=STORIES.filter(s=>s.ne).slice(-3).reverse();extra=ne.map(s=>card(s)).join('')}
-  if(!its.length&&!extra)return'';return `<section id="c-${c.id}" style="--c:${c.c}"><div class="gh"><span class="ic">${ico(c.i)}</span><div><h2>${c.n}</h2><span>${c.d}${c.id==='stories'&&STORIES.length?` &middot; ${STORIES.length} stories`:''}</span></div></div><div class="grid">${its.map(i=>card(i)).join('')}${extra}</div></section>`}).join('');
+  let extra='';
+  if(!its.length&&!extra)return'';return `<section id="c-${c.id}" style="--c:${c.c}"><div class="gh"><span class="ic">${ico(c.i)}</span><div><h2>${c.n}</h2><span>${c.d}${c.id==='client'&&STORIES.length?` &middot; ${STORIES.length} stories`:''}</span></div></div><div class="grid">${its.map(i=>card(i)).join('')}${extra}</div></section>`}).join('');
  renderRec()}
-function renderRec(){let r=[];try{r=JSON.parse(localStorage.getItem('hubRecent')||'[]')}catch(e){}const its=r.map(k=>ALL().find(i=>i.k===k)).filter(Boolean).slice(0,6);$('#rec').innerHTML=its.map(qcard).join('');$('#rec').hidden=$('#recL').hidden=!its.length}
+function renderRec(){return;let r=[];try{r=JSON.parse(localStorage.getItem('hubRecent')||'[]')}catch(e){}const its=r.map(k=>ALL().find(i=>i.k===k)).filter(Boolean).slice(0,6);$('#rec').innerHTML=its.map(qcard).join('');$('#rec').hidden=$('#recL').hidden=!its.length}
 const ALL=()=>ITEMS.concat(STORIES);
 function chips(){
- const n=c=>ITEMS.filter(i=>i.cat===c).length+(c==='stories'?STORIES.length:0);
- $('#cats').innerHTML=`<button class="chip${cat?'':' on'}" data-c="">All</button>`+CATS.map(c=>`<button class="chip${cat===c.id?' on':''}" data-c="${c.id}">${c.n} <i>${n(c.id)}</i></button>`).join('');
- const TY=['Client-ready','Calculator','Guide','PDF','Word tracks','Web page'];
- $('#types').innerHTML=TY.map(t=>`<button class="chip t${type===t?' on':''}" data-t="${t}">${t}</button>`).join('')}
+ const n=c=>ITEMS.filter(i=>i.cat===c).length;
+ $('#cats').innerHTML=`<button class="chip${cat?'':' on'}" data-c="">All</button>`+CATS.map(c=>`<button class="chip${cat===c.id?' on':''}" data-c="${c.id}">${c.n} <i>${n(c.id)}</i></button>`).join('');}
 function score(it,toks){let hit=0;const T=(it.t).toLowerCase(),D=(it.d+' '+it.kw+' '+it.ty.join(' ')+' '+CM[it.cat].n+(it.share||it.cat==='client'?' client ready client-ready share send':'')).toLowerCase();let s=0;
  for(const t of toks){const alts=[t].concat((SYN[t]||'').split(' ').filter(Boolean));let best=0;
   for(const a of alts){if(T.split(/[^a-z0-9%&]+/).includes(a))best=Math.max(best,10);else if(ws(a,T))best=Math.max(best,7);else if(ws(a,D))best=Math.max(best,a===t?4:3);else if(a.length>3&&fuzzy(a,T+' '+D))best=Math.max(best,1)}
@@ -207,11 +176,10 @@ const SUG=['price a contractor','commission','cold call','salary','healthcare ca
 $('#nsug').innerHTML=SUG.map(s=>`<button type="button">${s}</button>`).join('');
 $('#nsug').onclick=e=>{if(e.target.tagName==='BUTTON'){$('#q').value=e.target.textContent;run()}};
 $('#q').addEventListener('input',run);
-$('#q').addEventListener('keydown',e=>{if(e.key==='ArrowDown'&&vis.length){e.preventDefault();sel=Math.min(sel+1,vis.length-1);mark()}else if(e.key==='ArrowUp'&&vis.length){e.preventDefault();sel=Math.max(sel-1,0);mark()}else if(e.key==='Enter'&&sel>=0&&vis[sel]){e.preventDefault();remember(vis[sel].dataset.k);vis[sel].click()}else if(e.key==='Escape'){$('#q').value='';run()}});
+$('#q').addEventListener('keydown',e=>{if(e.key==='ArrowDown'&&vis.length){e.preventDefault();sel=Math.min(sel+1,vis.length-1);mark()}else if(e.key==='ArrowUp'&&vis.length){e.preventDefault();sel=Math.max(sel-1,0);mark()}else if(e.key==='Enter'&&sel>=0&&vis[sel]){e.preventDefault();const m=vis[sel].querySelector('.mn');remember(m.dataset.k);m.click()}else if(e.key==='Escape'){$('#q').value='';run()}});
 document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==$('#q')){e.preventDefault();$('#q').focus()}});
 $('#clr').onclick=()=>{$('#q').value='';run();$('#q').focus()};
 $('#cats').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;chips();if($('#q').value.trim())run();else{renderHome();if(cat)document.getElementById('c-'+cat)?.scrollIntoView()}};
-$('#types').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;type=type===b.dataset.t?'':b.dataset.t;chips();run()};
 function remember(k){try{let r=JSON.parse(localStorage.getItem('hubRecent')||'[]').filter(x=>x!==k);r.unshift(k);localStorage.setItem('hubRecent',JSON.stringify(r.slice(0,6)))}catch(e){}}
 document.addEventListener('click',e=>{const cp=e.target.closest('.cp');if(cp){e.preventDefault();e.stopPropagation();const u=cp.dataset.share,ok=()=>{const t=$('#toast');t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1600)};
   if(navigator.clipboard)navigator.clipboard.writeText(u).then(ok,()=>prompt('Copy this link',u));else prompt('Copy this link',u);return}
@@ -222,6 +190,6 @@ chips();renderHome();
 // live case study index from the library
 fetch('../stories/').then(r=>r.text()).then(h=>{const i=h.indexOf('[',h.indexOf('CASES'));let d=0,j=i,ins=false,es=false;for(;j<h.length;j++){const ch=h[j];if(ins){if(es)es=false;else if(ch==='\\')es=true;else if(ch==='"')ins=false}else if(ch==='"')ins=true;else if(ch==='[')d++;else if(ch===']'){d--;if(!d)break}}
  const cs=JSON.parse(h.slice(i,j+1));const sl=t=>t.toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
- STORIES=cs.map((c,n)=>{const ne=(c.brand||[]).includes('Northeast Team');return{k:'s'+sl(c.title),story:1,ne,t:c.title,u:'../stories/?story='+sl(c.title),cat:'stories',d:[c.industry,c.primary].filter(Boolean).join(' · '),ty:[ne?'Client success story':'Case study'],kw:[c.headline,c.industryGroup,(c.serviceGroup||[]).join(' '),(c.tags||[]).join(' '),'case study story'].join(' '),share:BASE+'stories/?story='+sl(c.title)}});
+ STORIES=cs.map((c,n)=>{const ne=(c.brand||[]).includes('Northeast Team');return{k:'s'+sl(c.title),story:1,ne,t:c.title,u:'../stories/?story='+sl(c.title),cat:'client',d:[c.industry,c.primary].filter(Boolean).join(' · '),ty:[ne?'Client success story':'Case study'],kw:[c.headline,c.industryGroup,(c.serviceGroup||[]).join(' '),(c.tags||[]).join(' '),'case study story'].join(' '),share:BASE+'stories/?story='+sl(c.title)}});
  chips();run()}).catch(()=>{});
 </script></body></html>
