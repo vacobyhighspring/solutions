@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LinkedIn Content Studio - Technology &amp; Digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#072942; --blue:#2DBFF9; --teal:#286070; --green:#43E098; --orange:#F95C15; --yellow:#FFB130;
+  --white:#FFFFFF; --pale-green:#DDFFEA; --gray-blue:#E8F0F2; --cream:#FFFDDE;
+  --accent:var(--blue); --accent2:var(--green); --line:#D3E0E5; --muted:#4D6677; --font:'Figtree',Arial,sans-serif;
+  --shadow:0 1px 2px rgba(7,41,66,.06),0 10px 28px rgba(7,41,66,.08);
+}
+body.brand-vaco{--accent:var(--orange);--accent2:var(--yellow)}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font);background:#E9F0F3;color:var(--navy);font-size:15px;line-height:1.5}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.hero{position:relative;overflow:hidden;color:#fff;
+  background:radial-gradient(900px 440px at 88% -15%,rgba(45,191,249,.42),transparent 60%),radial-gradient(700px 420px at 2% 115%,rgba(67,224,152,.24),transparent 60%),linear-gradient(135deg,#05202F,#072942 55%,#0B3A5C)}
+body.brand-vaco .hero{background:radial-gradient(900px 440px at 88% -15%,rgba(249,92,21,.45),transparent 60%),radial-gradient(700px 420px at 2% 115%,rgba(255,177,48,.24),transparent 60%),linear-gradient(135deg,#05202F,#072942 55%,#0B3A5C)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:46px 46px;-webkit-mask-image:linear-gradient(90deg,transparent 10%,#000 85%);mask-image:linear-gradient(90deg,transparent 10%,#000 85%)}
+.hero-in{position:relative;max-width:1560px;margin:0 auto;padding:20px 28px 26px}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.mark{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px}
+.mark i{display:block;width:30px;height:6px;border-radius:3px;background:var(--accent)}
+.hero h1{font-size:clamp(26px,3.4vw,42px);line-height:1.08;margin:22px 0 8px;font-weight:800;letter-spacing:-.02em;max-width:880px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.lede{color:#B9D3E0;margin:0 0 20px;max-width:780px}
+.seg{display:inline-flex;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:3px;background:rgba(255,255,255,.06)}
+.seg button{background:transparent;border:0;color:#CFE2EC;padding:6px 14px;font-weight:700;font-size:13px;cursor:pointer;border-radius:999px}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--navy)}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px 16px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.kpi b{display:block;font-size:30px;font-weight:800;line-height:1.1;color:#fff}
+.kpi span{font-size:12px;color:#B9D3E0;font-weight:600}
+.tabbar{position:sticky;top:0;z-index:20;background:rgba(233,240,243,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.tabbar-in{max-width:1560px;margin:0 auto;padding:10px 28px;display:flex;gap:8px;overflow-x:auto}
+.tab{white-space:nowrap;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:700;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.tab .n{font-size:11px;background:var(--gray-blue);color:var(--teal);border-radius:999px;padding:1px 7px}
+.tab .n:empty{display:none}
+.tab[aria-selected=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tab[aria-selected=true] .n{background:var(--accent);color:var(--navy)}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 520px;gap:26px;padding:22px 28px 40px;max-width:1560px;margin:0 auto}
+@media(max-width:1100px){.wrap{grid-template-columns:1fr;padding:16px}}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.filters select,.filters input[type=search]{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 11px}
+.card{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px 14px 22px;margin-bottom:12px;box-shadow:var(--shadow);transition:transform .15s;overflow:hidden}
+.card:hover{transform:translateY(-2px)}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--rail,var(--accent))}
+.card.k-job{--rail:var(--orange)} .card.k-industry{--rail:var(--navy)} .card.k-hiring-data{--rail:var(--yellow)}
+.card.k-case-study,.card.k-resource{--rail:var(--green)} .card.k-local-news{--rail:var(--blue)}
+.card.is-star{box-shadow:0 0 0 2px var(--yellow),var(--shadow)}
+.card.is-del{opacity:.55}
+.card.has-img{display:grid;grid-template-columns:132px 1fr;gap:16px}
+.card .thumb{width:132px;height:100px;background:var(--gray-blue);border-radius:10px;object-fit:contain}
+.badges{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.b{font-size:11px;font-weight:800;padding:2px 9px;border-radius:999px;background:var(--gray-blue);color:var(--teal);text-transform:uppercase;letter-spacing:.03em}
+.b.new{background:var(--navy);color:#fff}
+.b.lib{background:var(--cream);color:#6B5A00}
+.b.gart{background:#EDE7FF;color:#3C2A85}
+.b.hs{background:#D7F3FE;color:var(--navy)} .b.vaco{background:#FFE3D3;color:#8A2F00}
+.b.reg{background:var(--pale-green);color:#12603A}
+.card h3{margin:6px 0 2px;font-size:18px;font-weight:700;line-height:1.28}
+.meta{font-size:12.5px;color:var(--muted)}
+.sum{font-size:14px;margin:6px 0 0}
+.facts{margin:6px 0 0;padding-left:18px;font-size:13px;color:#24455A}
+.row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;align-items:center}
+.sp{flex:1}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:8px 15px;font-weight:700;cursor:pointer}
+.btn:hover{background:#0B3A5B}
+.btn.accent{background:var(--accent);color:var(--navy)}
+.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line);text-decoration:none;display:inline-block}
+.btn.ghost:hover{background:var(--gray-blue)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.icon{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:var(--muted)}
+.icon:hover{background:var(--gray-blue);color:var(--navy)}
+.icon svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.icon.star[aria-pressed=true]{background:var(--yellow);border-color:var(--yellow);color:var(--navy)}
+.icon.star[aria-pressed=true] svg{fill:currentColor}
+.icon.del:hover{background:#FFE3D3;color:#8A2F00;border-color:#F5B99A}
+.empty{background:#fff;border:1px dashed #9DB6C3;border-radius:16px;padding:32px;text-align:center;color:var(--muted)}
+.hub{margin-bottom:18px}
+.hub h2{font-size:18px;margin:0 0 4px;font-weight:800}
+.hub p.lead{margin:0 0 12px;color:var(--muted);font-size:14px}
+.hubgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.hl{display:flex;flex-direction:column;gap:4px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-decoration:none;color:inherit;box-shadow:var(--shadow);transition:transform .15s}
+.hl:hover{transform:translateY(-2px);border-color:var(--accent)}
+.hl b{font-size:15px;font-weight:800}
+.hl span{font-size:12.5px;color:var(--muted)}
+.hl em{font-style:normal;font-size:12px;font-weight:700;color:#0B5E80}
+.hl .t{font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--teal)}
+.exgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px}
+.ex{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.ex canvas,.ex img.shot{width:100%;height:auto;display:block;background:var(--navy)}
+.ex .in{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.ex h3{margin:0;font-size:16px;font-weight:800}
+.ex pre{white-space:pre-wrap;font-family:var(--font);font-size:13px;margin:0;color:#24455A;max-height:150px;overflow:hidden}
+aside.panel{position:sticky;top:64px;align-self:start;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;max-height:calc(100vh - 80px);overflow:auto;box-shadow:var(--shadow)}
+@media(max-width:1100px){aside.panel{position:static;max-height:none}}
+aside h2{margin:0 0 12px;font-size:17px;font-weight:800}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:12px;font-weight:800;margin-bottom:3px;text-transform:uppercase;letter-spacing:.03em;color:var(--teal)}
+.field input[type=text],.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff}
+.field textarea{min-height:230px;resize:vertical;line-height:1.5}
+.field textarea.sm{min-height:64px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+canvas#cv{width:100%;height:auto;border-radius:12px;display:block;margin-bottom:12px;background:var(--navy);box-shadow:0 10px 30px rgba(7,41,66,.25)}
+.note{font-size:12px;color:var(--muted)}
+.warn{background:var(--cream);border:1px solid #EBDD8A;border-radius:10px;padding:8px 10px;font-size:12.5px;margin:12px 0}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50;display:flex;gap:14px;align-items:center;box-shadow:0 12px 30px rgba(7,41,66,.35)}
+.toast.on{opacity:1;pointer-events:auto}
+.toast button{background:var(--accent);color:var(--navy);border:0;border-radius:8px;padding:4px 12px;font-weight:800;cursor:pointer}
+hr.s{border:0;border-top:1px solid var(--line);margin:16px 0}
+.sec{margin:30px 0 4px;font-size:20px;font-weight:800;letter-spacing:-.01em}
+.sec small{display:block;font-size:13px;font-weight:500;color:var(--muted);margin-top:2px}
+.sec:first-child{margin-top:4px}
+.srcrow{display:flex;gap:12px;align-items:center;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;margin:0 0 8px;flex-wrap:wrap}
+.srcrow b{flex:1 1 220px}.srcrow .m{color:var(--muted);font-size:13px}
+.chipx{display:inline-block;padding:3px 10px;border-radius:99px;background:var(--pale,#E8F0F2);font-size:12px;font-weight:700;margin:2px 4px 2px 0}
+.wl{border:1px solid var(--line);border-radius:14px;background:#fff;padding:14px 16px;margin:0 0 10px}
+.wl h4{margin:0 0 4px;font-size:16px}.wl .m{color:var(--muted);font-size:13px;margin:2px 0}
+.wl ul{margin:6px 0 0;padding-left:18px;font-size:14px}
+.frm{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:8px 0 14px}
+.frm input{padding:9px 11px;border:1px solid var(--line);border-radius:10px;font:inherit}
+.combo{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:70;background:#072942;color:#fff;border-radius:99px;padding:10px 12px 10px 20px;display:none;gap:10px;align-items:center;box-shadow:0 12px 40px rgba(7,41,66,.35);font-weight:700}
+.combo.on{display:flex}.combo .btn{white-space:nowrap}
+label.pickc{display:inline-flex;gap:6px;align-items:center;font-size:13px;font-weight:700;color:var(--muted);cursor:pointer;padding:0 6px}
+.b.pick{background:#43E098;color:#072942}
+</style>
+</head>
+<body class="brand-hs">
+<header class="hero">
+  <div class="hero-in">
+    <div class="topline">
+      <div class="mark"><i></i>LinkedIn Content Studio</div>
+      <div class="seg" role="group" aria-label="Brand">
+        <button data-brand="hs" aria-pressed="true">Highspring</button>
+        <button data-brand="vaco" aria-pressed="false">Vaco by Highspring</button>
+        <button data-brand="co" aria-pressed="false">Co-branded</button>
+      </div>
+    </div>
+    <h1>Be the <em>hiring experts</em> in Technology &amp; Digital</h1>
+    <p class="lede" id="sub">Technology &amp; Digital</p>
+    <div class="kpis" id="kpis"></div>
+  </div>
+</header>
+<nav class="tabbar" aria-label="Content views"><div class="tabbar-in" role="tablist">
+  <button class="tab" role="tab" data-tab="examples" aria-selected="true">Starter examples</button>
+  <button class="tab" role="tab" data-tab="week" aria-selected="false">New this week <span class="n" data-n="week"></span></button>
+  <button class="tab" role="tab" data-tab="starred" aria-selected="false">Starred <span class="n" data-n="starred"></span></button>
+  <button class="tab" role="tab" data-tab="following" aria-selected="false">Following <span class="n" data-n="following"></span></button>
+  <button class="tab" role="tab" data-tab="saved" aria-selected="false">Saved <span class="n" data-n="saved"></span></button>
+  <button class="tab" role="tab" data-tab="library" aria-selected="false">Image library</button>
+  <button class="tab" role="tab" data-tab="cands" aria-selected="false">Candidate posts</button>
+  <button class="tab" role="tab" data-tab="hiring" aria-selected="false">Open roles <span class="n" data-n="hiring"></span></button>
+  <button class="tab" role="tab" data-tab="hiringdata" aria-selected="false">Hiring data <span class="n" data-n="hiringdata"></span></button>
+  <button class="tab" role="tab" data-tab="industry" aria-selected="false">Gartner &amp; industry <span class="n" data-n="industry"></span></button>
+  <button class="tab" role="tab" data-tab="news" aria-selected="false">Local news <span class="n" data-n="news"></span></button>
+  <button class="tab" role="tab" data-tab="cases" aria-selected="false">Case study library <span class="n" data-n="cases"></span></button>
+  <button class="tab" role="tab" data-tab="all" aria-selected="false">Everything <span class="n" data-n="all"></span></button>
+  <button class="tab" role="tab" data-tab="sources" aria-selected="false">Sources <span class="n" data-n="sources"></span></button>
+</div></nav>
+
+<div class="wrap">
+  <main>
+    <div class="filters" id="filters">
+      <label class="meta" for="fReg">Region</label>
+      <select id="fReg"><option value="">All</option><option>NJ</option><option>CT</option><option>NYC</option></select>
+      <label class="meta" for="fCat">Topic</label>
+      <select id="fCat"><option value="">All</option></select>
+      <label class="meta" for="fBrand">Brand</label>
+      <select id="fBrand"><option value="">All</option><option>Highspring</option><option>Vaco</option></select>
+      <input id="fQ" type="search" placeholder="Search titles" aria-label="Search titles">
+      <label class="meta"><input type="checkbox" id="fUsed"> Show used</label>
+      <label class="meta"><input type="checkbox" id="fDel"> Show deleted</label>
+      <button class="btn ghost" id="newTesti" type="button">New testimonial</button>
+    </div>
+    <div id="list"></div>
+  </main>
+
+  <aside class="panel" aria-label="Post composer">
+    <h2>Post composer</h2>
+    <div id="composerEmpty" class="empty">Open a starter example, or pick any item and choose <b>Build post</b>.</div>
+    <div id="composer" hidden>
+      <canvas id="cv" width="1080" height="1080" role="img" aria-label="Graphic preview"></canvas>
+      <div class="row" style="margin-top:0;margin-bottom:12px">
+        <button class="btn accent" id="cpImg">Copy image</button>
+        <button class="btn ghost" id="dl">Download PNG</button>
+        <button class="btn ghost" id="saveLib" type="button">Save to library</button>
+        <button class="btn ghost" id="shuf" type="button">Shuffle design</button>
+      </div>
+      <p class="note" style="margin-top:-4px">Copy image, click into the LinkedIn post box, press Ctrl+V. If blocked, right-click the graphic and choose Copy image.</p>
+
+      <div class="field"><label for="cPost">Post text (ready to paste)</label><textarea id="cPost"></textarea></div>
+      <div class="row" style="margin-top:0">
+        <button class="btn" id="cpPost">Copy post text</button>
+        <button class="btn ghost" id="angle" type="button">New angle</button>
+        <button class="btn ghost" id="cpPrompt">Copy Claude prompt</button>
+      </div>
+      <div class="warn" id="permBox" hidden><label><input type="checkbox" id="cPerm"> I have written permission to publish this quote and name.</label></div>
+      <hr class="s">
+
+      <div class="two">
+        <div class="field"><label for="cVoice">Voice</label>
+          <select id="cVoice"><option value="tie">Tie back to Vaco / Highspring services</option><option value="plain">Straight info, no pitch</option><option value="company">Company page</option></select></div>
+        <div class="field"><label for="cLayout">Graphic layout</label>
+          <select id="cLayout"><option value="headline">Headline</option><option value="stat">Big number</option><option value="photo">Photo + text</option><option value="hiring">Hiring card</option><option value="quote">Quote card</option><option value="datacard">Data card (charts)</option><option value="joblist">Now hiring list</option><option value="split">Split panel (light)</option><option value="poster">Poster (light)</option><option value="checklist">Checklist cards (light)</option><option value="bigtype">Big type (brand colour)</option><option value="frame">Full-bleed image</option><option value="spotlight">Centered card (light)</option></select></div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="cStyle">Visual style</label>
+          <select id="cStyle"><option value="aurora">Aurora glow</option><option value="network">Node network</option><option value="data">Data field</option><option value="glass">Layered glass</option><option value="circuit">Circuit traces</option><option value="hex">Hex grid</option><option value="waves">Flow waves</option><option value="blueprint">Blueprint</option><option value="rays">Light rays</option><option value="topo">Contour map</option><option value="code">Code rain</option><option value="cubes">Isometric cubes</option></select></div>
+        <div class="field"><label for="cFmt">Format</label>
+          <select id="cFmt"><option value="1080x1080">Square 1080 x 1080</option><option value="1080x1350">Portrait 1080 x 1350</option><option value="1200x627">Landscape 1200 x 627</option></select></div>
+      </div>
+      <div class="field"><label for="cKick">Label</label><input id="cKick" type="text"></div>
+      <div class="field"><label for="cHead">Headline / quote</label><input id="cHead" type="text"></div>
+      <div class="two">
+        <div class="field"><label for="cStat">Big number (Big number layout)</label><input id="cStat" type="text"></div>
+        <div class="field"><label for="cCta">Call to action</label><input id="cCta" type="text"></div>
+      </div>
+      <div class="field"><label for="cSub">Supporting line / source (use · to make chips on the hiring card)</label><input id="cSub" type="text"></div>
+      <div class="two">
+        <div class="field"><label for="cTheme">Theme (data card, job list)</label><select id="cTheme"><option value="light">Light</option><option value="dark">Dark</option></select></div>
+        <div class="field"><label for="cApply">Apply link (job list)</label><input id="cApply" type="text"></div>
+      </div>
+      <div class="field"><label for="cBars">Bar chart: Title ; label=value ; label=value</label><textarea class="sm" id="cBars"></textarea></div>
+      <div class="field"><label for="cDumb">Compare chart: Title ; label=now/before</label><textarea class="sm" id="cDumb"></textarea></div>
+      <div class="field"><label for="cTiles">Stat tiles: value|label ; value|label</label><textarea class="sm" id="cTiles"></textarea></div>
+      <div class="field"><label for="cJobs">Job list, one per line: TYPE | Role | Location</label><textarea class="sm" id="cJobs" style="min-height:130px"></textarea></div>
+      <div class="field"><label for="cQr">QR code image (job list footer)</label><input id="cQr" type="file" accept="image/*"><div class="note">Upload your careers QR once. It is kept in this browser.</div></div>
+      <div class="field"><label for="cSrc">Source line</label><input id="cSrc" type="text"></div>
+      <div class="field"><label for="cTreat">Image treatment</label><select id="cTreat"><option value="duotone">Brand duotone</option><option value="tint">Original colours + brand tint</option></select></div>
+      <div class="field"><label for="cPhoto">Photo for Photo + text layout</label><input id="cPhoto" type="file" accept="image/*">
+        <div class="note">Stays on your computer. It is recoloured to the brand palette and never stretched. Free tech photos:
+          <a href="https://unsplash.com/s/photos/technology" target="_blank" rel="noopener noreferrer">Unsplash</a> ·
+          <a href="https://www.pexels.com/search/technology/" target="_blank" rel="noopener noreferrer">Pexels</a>.
+          Both licenses allow commercial use; check each photo page. You can also paste an image (Ctrl+V) while this panel is open.</div>
+        <button class="btn ghost" id="rmPhoto" type="button" style="margin-top:6px" hidden>Remove photo</button></div>
+      <div class="field"><label for="cLogo">Approved logo (PNG or SVG)</label><input id="cLogo" type="file" accept="image/png,image/svg+xml,image/jpeg">
+        <div class="note" id="logoNote"></div></div>
+    </div>
+  </aside>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="data/feed.js" onerror="window.FEED=window.FEED||null"></script>
+<script src="data/jobs.js" onerror="window.JOBS=window.JOBS||null"></script>
+<script>
+(function(){
+'use strict';
+var T={navy:'#072942',blue:'#2DBFF9',teal:'#286070',green:'#43E098',orange:'#F95C15',yellow:'#FFB130',white:'#FFFFFF',grayBlue:'#E8F0F2'};
+var BRANDS={
+  hs:{name:'Highspring',accent:T.blue,accent2:T.green,tag:'#Highspring'},
+  vaco:{name:'Vaco by Highspring',accent:T.orange,accent2:T.yellow,tag:'#VacoByHighspring'},
+  co:{name:'Highspring + Vaco by Highspring',accent:T.blue,accent2:T.orange,tag:'#Highspring #VacoByHighspring'}
+};
+var HASH={'AI and automation':'#AI #Automation','Cybersecurity':'#Cybersecurity','Cloud modernization':'#Cloud #Infrastructure','Data and analytics':'#Data #Analytics','Software engineering':'#SoftwareEngineering','Digital transformation':'#DigitalTransformation','Technology hiring':'#TechHiring #ITStaffing','Technology market trends':'#Technology'};
+var REGION={NJ:'New Jersey',CT:'Connecticut',NYC:'New York City',Industry:'the industry'};
+var KIND={'case-study':'Case study','resource':'Case study','blog':'Blog','press':'Press release','report':'Market report','local-news':'Local news','industry':'Industry','job':'Open role','hiring-data':'Hiring data'};
+var STYLES=['aurora','network','data','glass','circuit','hex','waves','blueprint','rays','topo','code','cubes'];
+var LAYPOOL=['headline','split','poster','frame','bigtype','spotlight','headline','split'];
+var FEED=window.FEED||{items:[],generated:null};
+var JOBS=(window.JOBS&&window.JOBS.jobs)||[];
+var NEW_DAYS=7;
+var FRESH_DAYS=28;
+function pubTime(i){var d=i.published||i.first_seen||'';return new Date(String(d).length===10?d+'T12:00:00':d).getTime()}
+/* hard rule: nothing from any source older than 4 weeks is ever shown or used */
+var COMPETITORS=/\b(bain( & company| and company)?|mckinsey|boston consulting|bcg|deloitte|accenture|kpmg|pwc|pricewaterhouse|ernst & young|ey\.com|robert half|randstad|adecco|manpower(group)?|kforce|teksystems|insight global|aerotek|hays|kelly services|experis|apex systems|cognizant|capgemini|slalom|guidehouse)\b/i;
+var ITEMS=(FEED.items||[]).filter(function(i){var t=pubTime(i);return !isNaN(t)&&(Date.now()-t)<FRESH_DAYS*864e5&&!COMPETITORS.test([i.title,i.source,i.url,i.summary].join(' '))});
+JOBS.forEach(function(j){
+  var meta=[j.type,j.work].filter(Boolean).join(' · ');
+  ITEMS.push({id:j.id,kind:'job',brand:'Vaco',region:null,title:j.role,summary:meta,url:'',source:'Open role · Vaco by Highspring',published:j.created,first_seen:j.created,
+    library:false,categories:['Technology hiring'],facts:[],job:j});
+});
+var st={pick:{},tab:'examples',brand:'hs',cur:null,shuffle:0,variant:0,photo:null};
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function fmt(d){var x=new Date(String(d).length===10?d+'T12:00:00':d);if(isNaN(x))return '';return x.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}
+var toastT=null;function toast(m,label,fn){var t=$('toast');t.textContent=m;if(label){var b=document.createElement('button');b.textContent=label;b.onclick=function(){fn();t.classList.remove('on')};t.appendChild(b)}t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('on')},label?6000:2200)}
+function used(){try{return JSON.parse(localStorage.getItem('lcs_used')||'{}')}catch(e){return {}}}
+function setUsed(id,v){var u=used();if(v)u[id]=1;else delete u[id];localStorage.setItem('lcs_used',JSON.stringify(u))}
+function isGartner(i){return /gartner/i.test((i.title||'')+' '+(i.source||''))}
+function isNew(i){
+  if(i.library)return false;
+  var day=864e5,seen=new Date(String(i.first_seen).length===10?i.first_seen+'T12:00:00':i.first_seen).getTime();
+  if(Date.now()-seen>=NEW_DAYS*day)return false;
+  if(i.kind==='job'||i.kind==='case-study'||i.kind==='resource'||i.kind==='blog'||i.kind==='press'||i.kind==='report')return true;
+  var age=Date.now()-new Date(i.published).getTime();return isGartner(i)?age<28*day:age<NEW_DAYS*day;
+}
+function isCase(i){return i.kind==='case-study'||i.kind==='resource'}
+function brandKey(i){if(i.brand==='Vaco'||i.kind==='job')return 'vaco';if(i.brand==='Highspring')return 'hs';return (i.categories||[])[0]==='Technology hiring'?'vaco':'hs'}
+function hash(s){var h=2166136261;s=String(s);for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function find(prefix){for(var k=0;k<ITEMS.length;k++){if(ITEMS[k].title.indexOf(prefix)===0)return ITEMS[k]}return null}
+
+/* =================== header / kpis =================== */
+function paintBrand(){
+  document.body.className='brand-'+(st.brand==='vaco'?'vaco':'hs');
+  document.querySelectorAll('.seg button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.brand===st.brand)});
+}
+document.querySelectorAll('.seg button').forEach(function(b){b.onclick=function(){st.brand=b.dataset.brand;paintBrand();if(st.cur)redraw()}});
+function stars(){try{return JSON.parse(localStorage.getItem('lcs_star')||'{}')}catch(e){return {}}}
+function dels(){try{return JSON.parse(localStorage.getItem('lcs_del')||'{}')}catch(e){return {}}}
+function setFlag(key,id,v){var o=key==='lcs_star'?stars():dels();if(v)o[id]=Date.now();else delete o[id];localStorage.setItem(key,JSON.stringify(o))}
+var HUB=[
+ {n:'BLS JOLTS',t:'Government',u:'https://www.bls.gov/jlt/',d:'Monthly job openings, hires, quits and layoffs by industry, including Information. Latest release Dec 1, 2026 put openings near 7.7M (rate 4.6%). Confirm on BLS before quoting.'},
+ {n:'BLS Employment Situation',t:'Government',u:'https://www.bls.gov/news.release/empsit.nr0.htm',d:'The monthly jobs report: payrolls, unemployment and wages.'},
+ {n:'FRED: JOLTS openings',t:'Government data',u:'https://fred.stlouisfed.org/series/JTSJOL',d:'Chartable JOLTS series from the St. Louis Fed. Easy to cite.'},
+ {n:'Indeed Hiring Lab',t:'Job market',u:'https://www.hiringlab.org/',d:'Job-posting trends and monthly jobs-report reads, with software and data roles broken out.'},
+ {n:'CompTIA Tech Jobs Report',t:'Tech talent',u:'https://www.comptia.org/en-us/resources/research/tech-jobs-report/',d:'Monthly tech unemployment, tech job postings and in-demand skills.'},
+ {n:'LinkedIn Economic Graph',t:'Job market',u:'https://economicgraph.linkedin.com/',d:'Hiring and skills trends from LinkedIn data.'},
+ {n:'Dice Tech Salary Report',t:'Compensation',u:'https://www.dice.com/technology-salary-report',d:'Technology salary benchmarks by role, skill and metro.'},
+ {n:'Levels.fyi',t:'Compensation',u:'https://www.levels.fyi/',d:'Total compensation by company, level and role.'},
+ {n:'Robert Half Salary Guide',t:'Compensation',u:'https://www.roberthalf.com/us/en/insights/salary-guide',d:'Salary ranges for technology roles.'},
+ {n:'Payscale',t:'Compensation',u:'https://www.payscale.com/research-and-insights/',d:'Pay research and compensation reports.'},
+ {n:'Revelio Labs public labor statistics',t:'Job market',u:'https://www.reveliolabs.com/public-labor-statistics/',d:'Independent monthly job-posting and hiring data.'},
+ {n:'Lightcast research',t:'Job market',u:'https://lightcast.io/resources/research',d:'Labor-market and skills research.'},
+ {n:'Staffing Industry Analysts',t:'Staffing',u:'https://www.staffingindustry.com/',d:'Staffing market news and forecasts.'},
+ {n:'Vaco resources (Talent Pulse and market reports)',t:'Our own data',u:'https://www.vaco.com/resources/',d:'Our own reports are the strongest proof that we are the hiring experts. Lead with them.'}
+];
+function hubHtml(){
+  return '<section class="hub"><h2>Hiring data sources</h2><p class="lead">The platforms people trust for hiring and compensation data. Open one, pull a number, and build a post around it. Always cite the source and date.</p><div class="hubgrid">'
+   +HUB.map(function(h){return '<a class="hl" target="_blank" rel="noopener noreferrer" href="'+esc(h.u)+'"><span class="t">'+esc(h.t)+'</span><b>'+esc(h.n)+'</b><span>'+esc(h.d)+'</span><em>Open source &rarr;</em></a>'}).join('')+'</div></section>';
+}
+
+/* =================== image export =================== */
+function cardName(id){var c=$(id),a=c&&c.closest('.ex'),t=a?a.querySelector('h3').textContent:'post';return t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,50)||'post'}
+function dlCanvas(id){var c=$(id);if(!c)return;c.toBlob(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=cardName(id)+'.png';document.body.appendChild(a);a.click();a.remove()},'image/png')}
+function cpCanvas(id){var c=$(id);if(!c)return;c.toBlob(function(b){if(navigator.clipboard&&window.ClipboardItem)navigator.clipboard.write([new ClipboardItem({'image/png':b})]).then(function(){toast('Image copied. Paste it into LinkedIn with Ctrl+V')}).catch(function(){toast('Copy blocked here. Use Download PNG')});else toast('Copy not supported here. Use Download PNG')},'image/png')}
+/* =================== follow + learning + sources =================== */
+var TC=null;
+function follow(){try{return JSON.parse(localStorage.getItem('lcs_follow')||'{}')}catch(e){return {}}}
+function mysrc(){try{return JSON.parse(localStorage.getItem('lcs_mysrc')||'[]')}catch(e){return []}}
+var STOP={that:1,this:1,with:1,from:1,have:1,will:1,their:1,they:1,about:1,after:1,more:1,than:1,over:1,into:1,your:1,what:1,when:1,says:1,said:1,could:1,would:1,year:1,years:1,week:1,new:1,how:1,why:1,are:1,the:1,and:1,for:1,but:1,not:1,you:1,its:1};
+function toks(t){return String(t||'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(function(w){return w.length>3&&!STOP[w]})}
+function taste(){
+  var S=stars(),D=dels(),U=used(),T={src:{},kind:{},cat:{},tok:{}};
+  ITEMS.forEach(function(i){
+    var w=S[i.id]?3:D[i.id]?-2:U[i.id]?1:0;if(!w)return;
+    T.src[i.source]=(T.src[i.source]||0)+w;T.kind[i.kind]=(T.kind[i.kind]||0)+w;
+    (i.categories||[]).forEach(function(c){T.cat[c]=(T.cat[c]||0)+w});
+    toks(i.title).forEach(function(k){T.tok[k]=(T.tok[k]||0)+w});
+  });
+  return T;
+}
+function tscore(i){
+  if(stars()[i.id]||dels()[i.id])return 0;
+  var T=TC||(TC=taste()),f=follow(),n=0,k;
+  if(f[i.source])n+=4;
+  n+=Math.max(-3,Math.min(4,(T.src[i.source]||0)));
+  n+=Math.max(-2,Math.min(2,(T.kind[i.kind]||0)*0.3));
+  (i.categories||[]).forEach(function(c){n+=Math.max(-1,Math.min(1.5,(T.cat[c]||0)*0.25))});
+  var tk=0;toks(i.title).forEach(function(w){tk+=(T.tok[w]||0)});n+=Math.max(-2,Math.min(3,tk*0.2));
+  return n;
+}
+var WATCH=[
+ {t:'Passive and open-to-move candidates',re:/passive|open to (new|work)|willing to (change|switch)|job seekers|quit/i,src:'LinkedIn Talent Insights, Gallup, Jobvite, Indeed Hiring Lab',e:'Elevate claim, unverified: 80% open to a new job; 52% of fills are passive.'},
+ {t:'Networking and referrals',re:/referral|network/i,src:'LinkedIn, SHRM, Jobvite, ERIN',e:'Elevate claim, unverified: 70% of jobs filled through networking; referrals far likelier to place.'},
+ {t:'Resumes, ATS and application volume',re:/\bATS\b|applicant tracking|applications?|resume/i,src:'Greenhouse, Glassdoor, Ladders eye-tracking study',e:'Elevate claim, unverified: 75% of resumes rejected by an ATS; 250+ applications per posting.'},
+ {t:'Time to fill and top-candidate speed',re:/time[- ]to[- ](fill|hire)|days to (fill|hire)|open (role|position)/i,src:'SHRM benchmarking, LinkedIn, Dice, Robert Half',e:'Elevate claim, unverified: IT openings stay open about 42 days; top candidates gone in about 10.'},
+ {t:'Tenure and job-hopping in tech',re:/tenure|job[- ]hop|turnover|quits/i,src:'BLS Employee Tenure, Dice, JOLTS quits rate',e:'Elevate claim, unverified: 2-3 years average tenure in tech.'},
+ {t:'Candidate experience and offer declines',re:/candidate experience|declin|ghost|offer/i,src:'Talent Board CandE, Greenhouse, Gartner',e:'Elevate claim, unverified: 66% influenced by experience; 26% declined after a poor one.'},
+ {t:'Client view of staffing firms',re:/staffing (firm|agenc)|vendor|hiring manager/i,src:'Staffing Industry Analysts, Gartner, Forrester',e:'Elevate claim, unverified: #1 client complaint is vendors not understanding the business.'},
+ {t:'Trusted introductions in B2B buying',re:/buyer|b2b|introduc|warm/i,src:'Gartner, LinkedIn Sales Solutions, Forrester',e:'Elevate claim, unverified: 84% of B2B meetings set by someone other than the rep.'}
+];
+function srcRows(){
+  var m={};ITEMS.forEach(function(i){if(!i.source)return;var r=m[i.source]||(m[i.source]={n:0,fresh:0,star:0,del:0,url:i.url});r.n++;if(isNew(i))r.fresh++;if(stars()[i.id])r.star++;if(dels()[i.id])r.del++});
+  return Object.keys(m).map(function(k){return {name:k,r:m[k]}}).sort(function(a,b){return (follow()[b.name]?1:0)-(follow()[a.name]?1:0)||b.r.star-a.r.star||b.r.fresh-a.r.fresh||b.r.n-a.r.n});
+}
+function origin(u){try{return new URL(u).origin}catch(e){return ''}}
+function renderSources(){
+  var F=follow(),T=taste(),h='';
+  var topn=function(o,n,neg){return Object.keys(o).filter(function(k){return neg?o[k]<0:o[k]>0}).sort(function(a,b){return neg?o[a]-o[b]:o[b]-o[a]}).slice(0,n)};
+  var learnedSrc=topn(T.src,6),learnedTok=topn(T.tok,10),learnedKind=topn(T.kind,4),mutedSrc=topn(T.src,5,true),mutedTok=topn(T.tok,6,true);
+  h+='<h2 class="sec">What the studio has learned from you<small>It ranks items higher from sources, kinds and topics you star, use or follow, and lower from ones you delete. It sits in this browser.</small></h2>';
+  if(!learnedSrc.length&&!learnedTok.length&&!mutedSrc.length)h+='<div class="empty">Nothing learned yet. Star the posts you like and delete the ones you do not. Items you would probably like get a green <b>Picked for you</b> badge.</div>';
+  else h+='<div class="wl">'
+    +(learnedSrc.length?'<div class="m">Sources you like</div>'+learnedSrc.map(function(x){return '<span class="chipx">'+esc(x)+'</span>'}).join(''):'')
+    +(learnedKind.length?'<div class="m">Kinds of content</div>'+learnedKind.map(function(x){return '<span class="chipx">'+esc(KIND[x]||x)+'</span>'}).join(''):'')
+    +(learnedTok.length?'<div class="m">Topics</div>'+learnedTok.map(function(x){return '<span class="chipx">'+esc(x)+'</span>'}).join(''):'')
+    +((mutedSrc.length||mutedTok.length)?'<div class="m">Ranked lower (you deleted these)</div>'+mutedSrc.concat(mutedTok).map(function(x){return '<span class="chipx" style="opacity:.6">'+esc(x)+'</span>'}).join(''):'')
+    +'</div>';
+  h+='<div class="row" style="margin:10px 0"><button class="btn accent" id="dlPrefs">Download preferences for the weekly scan</button><button class="btn ghost" id="resetLearn">Reset what it learned</button></div><div class="note">Save the downloaded file as <code>data/prefs.json</code> in this folder. The Monday scan then also searches every source you follow and reads any feed you add.</div>';
+
+  h+='<h2 class="sec">Add a source<small>Any site, report or feed you want to keep. Give an RSS feed address to have the weekly scan read it.</small></h2>'
+   +'<div class="frm"><input id="msName" placeholder="Name, for example Dice"><input id="msUrl" placeholder="Website address"><input id="msFeed" placeholder="RSS feed address (optional)"><input id="msNote" placeholder="Note (optional)"></div><button class="btn accent" id="addSrc">Save source</button>';
+  var ms=mysrc();
+  if(ms.length)h+='<div style="margin-top:12px">'+ms.map(function(x,k){return '<div class="srcrow"><b>'+esc(x.name)+'</b><span class="m">'+esc(x.note||'')+(x.feed?' · feed added':'')+'</span>'+(x.url?'<a class="btn ghost" target="_blank" rel="noopener noreferrer" href="'+esc(x.url)+'">Open</a>':'')+'<button class="btn ghost" data-rmsrc="'+k+'">Remove</button></div>'}).join('')+'</div>';
+
+  h+='<h2 class="sec">Stats to watch for<small>Topics from the Elevate sales framework. We look for independently published numbers on these. Elevate figures are training claims, so never post them. Only use a number with a named source and date.</small></h2>';
+  WATCH.forEach(function(w){
+    var hits=ITEMS.filter(function(i){return visible(i)&&(i.kind==='hiring-data'||i.kind==='industry')&&isNew(i)&&w.re.test(i.title)}).slice(0,3);
+    h+='<div class="wl"><h4>'+esc(w.t)+'</h4><div class="m">Where to source it: '+esc(w.src)+'</div><div class="m" style="opacity:.8">'+esc(w.e)+'</div>'
+     +(hits.length?'<ul>'+hits.map(function(i){return '<li><a target="_blank" rel="noopener noreferrer" href="'+esc(i.url)+'">'+esc(i.title)+'</a> <span class="m">'+esc(i.source)+' · '+esc(fmt(i.published))+'</span> <button class="btn ghost" data-build="'+esc(i.id)+'">Build post</button></li>'}).join('')+'</ul>':'<div class="m">No sourced item this week yet.</div>')+'</div>';
+  });
+
+  h+='<h2 class="sec">Reference platforms<small>Hiring and compensation data people trust. Always cite the source and date.</small></h2><div class="hubgrid">'
+   +HUB.map(function(x){return '<a class="hl" target="_blank" rel="noopener noreferrer" href="'+esc(x.u)+'"><span class="t">'+esc(x.t)+'</span><b>'+esc(x.n)+'</b><span>'+esc(x.d)+'</span><em>Open source &rarr;</em></a>'}).join('')+'</div>';
+
+  h+='<h2 class="sec">Every source in your scan<small>Follow one and its items rank higher and the weekly scan searches it by name.</small></h2>';
+  srcRows().forEach(function(x){
+    var o=origin(x.r.url);
+    h+='<div class="srcrow"><b>'+esc(x.name)+'</b><span class="m">'+x.r.n+' items · '+x.r.fresh+' new this week'+(x.r.star?' · '+x.r.star+' starred':'')+(x.r.del?' · '+x.r.del+' deleted':'')+'</span>'
+     +(o?'<a class="btn ghost" target="_blank" rel="noopener noreferrer" href="'+esc(o)+'">Site</a>':'')
+     +'<button class="btn '+(F[x.name]?'accent':'ghost')+'" data-follow="'+esc(x.name)+'">'+(F[x.name]?'Following \u2713':'Follow')+'</button></div>';
+  });
+  $('list').innerHTML=h;
+}
+function addSrc(){
+  var n=$('msName').value.trim();if(!n){toast('Give the source a name');return}
+  var ms=mysrc();ms.push({name:n,url:$('msUrl').value.trim(),feed:$('msFeed').value.trim(),note:$('msNote').value.trim(),at:Date.now()});
+  localStorage.setItem('lcs_mysrc',JSON.stringify(ms));kpis();render();toast('Source saved')
+}
+function dlPrefs(){
+  var f=Object.keys(follow()),ms=mysrc();ms.forEach(function(x){if(f.indexOf(x.name)<0)f.push(x.name)});
+  var o={updated:new Date().toISOString(),follow:f,feeds:ms.filter(function(x){return x.feed}).map(function(x){return {name:x.name,feed:x.feed}})};
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,2)],{type:'application/json'}));a.download='prefs.json';document.body.appendChild(a);a.click();a.remove();
+  toast('Saved prefs.json. Move it into the data folder.')
+}
+function matches(i,tab){
+  if(tab==='week')return isNew(i);
+  if(tab==='starred')return !!stars()[i.id];
+  if(tab==='following')return !!follow()[i.source]&&isNew(i);
+  if(tab==='hiring')return i.kind==='job'&&isNew(i);
+  if(tab==='hiringdata')return i.kind==='hiring-data'&&isNew(i);
+  if(tab==='industry')return i.kind==='industry'&&isNew(i);
+  if(tab==='news')return i.kind==='local-news'&&isNew(i);
+  if(tab==='cases')return isCase(i);
+  return true;
+}
+function visible(i){return !dels()[i.id]}
+function kpis(){
+  var n=ITEMS.filter(function(i){return visible(i)&&isNew(i)});
+  var k=[[n.length,'New in the last 7 days'],[n.filter(function(i){return i.kind==='job'}).length,'New open roles'],[n.filter(function(i){return i.kind==='hiring-data'}).length,'Hiring-data stories'],
+    [n.filter(isGartner).length,'Gartner items (4-week window)'],[Object.keys(stars()).length,'Starred']];
+  $('kpis').innerHTML=k.map(function(x){return '<div class="kpi"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join('');
+  $('sub').textContent='Ready-to-post content from the last 7 days · '+(FEED.generated?'last scan '+fmt(FEED.generated):'no scan yet')+(window.JOBS?' · jobs pulled '+fmt(window.JOBS.pulled):'');
+  var cats={};ITEMS.forEach(function(i){(i.categories||[]).forEach(function(c){cats[c]=1})});
+  $('fCat').innerHTML='<option value="">All</option>'+Object.keys(cats).sort().map(function(c){return '<option>'+esc(c)+'</option>'}).join('');
+  tabCounts();
+}
+function tabCounts(){
+  document.querySelectorAll('[data-n]').forEach(function(el){var t=el.getAttribute('data-n');
+    if(t==='saved'){el.textContent=SAVED.length||'';return}
+    if(t==='sources'){el.textContent=Object.keys(follow()).length+mysrc().length||'';return}
+    el.textContent=ITEMS.filter(function(i){return visible(i)&&matches(i,t)}).length});
+}
+
+/* =================== lists =================== */
+function filtered(){
+  var q=$('fQ').value.toLowerCase(),r=$('fReg').value,c=$('fCat').value,b=$('fBrand').value,su=$('fUsed').checked,sd=$('fDel').checked,u=used(),d=dels(),s=stars();
+  return ITEMS.filter(function(i){
+    if(d[i.id]&&!sd)return false;
+    if(!matches(i,st.tab))return false;
+    if(r&&i.region!==r)return false;
+    if(c&&(i.categories||[]).indexOf(c)<0)return false;
+    if(b&&i.brand!==b)return false;
+    if(q&&(i.title+' '+(i.summary||'')).toLowerCase().indexOf(q)<0)return false;
+    if(!su&&u[i.id]&&st.tab!=='starred')return false;
+    return true;
+  }).sort(function(a,b){var sa=s[a.id]?1:0,sb=s[b.id]?1:0;if(sa!==sb)return sb-sa;var ta=tscore(a),tb=tscore(b);if(Math.abs(ta-tb)>=1)return tb-ta;return new Date(b.published)-new Date(a.published)});
+}
+var SVG_STAR='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2 6.3 20.3l1.2-6.4L2.8 9.5l6.4-.8z"/></svg>';
+var SVG_DEL='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
+function render(){
+  TC=null;$('filters').style.display=(st.tab==='examples'||st.tab==='saved'||st.tab==='sources'||st.tab==='library'||st.tab==='cands')?'none':'flex';
+  tabCounts();
+  if(st.tab==='examples')return renderExamples();
+  if(st.tab==='saved')return renderSaved();
+  if(st.tab==='library')return renderLibrary();
+  if(st.tab==='cands')return renderCands();
+  if(st.tab==='sources')return renderSources();
+  var rows=filtered(),h=st.tab==='hiringdata'?hubHtml():'';
+  if(st.tab==='hiring'&&rows.length)h+='<div class="row" style="margin:0 0 14px"><button class="btn accent" id="buildList">Build a Now hiring list from these '+rows.length+' roles</button><span class="note">Client names, locations and pay are never included. Add locations yourself.</span></div>';
+  var sh=stars(),dl=dels();
+  if(!ITEMS.length){h+='<div class="empty"><b>No scan data yet.</b><br>Run <code>run-scan.bat</code> in this folder, then reload.</div>'}
+  else if(!rows.length){h+='<div class="empty">Nothing here. '+(st.tab==='starred'?'Star items you like and they collect here.':(st.tab==='cases'||st.tab==='all')?'Try clearing a filter.':'No brand-new items in the last '+NEW_DAYS+' days for this view. That is normal in a quiet week.')+'</div>'}
+  rows.forEach(function(i){
+    var u=used()[i.id],star=!!sh[i.id],del=!!dl[i.id];
+    var img=(i.image&&isCase(i))?'<img class="thumb" loading="lazy" referrerpolicy="no-referrer" alt="" src="'+esc(i.image)+'">':'';
+    h+='<article class="card k-'+esc(i.kind)+(img?' has-img':'')+(star?' is-star':'')+(del?' is-del':'')+'">'+img+'<div><div class="badges">'
+      +(isNew(i)?'<span class="b new">New</span>':'<span class="b lib">Library</span>')
+      +(tscore(i)>=3?'<span class="b pick" title="Ranked up from what you star, use and follow">Picked for you</span>':'')
+      +'<span class="b">'+esc(KIND[i.kind]||i.kind)+'</span>'
+      +(isGartner(i)?'<span class="b gart">Gartner</span>':'')
+      +(i.brand?'<span class="b '+(i.brand==='Vaco'?'vaco':'hs')+'">'+esc(i.brand)+'</span>':'')
+      +(i.region&&i.region!=='Hiring'&&i.region!=='Industry'?'<span class="b reg">'+esc(i.region)+'</span>':'')
+      +(i.stat?'<span class="b">Stat</span>':'')
+      +(i.categories||[]).slice(0,2).map(function(c){return '<span class="b">'+esc(c)+'</span>'}).join('')
+      +'</div><h3>'+esc(i.title)+'</h3>'
+      +'<div class="meta">'+esc(i.source)+' · '+esc(fmt(i.published))+'</div>'
+      +(i.summary?'<p class="sum">'+esc(i.summary)+'</p>':'')
+      +((i.facts&&i.facts.length)?'<ul class="facts">'+i.facts.slice(0,2).map(function(f){return '<li>'+esc(f)+'</li>'}).join('')+'</ul>':'')
+      +'<div class="row"><button class="btn accent" data-build="'+esc(i.id)+'">Build post</button>'
+      +(i.url?'<a class="btn ghost" target="_blank" rel="noopener noreferrer" href="'+esc(i.url)+'">Open source</a>':'')
+      +'<button class="btn ghost" data-used="'+esc(i.id)+'">'+(u?'Unmark used':'Mark used')+'</button>'
+      +(i.source&&!isCase(i)&&i.kind!=='job'?'<button class="btn ghost" data-follow="'+esc(i.source)+'">'+(follow()[i.source]?'Following \u2713':'Follow '+esc(i.source))+'</button>':'')+'<label class="pickc"><input type="checkbox" data-pick="'+esc(i.id)+'"'+(st.pick[i.id]?' checked':'')+'> Combine</label><span class="sp"></span>'
+      +'<button class="icon star" data-star="'+esc(i.id)+'" aria-pressed="'+star+'" aria-label="'+(star?'Remove star':'Star this')+'" title="'+(star?'Remove star':'Star this')+'">'+SVG_STAR+'</button>'
+      +(del?'<button class="btn ghost" data-restore="'+esc(i.id)+'">Restore</button>':'<button class="icon del" data-del="'+esc(i.id)+'" aria-label="Delete" title="Delete">'+SVG_DEL+'</button>')
+      +'</div></div></article>';
+  });
+  $('list').innerHTML=h;
+}
+$('list').onclick=function(e){
+  var b=e.target.closest('[data-build]'),u=e.target.closest('[data-used]'),x=e.target.closest('[data-ex]'),sr=e.target.closest('[data-star]'),d=e.target.closest('[data-del]'),rs=e.target.closest('[data-restore]');
+  var sv=e.target.closest('[data-saved-open]'),sd=e.target.closest('[data-saved-del]'),sc=e.target.closest('[data-saved-copy]'),up=e.target.closest('#addDesign');
+  if(b)openItem(b.dataset.build);
+  if(u){setUsed(u.dataset.used,!used()[u.dataset.used]);render()}
+  if(x)openExample(+x.dataset.ex);
+  if(sr){var id=sr.dataset.star,on=!stars()[id];setFlag('lcs_star',id,on);kpis();render();toast(on?'Starred':'Star removed')}
+  if(d){var id2=d.dataset.del;setFlag('lcs_del',id2,true);kpis();render();toast('Deleted','Undo',function(){setFlag('lcs_del',id2,false);kpis();render()})}
+  if(rs){setFlag('lcs_del',rs.dataset.restore,false);kpis();render();toast('Restored')}
+  if(sv)openSaved(sv.dataset.savedOpen);
+  var ao=e.target.closest('[data-autoopen]');if(ao)openItem(ao.dataset.autoopen);
+  if(sd)deleteSaved(sd.dataset.savedDel);
+  if(sc)copySaved(sc.dataset.savedCopy);
+  if(e.target.closest('#buildList'))buildJobList();
+  var dl=e.target.closest('[data-dl]');if(dl)dlCanvas(dl.dataset.dl);
+  var cp=e.target.closest('[data-cp]');if(cp)cpCanvas(cp.dataset.cp);
+  if(e.target.closest('#dlAll')){var cs=[].slice.call(document.querySelectorAll('#list .ex canvas')),k=0;(function nx(){if(k>=cs.length)return;dlCanvas(cs[k++].id);setTimeout(nx,450)})();toast('Downloading '+cs.length+' images')}
+  var fo=e.target.closest('[data-follow]');if(fo){var fs_=fo.dataset.follow,fm=follow(),on_=!fm[fs_];if(on_)fm[fs_]=Date.now();else delete fm[fs_];localStorage.setItem('lcs_follow',JSON.stringify(fm));kpis();render();toast(on_?'Following '+fs_+'. Its items now rank higher and the weekly scan searches it.':'Unfollowed '+fs_)}
+  if(e.target.closest('#addSrc'))addSrc();
+  var rm=e.target.closest('[data-rmsrc]');if(rm){var ms=mysrc();ms.splice(+rm.dataset.rmsrc,1);localStorage.setItem('lcs_mysrc',JSON.stringify(ms));kpis();render()}
+  if(e.target.closest('#dlPrefs'))dlPrefs();
+  if(e.target.closest('#resetLearn')){['lcs_star','lcs_del','lcs_used'].forEach(function(k){localStorage.removeItem(k)});kpis();render();toast('Learning reset')}
+};
+document.querySelectorAll('.tab').forEach(function(t){t.onclick=function(){st.tab=t.dataset.tab;document.querySelectorAll('.tab').forEach(function(x){x.setAttribute('aria-selected',x===t)});render()}});
+['fReg','fCat','fBrand','fQ','fUsed','fDel'].forEach(function(id){$(id).oninput=render;$(id).onchange=render});
+
+/* =================== post writer =================== */
+function setVoice(v){$('cVoice').value=(v==='plain'||v==='company')?v:'tie'}
+function modeLabel(layout,v){return (layout==='hiring'||layout==='joblist')?'Hiring post':v==='plain'?'Straight info':'Ties to our services'}
+function pv(arr,salt){return arr[hash((st.cur?st.cur.id:'')+'|'+salt+'|'+st.variant)%arr.length]}
+var TAKES={
+ 'AI and automation':{
+  sales:["The technology is rarely the hard part. Ownership, testing, and governance are, and those take people and a plan.","When AI starts to touch customers or regulated decisions, it stops being an experiment and becomes an operating requirement. That changes who needs to be in the room."],
+  recruiter:["Behind a headline like this is a hiring plan: who owns it, who tests it, and who runs it day to day.","The skills that matter here are not just building AI. They are testing it, governing it, and keeping it running."]},
+ 'Cybersecurity':{
+  sales:["Whatever the cause turns out to be, the useful question is simple: if this happened to us tomorrow, who does what in the first hour?","Incident response is a people and process test as much as a tools test. It is worth rehearsing before you need it."],
+  recruiter:["Behind every incident is a team that has to find it, contain it, and explain it. Those are the roles I think about when I read a story like this.","Security hiring plans often get a second look after stories like this one."]},
+ 'Cloud modernization':{
+  sales:["Infrastructure decisions are workforce decisions too. Someone has to build it, run it, and secure it.","Capacity is the visible part. The harder part is having the right people to operate what gets built."],
+  recruiter:["Infrastructure growth means field techs, network engineers, and security staff. The people side rarely makes the headline.","Every build-out needs hands-on people. That is where I spend a lot of my time."]},
+ 'Data and analytics':{
+  sales:["Good data work starts with a clear owner and a clear question. The tools come second.","Most data programs stall on ownership, not technology."],
+  recruiter:["Data engineers and analysts who can explain their work in plain language are the ones teams keep.","Data roles are only as useful as the questions the business gives them."]},
+ 'Digital transformation':{
+  sales:["Transformation programs succeed or stall on execution, not on the strategy deck.","The strategy is usually fine. The delivery plan is where programs get tested."],
+  recruiter:["Transformation work needs a mix of permanent leaders and flexible contract talent. Getting that mix right is a skill of its own.","Every transformation program has a staffing plan behind it, whether anyone writes it down or not."]},
+ 'Software engineering':{
+  sales:["Release speed and quality usually trade off only when the process is fragmented. Fix the process and both improve.","Software delivery is a team sport. The right testing and tooling decisions matter as much as the code."],
+  recruiter:["Strong engineers want clarity: clear scope, clear stack, clear next steps.","The best engineering searches start with a short, honest conversation about the problem to solve."]},
+ 'Technology hiring':{
+  sales:["Hiring plans are delivery plans. If the team is not there, the roadmap is not either.","The talent question is now part of every technology strategy conversation."],
+  recruiter:["The tech talent market rewards clarity: clear scope, clear pay, clear next steps.","Candidates respond to specifics. Vague roles get vague interest."]},
+ '_':{
+  sales:["The headline is the easy part. The harder part is who has to act on it on Monday.","Worth a read if you lead technology or delivery."],
+  recruiter:["Every story like this turns into a staffing question a few weeks later.","The people side of this story is the part I keep thinking about."]}
+};
+var TIE={
+ 'AI and automation':"This is the work Highspring's consulting teams do alongside clients: taking AI from pilot to something tested, governed and running. Vaco places the engineers, data and QA people who keep it running.",
+ 'Cybersecurity':"Highspring helps teams build the security and response practices behind this. Vaco recruits the analysts and engineers who staff them, on contract or direct hire.",
+ 'Cloud modernization':"Highspring consultants help plan and deliver cloud and infrastructure work. Vaco supplies the infrastructure, network and security talent to build and run it.",
+ 'Data and analytics':"Highspring helps teams get data programs from tooling to decisions. Vaco places the data engineers and analysts to carry them.",
+ 'Digital transformation':"Highspring consults on delivery, and Vaco supplies the flexible and permanent talent behind a transformation plan.",
+ 'Software engineering':"Highspring helps teams steady delivery and testing. Vaco places developers and QA engineers on contract or direct hire.",
+ 'Technology hiring':"Hiring is what Vaco does every day for technology teams in the Northeast, on contract or direct hire. Highspring adds the consulting side when the problem is bigger than a seat.",
+ '_':"Highspring consults on technology delivery and Vaco places the talent behind it. If that sounds like your week, let's talk."
+};
+function hashtags(i,voice){
+  var c=(i.categories||[])[0];var base=HASH[c]||'#Technology';
+  var extra=voice==='recruiter'?'#TechHiring':'';var br=BRANDS[st.brand].tag;
+  var reg=i.region&&REGION[i.region]&&i.region!=='Industry'?'#'+REGION[i.region].replace(/\s/g,''):'';
+  return [base,extra,reg,br].filter(Boolean).join(' ');
+}
+function buildPost(i,voice){
+  if(!i)return '';
+  var t=i.title,reg=i.region&&i.region!=='Industry'?REGION[i.region]:'your market',src=i.source+' ('+fmt(i.published)+')';
+  if(i.kind==='job'){
+    var j=i.job||{},meta=[j.type,j.work].filter(Boolean).join(' · ');
+    var tags='#Hiring #TechJobs '+(j.lane==='Infrastructure'?'#Infrastructure':j.lane==='Development'?'#SoftwareDevelopment':'#ITJobs')+' '+BRANDS[st.brand].tag;
+    var rq=(j.req&&j.req.length)?j.req:['[Add requirement 1 from the job description]','[Add requirement 2]','[Add requirement 3]'];
+    return `We're hiring: ${t}\n\n${meta}\n\n${j.desc?j.desc+'\n\n':''}What you'll need:\n${rq.map(function(x){return '• '+x}).join('\n')}\n\nInterested, or know someone who fits? Message me, or apply at vaco.com/about/careers.\n\n${tags}`;
+  }
+  var plain=voice==='plain',cat=(i.categories||[])[0],tie=TIE[cat]||TIE._,sname=i.source||'a news source';
+  var ask=pv(["What are you seeing on your side?","How is your team reading it?","Where does this sit on your 2027 plan?"],'close');
+  if(i.kind==='industry'){
+    var open=pv([`I read this from ${sname}: \u201c${t}\u201d`,`This one from ${sname} is worth a look: \u201c${t}\u201d`,`Seeing this from ${sname}: \u201c${t}\u201d`],'ind-o');
+    return `${open}\n\n${plain?ask:tie+'\n\n'+ask}\n\nSource: ${src}\n${i.url}\n\n${hashtags(i,voice)}`;
+  }
+  if(isCase(i)){
+    var fact=(i.facts&&i.facts[0])?'\n\nWhat stood out: '+i.facts[0]:'';
+    return `${t}\n\n${i.summary||''}${fact}\n\n${plain?'':pv(["If your team is facing something similar, I am glad to talk through how Highspring approached it.","If this sounds familiar, it is worth ten minutes. Message me and I will share the details."],'case')+'\n\n'}Case study: ${i.url}\n\n${hashtags(i,voice)}`;
+  }
+  var opener=pv([`I read this in ${sname} (${fmt(i.published)}): \u201c${t}\u201d`,`Saw this from ${sname}: \u201c${t}\u201d`,`This one from ${sname} caught my eye: \u201c${t}\u201d`],'open');
+  var gist=i.summary?'\n\n'+i.summary:'';
+  return `${opener}${gist}\n\n${plain?ask:tie+'\n\n'+ask}\n\nSource: ${src}\n${i.url}\n\n${hashtags(i,voice)}`;
+}
+function claudePrompt(){
+  var i=st.cur,v=$('cVoice').value;
+  var who=v==='company'?'the Highspring / Vaco by Highspring company page':'me, a Northeast technology and digital leader at Vaco by Highspring, in first person (open with what I read and where)';
+  return 'Write a LinkedIn post as '+who+' about the item below.\n\nVoice: natural, direct, confident, first person. Short paragraphs, no buzzwords, no hype.\n'
+  +'Open with "I read this from <source>:" and the headline. Then '+(v==='plain'?'keep it straight info with no pitch':'tie it back to Vaco staffing and Highspring consulting capabilities, only as far as our approved capability list supports')+'.  End with a low-friction question or next step and 2-4 hashtags. Under 1,300 characters.\n'
+  +'Hard rules: use ONLY facts in the source below. Do not invent statistics, client names, results, ROI, or capabilities. Never name a client for a job order.\n\n'
+  +'TYPE: '+(KIND[i.kind]||i.kind)+'\nTITLE: '+i.title+'\nSOURCE: '+i.source+' · '+fmt(i.published)+'\n'+(i.url?'LINK: '+i.url+'\n':'')
+  +(i.summary?'SUMMARY: '+i.summary+'\n':'')+(i.excerpt?'EXCERPT: '+i.excerpt+'\n':'')
+  +((i.facts&&i.facts.length)?'FACT SENTENCES FROM THE PAGE:\n'+i.facts.map(function(f){return '- '+f}).join('\n')+'\n':'');
+}
+
+/* =================== examples =================== */
+function capEx(){
+  var C=[
+   ['AI and automation','From AI pilot to AI in production','Taking AI from pilot to something tested, governed and running.','frame','circuit',"Most AI pilots do not fail on the model. They stall on testing, governance and the people to keep them running.\n\nThat is the work Highspring's consulting teams do alongside clients: taking AI from pilot to something tested, governed and running. And Vaco places the engineers, data and QA people who keep it running.\n\nIf you have a pilot that has not moved in a quarter, let's talk.\n\n#AI #Automation #TechConsulting #VacoByHighspring"],
+   ['Cybersecurity','Security you can staff and sustain','Build the practices. Hire the people who run them.','split','blueprint',"A security plan is only as good as the people running it.\n\nHighspring helps teams build the security and response practices. Vaco recruits the analysts and engineers who staff them, on contract or direct hire.\n\nIf your plan is ahead of your headcount, let's talk.\n\n#Cybersecurity #InfoSec #ITStaffing #VacoByHighspring"],
+   ['Cloud modernization','Cloud work needs both a plan and the people','Consulting to plan it. Talent to build and run it.','poster','hex',"Cloud and infrastructure projects need two things at once: a plan, and the people to carry it out.\n\nHighspring consultants help plan and deliver the work. Vaco supplies the infrastructure, network and security talent to build and run it.\n\nPlanning a move in 2027? Let's talk.\n\n#CloudComputing #Infrastructure #ITStaffing #VacoByHighspring"],
+   ['Data and analytics','From data tooling to decisions','Get the program past the tools and into the business.','bigtype','waves',"Plenty of teams have the data tools. Fewer have the programs that turn them into decisions.\n\nHighspring helps get data programs from tooling to decisions. Vaco places the data engineers and analysts to carry them.\n\nIf your dashboards are ahead of your decisions, let's talk.\n\n#Data #Analytics #DataEngineering #VacoByHighspring"],
+   ['Digital transformation','A transformation plan needs flexible talent','Delivery guidance and the people behind the plan.','spotlight','rays',"A transformation plan is a start. The talent behind it is what gets it delivered.\n\nHighspring consults on delivery, and Vaco supplies the flexible and permanent talent behind it.\n\nIf you have a plan and need the team, let's talk.\n\n#DigitalTransformation #ITStaffing #VacoByHighspring"],
+   ['Software engineering','Steady delivery, tested and staffed','Developers and QA engineers, contract or direct hire.','photo','cubes',"Steady software delivery comes down to good process and the right people.\n\nHighspring helps teams steady delivery and testing. Vaco places developers and QA engineers on contract or direct hire.\n\nIf your roadmap is ahead of your team, let's talk.\n\n#SoftwareEngineering #QA #TechHiring #VacoByHighspring"],
+   ['Technology hiring','Technology hiring, every day','Contract or direct hire across the Northeast.','frame','topo',"Hiring is what Vaco does every day for technology teams in the Northeast, on contract or direct hire.\n\nWhen the problem is bigger than a seat, Highspring adds the consulting side.\n\nIf you have an opening, or a problem behind it, let's talk.\n\n#TechHiring #ITStaffing #NorthernNewJersey #NYC #VacoByHighspring"]
+  ];
+  return C.map(function(x,k){return {tag:'Capability',title:x[1],voice:'company',brand:k%3===2?'hs':'vaco',layout:x[3],style:x[4],fmt:'1080x1080',theme:'light',
+    kick:'Capabilities · '+x[0],head:x[1],stat:'',sub:x[2],cta:"Let's talk",src:'Vaco by Highspring',post:x[5],
+    note:'Capability post. Evergreen wording from your own service positioning, no statistics or client names. Pick a different theme on the card, or add a photo from the Image library.'}})
+}
+function examples(){
+  var gj=find('AI-related job creation'),ins=find('Connecticut insurers may have'),nj=find('NJ labor department investigates'),cs=find('AI-Driven QA');
+  return [
+  {tag:'New this week',title:'7 infrastructure roles',voice:'recruiter',brand:'vaco',layout:'hiring',style:'network',fmt:'1080x1350',
+   kick:"We're hiring · Infrastructure & security",head:'7 infrastructure and security roles',stat:'',sub:'Contract · Field tech · Telecom · Security · Desktop',cta:'Message me',src:'New this week · Vaco by Highspring',
+   post:"Seven infrastructure and security roles opened on my desk this week.\n\nHere is what is in the mix:\n• Field and data center techs\n• Infrastructure and telecom analysts\n• A junior security analyst\n• A card access and security tech\n• AV and desktop support\n\nAll contract, and a couple are junior-level.\n\nIf that is your lane, or you know someone who is looking, message me. A short conversation is all it takes to start.\n\n#Hiring #ITJobs #Infrastructure #Cybersecurity #VacoByHighspring",
+   note:'From the Trello contract board: 7 infra-lane orders created Dec 7 to Dec 10. Client names, locations and pay are left out.'},
+  {tag:'New this week',title:'Connecticut insurers and AI testing',voice:'sales',brand:'hs',layout:'headline',style:'data',fmt:'1200x627',
+   kick:'AI and automation · Connecticut',head:'Connecticut insurers may have to test the AI behind key decisions',stat:'',sub:'From experiment to something you can be asked to prove.',cta:'Read the story',src:'CT Insider · Dec 10, 2026',
+   post:"I read this in CT Insider (Dec 10, 2026): \u201cConnecticut insurers may have to test the AI behind key decisions.\u201d\n\nWhatever the final rule looks like, AI that touches customers is moving from experiment to something you can be asked to prove. Someone has to own testing, build the evidence, and keep it current as models change.\n\nThat is the work Highspring's consulting teams do with clients: getting AI from pilot to tested, governed and running. Vaco places the QA, data and engineering people who keep it running.\n\nWho owns that at your company today?\n\nSource: CT Insider (Dec 10, 2026)\n"+(ins?ins.url:'')+"\n\n#AI #Insurance #Governance #Connecticut #Highspring",
+   note:'Local news, published Dec 10, 2026. Also covered by Digital Insurance (Dec 7).',item:ins},
+  {tag:'New this week',title:'13 new searches in a week',voice:'recruiter',brand:'vaco',layout:'stat',style:'aurora',fmt:'1080x1350',
+   kick:'From my desk · Last 7 days',head:'new technology searches opened this week',stat:'13',sub:'7 infrastructure · 4 development and data · 2 direct hire',cta:'Tell me what you need',src:'Vaco by Highspring · Dec 4 to Dec 11, 2026',
+   post:"13 new technology searches opened on my desk in the last week.\n\n7 infrastructure and security\n4 development and data\n2 direct hire\n\nThe mix tells a story: a lot of hands-on infrastructure work, plus a steady need for developers and data people who can ship.\n\nIf you are hiring in any of these areas, I would like to hear what is on your list for early 2027. If you are looking, tell me what you want next.\n\n#TechHiring #ITStaffing #Infrastructure #DataEngineering #VacoByHighspring",
+   note:'Counts are from the Trello contract and perm boards (P1/P2, created in the last 7 days). Confirm you are comfortable sharing pipeline counts before posting.'},
+  {tag:'New this week',title:'NJ cyber incident',voice:'recruiter',brand:'hs',layout:'photo',style:'glass',fmt:'1080x1080',
+   kick:'Cybersecurity · New Jersey',head:'NJ Labor Department investigates cyber breach affecting 112 people',stat:'',sub:'The people behind the response.',cta:'Compare notes',src:'NJBIZ · Dec 10, 2026',
+   post:"I read this in NJBIZ (Dec 10, 2026): \u201cNJ Labor Department investigates cyber breach affecting 112 people.\u201d\n\nI will leave the investigation to the people running it. What I keep thinking about is the team on the other side of an incident: the analysts, engineers and responders who find it, contain it and explain it.\n\nHighspring helps teams build the security and response practices behind this. Vaco recruits the analysts and engineers who staff them, on contract or direct hire.\n\nWhat are you seeing on your side?\n\nSource: NJBIZ (Dec 10, 2026)\n"+(nj?nj.url:'')+"\n\n#Cybersecurity #NewJersey #TechHiring #ITStaffing",
+   note:'Add a photo (Photo + text layout) from Unsplash or Pexels for a stronger image. Facts are limited to the NJBIZ headline.',item:nj},
+  {tag:'Library spotlight (not new)',title:'case study, AI-driven QA',voice:'sales',brand:'hs',layout:'photo',style:'network',fmt:'1200x627',
+   kick:'Case study · Insurance',head:'AI-driven QA cut test failures by 95% for a large P&C insurer',stat:'',sub:'Faster, steadier software releases.',cta:'Read the case study',src:'Highspring case study · Mar 27, 2026',
+   post:"A Canadian property and casualty insurer was stuck with slow, unpredictable software releases. Fragmented QA, brittle UI tests, and frequent failures made every release stressful.\n\nHighspring rebuilt the testing approach with AI-enabled analysis, modern tooling, and a balanced test pyramid.\n\nThe result Highspring reports: test failures down 95% and faster software releases.\n\nIf releases are the part of delivery your team dreads, this is worth ten minutes.\n\nCase study: "+(cs?cs.url:'https://www.highspring.com/resources/case-studies/qa-transformation-software-delivery/')+"\n\n#SoftwareEngineering #QA #AI #DigitalTransformation #Highspring",
+   note:'Published Mar 27, 2026, so it is a library spotlight, not new. No case study was published in the last 7 days. Timely pairing with this week\'s Connecticut insurer AI news.',item:cs},
+
+  {tag:'New this week',title:'Data card: Nov. 2026 jobs report (your numbers)',voice:'recruiter',brand:'vaco',layout:'datacard',style:'aurora',fmt:'1080x1080',theme:'light',
+   kick:'Nov. 2026 Jobs Report',head:"Payrolls stalled.|Tech didn't.",stat:'',sub:'Source: CompTIA, BLS',cta:'',src:'BLS release: Dec. 4, 2026',
+   bars:'Net jobs added in November ; All U.S. jobs=-6K ; Tech jobs=+100K',dumb:'Unemployment rate ; Tech=2.9%/4.0% ; National=4.0%/4.5%',
+   tiles:'~500K|more tech workers than a year ago ; 87%|more postings asking for AI skills than a year ago',
+   post:"Payrolls stalled in November. Tech didn't.\n\nThe BLS jobs report (released Dec. 4) showed U.S. payrolls roughly flat, at -6K. CompTIA's estimate puts tech jobs at +100K for the month.\n\nTech unemployment is 2.9%, against 4.0% nationally. There are about 500K more tech workers than a year ago, and postings asking for AI skills are up 87%.\n\nIf you are planning 2027 hiring, the talent is moving. Let's talk about where.\n\nSources: CompTIA, BLS. Next jobs report: Jan. 8.\n\n#TechHiring #JobsReport #ITStaffing #VacoByHighspring",
+   note:'Built from the numbers in your own Nov. 2026 graphic (CompTIA, BLS). Re-verify them at the source before posting.'},
+  {tag:'New this week',title:'Now hiring list: this week\'s new roles',voice:'recruiter',brand:'vaco',layout:'joblist',style:'aurora',fmt:'1080x1350',theme:'light',
+   kick:'Northeast Technology & Digital',head:'Now hiring.',stat:'',sub:'Know someone great? We pay referral fees.',cta:'',src:'',apply:'vaco.com/about/careers',
+   jobs:'CONTRACT | Sr. Azure / Power Apps Developer | \nCONTRACT | Sr. Dynamics 365 Business Central Developer | \nCONTRACT | Data Analyst | \nCONTRACT | Junior Security Analyst | \nDIRECT HIRE | DB2 Data Modeler | \nDIRECT HIRE | OneSteam Admin | ',
+   post:"Now hiring across Northeast Technology & Digital.\n\nContract:\n• Sr. Azure / Power Apps Developer\n• Sr. Dynamics 365 Business Central Developer\n• Data Analyst\n• Junior Security Analyst\n\nDirect hire:\n• DB2 Data Modeler\n• OneSteam Admin\n\nKnow someone great? Send them my way, or apply at vaco.com/about/careers. We pay referral fees.\n\n#Hiring #TechJobs #ITJobs #VacoByHighspring",
+   note:'Roles are from Trello orders created in the last 7 days (client names, pay and locations left out). Add locations, upload your QR code, and confirm the referral-fee line (copied from your own graphic) is current.'},
+  {tag:'Gartner (allowed past 7 days)',title:'Gartner on AI and jobs',voice:'recruiter',brand:'vaco',layout:'stat',style:'glass',fmt:'1080x1350',theme:'light',
+   kick:'Gartner · AI and jobs',head:'net new jobs from AI by 2030, says Gartner',stat:'1.7M',sub:'10.6M created, 8.9M eliminated. Net positive is not the same as painless.',cta:'Talk 2027 hiring',src:'Gartner via Computerworld · Nov 12, 2026',
+   post:"Gartner expects AI to create a net 1.7 million jobs worldwide by 2030: 10.6 million created, 8.9 million eliminated.\n\nNet positive is not the same as painless. The jobs that go away and the jobs that appear are not in the same place, and they do not need the same skills.\n\nFor hiring leaders, the 2027 question is less \"will AI take jobs\" and more \"do we know which roles we need next, and where those people are?\"\n\nI spend my days on that second question. If it is on your list, let's talk.\n\nSource: Gartner, via Computerworld (Nov 12, 2026)\n"+(gj?gj.url:'')+"\n\n#TechHiring #AI #Gartner #FutureOfWork #VacoByHighspring",
+   note:'Gartner may be up to 4 weeks old; nothing is older than 4 weeks. Figures come from the Computerworld headline; confirm them in Gartner\'s own release before posting.',item:gj}
+  ].filter(function(e){return !(('item' in e)&&!e.item)&&e.title!=='7 infrastructure roles'}).concat(capEx());
+}
+function defaultsFor(i){
+  var cat=(i.categories||[])[0]||'Technology & Digital',voice='tie';
+  var d={voice:voice,style:STYLES[hash(i.id)%STYLES.length],layout:'headline',fmt:'1080x1080',kick:i.region&&REGION[i.region]&&i.region!=='Hiring'&&i.region!=='Industry'?cat+' · '+REGION[i.region]:cat,head:i.title,stat:'',sub:'',cta:'Read the full story',src:i.source+' · '+fmt(i.published),brand:brandKey(i),theme:'light'};
+  if(i.kind==='job'){d.layout='hiring';d.fmt='1080x1350';d.kick="We're hiring";d.sub=(i.summary||'')+((i.job&&i.job.req&&i.job.req.length)?'¦'+i.job.req.join('¦'):'');d.cta='Message me';d.src='New this week · Vaco by Highspring'}
+  else if(i.kind==='industry'||i.kind==='hiring-data'){var m=i.title.match(/\d+(\.\d+)?\s?%/)||i.title.match(/\$?\d[\d,.]*\s?(billion|million|trillion|B|M|T)?/);if(m){d.layout='stat';d.stat=m[0].replace(/\s/g,'');d.fmt='1080x1350'}d.kick=i.kind==='industry'?(isGartner(i)?'Gartner':'Industry stat'):'Hiring market';d.cta='See the data'}
+  else if(isCase(i)){d.layout='photo';d.fmt='1200x627';d.kick='Case study · '+cat;d.sub=i.summary||'';d.cta='Read the case study'}
+  else{d.layout=hash(i.id)%3===0?'photo':LAYPOOL[hash(i.id+'L')%LAYPOOL.length]}
+  if(i.kind==='job'&&hash(i.id)%2===1)d.layout='checklist';
+  return d;
+}
+function autoPost(i,d){var oc=st.cur,ob=st.brand,ov=st.variant;st.cur=i;st.brand=d.brand;st.variant=0;var t=buildPost(i,d.voice);st.cur=oc;st.brand=ob;st.variant=ov;return t}
+function autoGroups(){
+  var vis=ITEMS.filter(visible),nw=vis.filter(isNew),S=stars();
+  var by=function(f,n,arr){return (arr||nw).filter(f).sort(function(a,b){return (S[b.id]?1:0)-(S[a.id]?1:0)||(b.stat?1:0)-(a.stat?1:0)||new Date(b.published)-new Date(a.published)}).slice(0,n)};
+  return [
+   {t:'Open roles, new this week',sub:'One post per role. Client names, pay and locations are never included.',items:by(function(i){return i.kind==='job'},3)},
+   {t:'Local news, NJ / CT / NYC',sub:'Written in your voice: what you read, then a tie-back to our services or straight info.',items:by(function(i){return i.kind==='local-news'},3)},
+   {t:'Hiring-market data',sub:'The "we are the hiring experts" posts: jobs reports, tech hiring, pay.',items:by(function(i){return i.kind==='hiring-data'},3)},
+   {t:'Gartner and industry stats',sub:'Gartner may be up to 4 weeks old; nothing is older than 4 weeks.',items:by(function(i){return i.kind==='industry'},3)},
+   {t:'Case studies',sub:'Only case studies published in the last 4 weeks appear here.',items:by(function(i){return isCase(i)},3,vis)}
+  ].filter(function(g){return g.items.length});
+}
+function renderExamples(){
+  var ex=examples(),h='<div class="row" style="margin:0 0 6px"><button class="btn accent" id="dlAll">Download all images</button><span class="note">Each is a finished PNG sized for LinkedIn. Upload it with the post text from its card.</span></div><h2 class="sec">Hand-built starting points<small>Eight different posts, each with finished text and a graphic. Open one to edit it.</small></h2><div class="exgrid">'+ex.map(function(e,k){
+    return '<article class="ex"><canvas id="exc'+k+'" aria-label="Preview"></canvas><div class="in">'+themeBar('exc'+k)+'<div class="badges"><span class="b '+(e.tag.indexOf('New')===0?'new':'lib')+'">'+esc(e.tag)+'</span><span class="b">'+esc(modeLabel(e.layout,e.voice))+'</span><span class="b">'+esc(e.layout)+'</span></div>'
+    +'<h3>'+esc(e.title)+'</h3><pre>'+esc(e.post)+'</pre><div class="note">'+esc(e.note)+'</div><div class="row"><button class="btn accent" data-ex="'+k+'">Open in composer</button><button class="btn ghost" data-dl="exc'+k+'">Download PNG</button><button class="btn ghost" data-cp="exc'+k+'">Copy image</button></div></div></article>'}).join('')+'</div>';
+  var groups=autoGroups(),jobs=[];
+  groups.forEach(function(g,gi){
+    h+='<h2 class="sec">'+esc(g.t)+'<small>'+esc(g.sub)+'</small></h2><div class="exgrid">'+g.items.map(function(i,ii){
+      var d=defaultsFor(i),post=autoPost(i,d),cid='ac'+gi+'_'+ii;jobs.push([cid,i,d]);var star=!!stars()[i.id];
+      return '<article class="ex"><canvas id="'+cid+'" aria-label="Preview"></canvas><div class="in">'+themeBar(cid)+'<div class="badges">'+(isNew(i)?'<span class="b new">New</span>':'<span class="b lib">Library</span>')+'<span class="b">'+esc(modeLabel(d.layout,d.voice))+'</span><span class="b">'+esc(d.layout)+'</span></div>'
+      +'<h3>'+esc(i.title)+'</h3><div class="meta">'+esc(i.source)+' · '+esc(fmt(i.published))+'</div><pre>'+esc(post)+'</pre>'
+      +'<div class="row"><button class="btn accent" data-autoopen="'+esc(i.id)+'">Open in composer</button><button class="btn ghost" data-dl="'+cid+'">Download PNG</button><button class="btn ghost" data-cp="'+cid+'">Copy image</button><label class="pickc"><input type="checkbox" data-pick="'+esc(i.id)+'"'+(st.pick[i.id]?' checked':'')+'> Combine</label><span class="sp"></span><button class="icon star" data-star="'+esc(i.id)+'" aria-pressed="'+star+'" aria-label="Star">'+SVG_STAR+'</button><button class="icon del" data-del="'+esc(i.id)+'" aria-label="Delete">'+SVG_DEL+'</button></div></div></article>'}).join('')+'</div>';
+  });
+  $('list').innerHTML=h;
+  ex.forEach(function(e,k){var p=e.fmt.split('x');cardPaint('exc'+k,{W:+p[0],H:+p[1],layout:e.layout,style:e.style,brand:e.brand,kick:e.kick,head:e.head,sub:e.sub,stat:e.stat,cta:e.cta,src:e.src,seed:'ex'+k+e.title,photo:null,theme:e.theme||'light',bars:e.bars||'',dumb:e.dumb||'',tiles:e.tiles||'',jobs:e.jobs||'',apply:e.apply||'',qr:localStorage.getItem('lcs_qr')||''})});
+  jobs.forEach(function(j){var d=j[2],p=d.fmt.split('x');cardPaint(j[0],{W:+p[0],H:+p[1],layout:d.layout,style:d.style,brand:d.brand,kick:d.kick,head:d.head,sub:d.sub,stat:d.stat,cta:d.cta,src:d.src,seed:'auto'+j[1].id,photo:null,theme:'light',bars:'',dumb:'',tiles:'',jobs:'',apply:'',qr:''})});
+}
+function openExample(k){
+  var e=examples()[k];
+  st.cur=e.item?e.item:{id:'ex'+k,kind:'example',title:e.title,categories:[],source:'',published:''};
+  st.cur.__ex=e;st.brand=e.brand;st.shuffle=0;st.variant=0;st.photo=null;paintBrand();showComposer();
+  setVoice(e.voice);$('cLayout').value=e.layout;$('cStyle').value=e.style;$('cFmt').value=e.fmt;
+  $('cKick').value=e.kick;$('cHead').value=e.head;$('cStat').value=e.stat;$('cSub').value=e.sub;$('cCta').value=e.cta;$('cSrc').value=e.src;$('cPost').value=e.post;$('cTheme').value=e.theme||'light';$('cBars').value=e.bars||'';$('cDumb').value=e.dumb||'';$('cTiles').value=e.tiles||'';$('cJobs').value=e.jobs||'';$('cApply').value=e.apply||'';
+  $('permBox').hidden=true;logoNote();redraw();scrollPanel();
+}
+
+/* =================== composer =================== */
+function showComposer(){st.seedOv=null;$('composerEmpty').hidden=true;$('composer').hidden=false;$('rmPhoto').hidden=!st.photo}
+function scrollPanel(){if(window.matchMedia('(max-width:1100px)').matches)$('composer').scrollIntoView({behavior:'smooth'})}
+function openItem(id){
+  var i=ITEMS.filter(function(x){return x.id===id})[0];if(!i)return;
+  delete i.__ex;st.cur=i;st.brand=brandKey(i);st.shuffle=0;st.variant=0;st.photo=null;paintBrand();showComposer();$('permBox').hidden=true;
+  var cat=(i.categories||[])[0]||'Technology & Digital';
+  var voice='tie';
+  setVoice(voice);$('cStyle').value=STYLES[hash(i.id)%STYLES.length];$('cStat').value='';
+  var layout='headline',fmt='1080x1080',kick,head=i.title,sub='',cta='Read the full story',src=i.source+' · '+fmt2(i.published);
+  if(i.kind==='job'){layout=hash(i.id)%2===1?'checklist':'hiring';fmt='1080x1350';kick="We're hiring";sub=(i.summary||'')+((i.job&&i.job.req&&i.job.req.length)?'¦'+i.job.req.join('¦'):'');cta='Message me';src='New this week · Vaco by Highspring'}
+  else if(i.kind==='industry'||i.kind==='hiring-data'){var m=i.title.match(/\d+(\.\d+)?\s?%/)||i.title.match(/\$?\d[\d,.]*\s?(billion|million|B|M)?/);layout=m?'stat':'headline';if(m){$('cStat').value=m[0].replace(/\s/g,'')}kick='Industry stat';cta='See the data'}
+  else if(isCase(i)){layout='photo';fmt='1200x627';kick='Case study · '+cat;sub=i.summary||'';cta='Read the case study'}
+  else{kick=i.region?cat+' · '+REGION[i.region]:cat;layout=hash(i.id)%3===0?'photo':LAYPOOL[hash(i.id+'L')%LAYPOOL.length]}
+  $('cLayout').value=layout;$('cFmt').value=fmt;$('cKick').value=kick;$('cHead').value=head;$('cSub').value=sub;$('cCta').value=cta;$('cSrc').value=src;
+  $('cTheme').value='light';$('cBars').value='';$('cDumb').value='';$('cTiles').value='';$('cJobs').value='';$('cApply').value='';$('cPost').value=buildPost(i,voice);logoNote();redraw();scrollPanel();
+}
+function fmt2(d){return fmt(d)}
+$('newTesti').onclick=function(){
+  st.cur={id:'testimonial:'+Date.now(),kind:'testimonial',title:'Client testimonial',categories:[],source:'',published:new Date().toISOString()};
+  st.brand='hs';st.shuffle=0;st.photo=null;paintBrand();showComposer();$('permBox').hidden=false;$('cPerm').checked=false;
+  $('cLayout').value='quote';$('cStyle').value='aurora';$('cFmt').value='1080x1080';setVoice('company');
+  $('cTheme').value='light';$('cBars').value='';$('cDumb').value='';$('cTiles').value='';$('cJobs').value='';$('cApply').value='';$('cKick').value='Client perspective';$('cHead').value='';$('cSub').value='';$('cStat').value='';$('cCta').value='';$('cSrc').value='';
+  $('cPost').value='Paste the real quote in "Headline / quote" and the name and title in "Supporting line". Posting a testimonial needs the client\'s written permission.';
+  logoNote();redraw();scrollPanel();
+};
+function testiPost(){
+  var q=$('cHead').value.trim(),n=$('cSub').value.trim();if(!q)return;
+  $('cPost').value='“'+q+'”\n\n'+(n?'— '+n+'\n\n':'')+pv(['Grateful for the trust, and glad to share it with permission.','Thank you for saying it out loud. Posted with permission.','Words like these are why we do this work. Shared with permission.'],'t')+'\n\n#ClientSuccess #Technology '+BRANDS[st.brand].tag;
+}
+function readSpec(){
+  var p=$('cFmt').value.split('x');
+  return {W:+p[0],H:+p[1],layout:$('cLayout').value,style:$('cStyle').value,brand:st.brand,kick:$('cKick').value,head:$('cHead').value,sub:$('cSub').value,stat:$('cStat').value,cta:$('cCta').value,src:$('cSrc').value,
+    seed:st.seedOv||((st.cur?st.cur.id+st.cur.title:'x')+'|'+st.shuffle),photo:st.photo,treat:$('cTreat').value,theme:$('cTheme').value,bars:$('cBars').value,dumb:$('cDumb').value,tiles:$('cTiles').value,jobs:$('cJobs').value,apply:$('cApply').value,qr:localStorage.getItem('lcs_qr')||''};
+}
+function redraw(){return paint($('cv'),readSpec())}
+['cTreat','cFmt','cLayout','cStyle','cKick','cHead','cStat','cSub','cCta','cSrc','cTheme','cBars','cDumb','cTiles','cJobs','cApply'].forEach(function(id){$(id).oninput=function(){if(st.cur&&st.cur.kind==='testimonial'&&(id==='cHead'||id==='cSub'))testiPost();redraw()};$(id).onchange=$(id).oninput});
+$('shuf').onclick=function(){st.seedOv=null;st.shuffle++;redraw()};
+$('angle').onclick=function(){
+  if(st.cur&&st.cur.__ex){toast('Starter examples are fixed drafts. Open a real item for new angles.');return}
+  if(st.cur&&st.cur.kind==='testimonial'){testiPost();return}
+  st.variant++;$('cPost').value=buildPost(st.cur,$('cVoice').value);st.shuffle++;redraw();toast('New angle written');
+};
+$('cVoice').onchange=function(){if(st.cur&&st.cur.__combo){$('cPost').value=comboPost(st.cur.__combo,$('cVoice').value);return}if(st.cur&&!st.cur.__ex&&st.cur.kind!=='testimonial'){$('cPost').value=buildPost(st.cur,$('cVoice').value)}};
+function logoKey(){return 'lcs_logo_'+st.brand}
+function logoNote(){$('logoNote').textContent=localStorage.getItem(logoKey())?'Logo saved for this brand.':'No logo yet. Upload the approved asset from Branding in a Box. The studio never draws a logo itself.'}
+$('cLogo').onchange=function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{localStorage.setItem(logoKey(),r.result)}catch(x){toast('Logo too large to save');return}logoNote();redraw()};r.readAsDataURL(f)};
+$('cQr').onchange=function(e){var f=e.target.files[0];if(!f)return;if(f.size>1500000){toast('QR image too large');return}var r=new FileReader();r.onload=function(){localStorage.setItem('lcs_qr',r.result);redraw();toast('QR saved')};r.readAsDataURL(f)};
+function setPhoto(file){
+  if(!file||file.type.indexOf('image')!==0)return;
+  var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){st.photo=im;$('rmPhoto').hidden=false;if($('cLayout').value!=='photo')$('cLayout').value='photo';redraw();toast('Photo added with brand colour treatment')};im.src=r.result};r.readAsDataURL(file);
+}
+$('cPhoto').onchange=function(e){setPhoto(e.target.files[0])};
+$('rmPhoto').onclick=function(){st.photo=null;$('rmPhoto').hidden=true;redraw()};
+document.addEventListener('paste',function(e){if($('composer').hidden)return;var it=(e.clipboardData||{}).items||[];for(var k=0;k<it.length;k++){if(it[k].type.indexOf('image')===0){setPhoto(it[k].getAsFile());e.preventDefault();return}}});
+var cv=$('cv');cv.addEventListener('dragover',function(e){e.preventDefault()});cv.addEventListener('drop',function(e){e.preventDefault();if(e.dataTransfer.files[0])setPhoto(e.dataTransfer.files[0])});
+
+function gate(){if($('cPost').value.indexOf('[Add ')>-1){toast('Fill in the bracketed requirements first. They come from the job description.');return false}if(st.cur&&st.cur.kind==='testimonial'&&!$('cPerm').checked){toast('Confirm written permission first');return false}return true}
+$('dl').onclick=function(){if(!gate())return;redraw().then(function(){$('cv').toBlob(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);
+  a.download='linkedin-'+$('cFmt').value+'-'+(($('cHead').value||'post').toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,40))+'.png';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000);toast('PNG downloaded')})})};
+$('cpImg').onclick=function(){if(!gate())return;redraw().then(function(){$('cv').toBlob(function(b){
+  if(navigator.clipboard&&window.ClipboardItem){navigator.clipboard.write([new ClipboardItem({'image/png':b})]).then(function(){toast('Image copied. Paste it into LinkedIn with Ctrl+V')}).catch(function(){toast('Copy blocked here. Right-click the graphic and choose Copy image')})}
+  else toast('Right-click the graphic and choose Copy image')})})};
+function copyText(t,m){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast(m)}).catch(function(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();toast(m)})}
+$('cpPost').onclick=function(){copyText($('cPost').value,'Post text copied')};
+$('cpPrompt').onclick=function(){if(st.cur&&st.cur.kind!=='example'&&st.cur.kind!=='testimonial')copyText(claudePrompt(),'Claude prompt copied');else toast('Prompt is for real items, not examples')};
+
+
+/* =================== data card + job list (house style from Jeremy's samples) =================== */
+function FNT(wt,px){return wt+' '+Math.round(px)+'px Figtree, Arial, sans-serif'}
+function pal(theme){return theme==='dark'
+  ?{bg1:'#05202F',bg2:'#0B3A5C',panel:'rgba(255,255,255,0.07)',pb:'rgba(255,255,255,0.14)',text:'#FFFFFF',mut:'#9FB8C8',track:'rgba(255,255,255,0.22)',off:'#5E7F96',sh:'rgba(0,0,0,0)'}
+  :{bg1:'#F8FBFC',bg2:'#E3ECF0',panel:'#FFFFFF',pb:'#D3E0E5',text:'#072942',mut:'#5A7384',track:'#C8D6DD',off:'#9FB3C0',sh:'rgba(7,41,66,0.10)'}}
+function panelBox(c,x,y,w,h,r,P){c.save();c.shadowColor=P.sh;c.shadowBlur=24;c.shadowOffsetY=8;c.fillStyle=P.panel;rr(c,x,y,w,h,r);c.fill();c.restore();c.strokeStyle=P.pb;c.lineWidth=2;rr(c,x,y,w,h,r);c.stroke()}
+function numOf(t){var m=String(t).replace(/[\u2212\u2013]/g,'-').match(/([+-]?\d+(?:\.\d+)?)\s*([KkMmBb]?)/);if(!m)return 0;var n=parseFloat(m[1]),u=m[2].toLowerCase();return n*(u==='k'?1e3:u==='m'?1e6:u==='b'?1e9:1)}
+function splitSemi(t){return String(t||'').split(';').map(function(x){return x.trim()}).filter(Boolean)}
+function parseBars(t){var p=splitSemi(t);if(!p.length)return null;var title=p[0].indexOf('=')<0?p.shift():'';
+  return {title:title,items:p.map(function(x){var k=x.split('=');return {l:(k[0]||'').trim(),t:(k[1]||'').trim(),v:numOf(k[1]||'')}}).filter(function(i){return i.l})}}
+function parseDumb(t){var p=splitSemi(t);if(!p.length)return null;var title=p[0].indexOf('=')<0?p.shift():'';
+  return {title:title,items:p.map(function(x){var k=x.split('='),v=(k[1]||'').split('/');return {l:(k[0]||'').trim(),nt:(v[0]||'').trim(),bt:(v[1]||'').trim(),n:numOf(v[0]||''),b:numOf(v[1]||'')}}).filter(function(i){return i.l})}}
+function parseTiles(t){return splitSemi(t).map(function(x){var k=x.split('|');return {v:(k[0]||'').trim(),l:(k[1]||'').trim()}}).filter(function(i){return i.v})}
+function drawBars(c,x,y,w,h,d,P,B,W){
+  var pad=w*0.07,ty=y+pad*0.9;c.textAlign='left';c.textBaseline='top';c.fillStyle=P.text;c.font=FNT(800,W*0.03);c.fillText(d.title,x+pad,ty,w-2*pad);
+  var top=ty+W*0.075,lblH=W*0.07,ax=x+pad,aw=w-2*pad,ah=y+h-pad*0.7-lblH-top;
+  var vs=d.items.map(function(i){return i.v}),vmax=Math.max(0,Math.max.apply(null,vs)),vmin=Math.min(0,Math.min.apply(null,vs)),rg=(vmax-vmin)||1;
+  var zero=top+ah*(vmax/rg),n=d.items.length,slot=aw/n,bw=Math.min(slot*0.5,W*0.13);
+  c.strokeStyle=P.track;c.lineWidth=2;c.beginPath();c.moveTo(ax,zero);c.lineTo(ax+aw,zero);c.stroke();
+  d.items.forEach(function(it,k){
+    var cx=ax+slot*k+slot/2,hh=Math.max(W*0.006,Math.abs(it.v)/rg*ah),by=it.v>=0?zero-hh:zero,hi=it.v===vmax&&vmax>0;
+    c.fillStyle=hi?B.accent:P.off;rr(c,cx-bw/2,by,bw,hh,Math.min(W*0.012,bw/2,hh/2));c.fill();
+    var ly=(it.v>=0?by:zero)-W*0.04;c.textAlign='center';c.textBaseline='middle';
+    if(hi){c.font=FNT(800,W*0.032);var tw=c.measureText(it.t).width+W*0.04,ph=W*0.055;c.fillStyle=B.accent;rr(c,cx-tw/2,ly-ph/2,tw,ph,ph/2);c.fill();c.fillStyle='#072942';c.fillText(it.t,cx,ly+1)}
+    else{c.fillStyle=P.text;c.font=FNT(800,W*0.032);c.fillText(it.t,cx,ly)}
+    c.textBaseline='top';c.fillStyle=P.text;c.font=FNT(700,W*0.024);c.fillText(it.l,cx,top+ah+W*0.018,slot*0.96);
+  });
+  c.textAlign='left';
+}
+function drawDumb(c,x,y,w,h,d,P,B,W){
+  var pad=w*0.07,ty=y+pad*0.9;c.textAlign='left';c.textBaseline='top';c.fillStyle=P.text;c.font=FNT(800,W*0.03);c.fillText(d.title,x+pad,ty,w-2*pad);
+  var ly=ty+W*0.052,r=W*0.011;c.textBaseline='middle';c.font=FNT(600,W*0.019);
+  c.strokeStyle=P.mut;c.lineWidth=3;c.beginPath();c.arc(x+w-pad-W*0.215,ly,r,0,7);c.stroke();c.fillStyle=P.mut;c.fillText('A year ago',x+w-pad-W*0.195,ly);
+  c.fillStyle=B.accent;c.beginPath();c.arc(x+w-pad-W*0.085,ly,r,0,7);c.fill();c.fillStyle=P.text;c.fillText('Now',x+w-pad-W*0.065,ly);
+  var top=ty+W*0.105,n=d.items.length,rh=(y+h-pad*0.7-top)/n,labW=w*0.27,tx0=x+pad+labW,tx1=x+w-pad*1.1;
+  var all=[];d.items.forEach(function(i){all.push(i.n,i.b)});var lo=Math.min.apply(null,all),hi=Math.max.apply(null,all),span=(hi-lo)||1;lo-=span*0.35;hi+=span*0.35;
+  var mp=function(v){return tx0+(v-lo)/(hi-lo)*(tx1-tx0)};
+  d.items.forEach(function(it,k){
+    var cy=top+rh*(k+0.5),col=k===0?B.accent:P.text,xn=mp(it.n),xb=mp(it.b);
+    c.textBaseline='middle';c.fillStyle=col;c.font=FNT(800,W*0.03);c.textAlign='left';c.fillText(it.l,x+pad,cy,labW);
+    var g=c.createLinearGradient(xn,0,xb,0);g.addColorStop(0,hexA(col.charAt(0)==='#'?col:'#F95C15',0.9));g.addColorStop(1,hexA('#9FB8C8',0.5));
+    c.strokeStyle=g;c.lineWidth=W*0.007;c.lineCap='round';c.beginPath();c.moveTo(xn,cy);c.lineTo(xb,cy);c.stroke();c.lineCap='butt';
+    c.fillStyle=P.panel==='#FFFFFF'?'#FFFFFF':'#0B3A5C';c.strokeStyle=P.mut;c.lineWidth=3;c.beginPath();c.arc(xb,cy,r*1.3,0,7);c.fill();c.stroke();
+    c.fillStyle=col;c.beginPath();c.arc(xn,cy,r*1.6,0,7);c.fill();
+    c.textAlign='center';c.fillStyle=col;c.font=FNT(800,W*0.03);c.fillText(it.nt,xn,cy-W*0.045);
+    c.textAlign='left';c.fillStyle=P.mut;c.font=FNT(600,W*0.026);c.fillText(it.bt,xb+r*2.2,cy);
+  });
+  c.textAlign='left';
+}
+function drawTiles(c,x,y,w,h,tiles,P,B,W){
+  panelBox(c,x,y,w,h,W*0.03,P);var n=tiles.length,tw=w/n,rad=W*0.04;
+  tiles.forEach(function(t,k){
+    var x0=x+tw*k,cy=y+h/2;
+    if(k>0){c.strokeStyle=P.pb;c.lineWidth=2;c.beginPath();c.moveTo(x0,y+h*0.18);c.lineTo(x0,y+h*0.82);c.stroke()}
+    var ix=x0+W*0.03+rad;c.fillStyle=hexA(B.accent,0.16);c.beginPath();c.arc(ix,cy,rad,0,7);c.fill();
+    c.fillStyle=B.accent;[-1,0,1].forEach(function(j){var bh=rad*(0.5+0.3*(j+1));rr(c,ix+j*rad*0.42-rad*0.12,cy+rad*0.35-bh,rad*0.24,bh,rad*0.06);c.fill()});
+    var tx=ix+rad+W*0.022,mw=x0+tw-tx-W*0.02;
+    var v=fitText(c,t.v,800,mw,1,Math.round(W*0.07),Math.round(W*0.04));c.textBaseline='alphabetic';c.fillStyle=B.accent;c.font=FNT(800,v.size);
+    var vy=cy-W*0.012;c.fillText(v.lines[0]||'',tx,vy);
+    c.fillStyle=P.text;c.font=FNT(400,W*0.0245);c.textBaseline='top';var ls=wrap(c,t.l,mw);ls.slice(0,3).forEach(function(l,j){c.fillText(l,tx,vy+W*0.012+j*W*0.03)});
+  });
+  c.textBaseline='alphabetic';
+}
+function drawDataCard(c,s,lg){
+  var W=s.W,H=s.H,B=BRANDS[s.brand],P=pal(s.theme),m=Math.round(W*0.055);
+  var bg=c.createLinearGradient(0,0,0,H);bg.addColorStop(0,P.bg1);bg.addColorStop(1,P.bg2);c.fillStyle=bg;c.fillRect(0,0,W,H);
+  var ty=m*0.8,chW=W*0.36,chH=W*0.085,chX=W-m-chW;
+  if(lg){var r=Math.min(W*0.3/lg.width,W*0.08/lg.height);c.drawImage(lg,m,ty,lg.width*r,lg.height*r)}
+  if(s.kick||s.src){panelBox(c,chX,ty,chW,chH,chH*0.32,P);
+    c.fillStyle=B.accent;rr(c,chX+W*0.018,ty+chH*0.2,chH*0.6,chH*0.6,chH*0.14);c.fill();c.fillStyle='#FFFFFF';for(var a=0;a<3;a++)for(var b=0;b<2;b++){c.beginPath();c.arc(chX+W*0.018+chH*(0.16+a*0.14),ty+chH*(0.42+b*0.16),chH*0.04,0,7);c.fill()}
+    c.textAlign='left';c.textBaseline='alphabetic';c.fillStyle=P.text;c.font=FNT(800,W*0.024);c.fillText(s.kick||'',chX+W*0.018+chH*0.78,ty+chH*0.46,chW-chH*1.1);
+    c.fillStyle=P.mut;c.font=FNT(600,W*0.018);c.fillText(s.src||'',chX+W*0.018+chH*0.78,ty+chH*0.76,chW-chH*1.1)}
+  var parts=String(s.head||'').split('|'),y=ty+chH+W*0.045;c.textBaseline='top';
+  parts.slice(0,2).forEach(function(t,k){var f=fitText(c,t.trim(),800,W-2*m,1,Math.round(W*0.105),Math.round(W*0.05));c.font=FNT(800,f.size);c.fillStyle=k===0?P.text:B.accent;c.fillText(f.lines[0]||'',m,y);y+=f.size*1.08});
+  var bars=parseBars(s.bars),dumb=parseDumb(s.dumb),tiles=parseTiles(s.tiles);
+  var g=W*0.022,foot=W*0.05,tilesH=tiles.length?W*0.2:0,cy0=y+W*0.02;
+  var chartsH=H-cy0-(tiles.length?tilesH+g:0)-foot-g-H*0.012;
+  var cols=(bars?1:0)+(dumb?1:0);
+  if(cols&&chartsH>W*0.15){var cw=(W-2*m-(cols-1)*g)/cols,cx=m;
+    if(bars){panelBox(c,cx,cy0,cw,chartsH,W*0.03,P);drawBars(c,cx,cy0,cw,chartsH,bars,P,B,W);cx+=cw+g}
+    if(dumb){panelBox(c,cx,cy0,cw,chartsH,W*0.03,P);drawDumb(c,cx,cy0,cw,chartsH,dumb,P,B,W)}}
+  if(tiles.length)drawTiles(c,m,cy0+(cols?chartsH+g:0),W-2*m,tilesH,tiles,P,B,W);
+  c.textAlign='left';c.textBaseline='middle';c.fillStyle=P.mut;c.font=FNT(600,W*0.021);c.fillText(s.sub||'',m,H-H*0.012-foot*0.55,W-2*m);
+  c.fillStyle=B.accent;c.fillRect(0,H-H*0.012,W,H*0.012);c.textBaseline='alphabetic';
+}
+function pinIcon(c,x,y,r,col){c.fillStyle=col;c.beginPath();c.arc(x,y,r*0.8,Math.PI,0);c.bezierCurveTo(x+r*0.8,y+r*0.7,x+r*0.25,y+r*1.1,x,y+r*1.7);c.bezierCurveTo(x-r*0.25,y+r*1.1,x-r*0.8,y+r*0.7,x-r*0.8,y);c.fill();c.fillStyle='#FFFFFF';c.beginPath();c.arc(x,y,r*0.3,0,7);c.fill()}
+function drawJobList(c,s,lg){
+  var W=s.W,H=s.H,B=BRANDS[s.brand],P=pal(s.theme),m=Math.round(W*0.058),dark=s.theme==='dark';
+  var bg=c.createLinearGradient(0,0,0,H);bg.addColorStop(0,dark?'#05202F':'#FFFFFF');bg.addColorStop(1,dark?'#0B3A5C':'#F1F6F8');c.fillStyle=bg;c.fillRect(0,0,W,H);
+  /* decoration: concentric rings, dot grid, orange dot */
+  c.save();c.strokeStyle=hexA(T.blue,dark?0.45:0.5);c.lineWidth=Math.max(2,W*0.0018);[0.36,0.30].forEach(function(r,i){c.beginPath();c.arc(W*(0.86+i*0.0),H*(0.075+i*0.0),W*r,0,7);c.stroke()});
+  c.fillStyle=hexA(dark?'#FFFFFF':'#072942',0.16);for(var gx=W*0.66;gx<W;gx+=W*0.025)for(var gy=H*0.12;gy<H*0.27;gy+=W*0.025){c.beginPath();c.arc(gx,gy,W*0.0014,0,7);c.fill()}
+  c.fillStyle=T.orange;c.beginPath();c.arc(W*0.93,H*0.155,W*0.016,0,7);c.fill();c.restore();
+  var y=m*0.8;
+  if(lg){var r0=Math.min(W*0.3/lg.width,W*0.09/lg.height);c.drawImage(lg,m,y,lg.width*r0,lg.height*r0);y+=lg.height*r0+W*0.03}else y+=W*0.03;
+  c.textAlign='left';c.textBaseline='top';
+  var hf=fitText(c,s.head||'Now hiring.',800,W-2*m,1,Math.round(W*0.15),Math.round(W*0.07));c.font=FNT(800,hf.size);c.fillStyle=P.text;c.fillText(hf.lines[0],m,y);y+=hf.size*1.08;
+  var kf=fitText(c,s.kick||'',800,W-2*m,1,Math.round(W*0.047),Math.round(W*0.03));c.font=FNT(800,kf.size);c.fillStyle=dark?T.blue:'#0B8FCB';c.fillText(kf.lines[0]||'',m,y);y+=kf.size*1.9;
+  /* live openings label */
+  c.fillStyle=T.orange;c.beginPath();c.arc(m+W*0.009,y+W*0.013,W*0.0085,0,7);c.fill();
+  c.font=FNT(800,W*0.021);if('letterSpacing' in c)c.letterSpacing='3px';c.fillStyle=P.text;c.fillText('LIVE OPENINGS',m+W*0.03,y);var lw=c.measureText('LIVE OPENINGS').width;if('letterSpacing' in c)c.letterSpacing='0px';
+  c.strokeStyle=P.track;c.lineWidth=2;c.beginPath();c.moveTo(m+W*0.045+lw,y+W*0.0125);c.lineTo(W-m,y+W*0.0125);c.stroke();y+=W*0.05;
+  var rows=String(s.jobs||'').split('\n').map(function(l){return l.split('|').map(function(x){return x.trim()})}).filter(function(a){return a[1]}).slice(0,7);
+  var footH=H*0.115,footY=H-m*0.55-footH,avail=footY-y-W*0.02,rh=Math.min(W*0.118,rows.length?avail/rows.length:avail);
+  rows.forEach(function(a,k){
+    var contract=/contract/i.test(a[0]),col=contract?T.orange:(dark?T.blue:'#0B8FCB'),ry=y+rh*k;
+    c.font=FNT(800,W*0.018);if('letterSpacing' in c)c.letterSpacing='3px';c.fillStyle=col;c.fillText((a[0]||'').toUpperCase(),m,ry+rh*0.06);if('letterSpacing' in c)c.letterSpacing='0px';
+    var rf=fitText(c,a[1],800,W*0.73,1,Math.round(W*0.043),Math.round(W*0.03));c.font=FNT(800,rf.size);c.fillStyle=P.text;c.fillText(rf.lines[0],m,ry+rh*0.26);
+    if(a[2]){pinIcon(c,m+W*0.011,ry+rh*0.7,W*0.0095,col);c.font=FNT(400,W*0.027);c.fillStyle=P.mut;c.fillText(a[2],m+W*0.03,ry+rh*0.64)}
+    var ax=W-m-W*0.022,ay=ry+rh*0.42;c.strokeStyle=col;c.lineWidth=Math.max(2,W*0.002);c.beginPath();c.arc(ax,ay,W*0.021,0,7);c.stroke();
+    c.beginPath();c.moveTo(ax-W*0.009,ay);c.lineTo(ax+W*0.009,ay);c.moveTo(ax+W*0.003,ay-W*0.0065);c.lineTo(ax+W*0.009,ay);c.lineTo(ax+W*0.003,ay+W*0.0065);c.stroke();
+    if(k<rows.length-1){c.strokeStyle=P.track;c.lineWidth=1.5;c.beginPath();c.moveTo(m,ry+rh*0.97);c.lineTo(W-m,ry+rh*0.97);c.stroke()}
+  });
+  /* footer panel */
+  c.fillStyle=dark?'#0B3A5C':'#072942';rr(c,m*0.8,footY,W-m*1.6,footH,W*0.035);c.fill();
+  c.fillStyle=T.orange;c.fillRect(m*0.8+W*0.03,footY+footH*0.16,W*0.03,Math.max(3,W*0.004));
+  c.font=FNT(800,W*0.016);if('letterSpacing' in c)c.letterSpacing='1.5px';c.fillStyle=T.blue;c.fillText('APPLY OR REFER SOMEONE',m*0.8+W*0.03,footY+footH*0.24);if('letterSpacing' in c)c.letterSpacing='0px';
+  var af=fitText(c,s.apply||'',800,W*0.6,1,Math.round(W*0.05),Math.round(W*0.03));c.font=FNT(800,af.size);c.fillStyle='#FFFFFF';c.fillText(af.lines[0]||'',m*0.8+W*0.03,footY+footH*0.4);
+  c.font=FNT(400,W*0.0235);c.fillStyle='#CFE2EC';c.fillText(s.sub||'',m*0.8+W*0.03,footY+footH*0.7,W*0.62);
+  c.textBaseline='alphabetic';
+  if(!s.qr)return;
+  return new Promise(function(res){var im=new Image();im.onload=function(){var q=footH*0.86,qx=W-m*0.8-W*0.012-q,qy=footY+(footH-q)/2;
+    c.fillStyle='#FFFFFF';rr(c,qx,qy,q,q,W*0.018);c.fill();var pd=q*0.06,rr2=Math.min((q-2*pd)/im.width,(q-2*pd)/im.height);c.drawImage(im,qx+(q-im.width*rr2)/2,qy+(q-im.height*rr2)/2,im.width*rr2,im.height*rr2);res()};im.onerror=function(){res()};im.src=s.qr});
+}
+function buildJobList(){
+  var rows=filtered().filter(function(i){return i.kind==='job'}).slice(0,7);if(!rows.length)return;
+  var lines=rows.map(function(i){var t=(i.job&&/contract/i.test(i.job.type))?'CONTRACT':'DIRECT HIRE';return t+' | '+i.title+' | '}).join('\n');
+  var posts='Now hiring across Northeast Technology & Digital.\n\n'+rows.map(function(i){return '• '+i.title+' ('+((i.job&&i.job.type)||'')+')'}).join('\n')+'\n\nKnow someone great? Send them my way, or apply at vaco.com/about/careers.\n\n#Hiring #TechJobs #ITJobs #VacoByHighspring';
+  st.cur={id:'joblist:'+new Date().toISOString().slice(0,10),kind:'example',title:'Now hiring list',categories:[],source:'',published:''};st.cur.__ex={};
+  st.brand='vaco';st.shuffle=0;st.variant=0;st.photo=null;paintBrand();showComposer();$('permBox').hidden=true;
+  setVoice('recruiter');$('cLayout').value='joblist';$('cStyle').value='aurora';$('cFmt').value='1080x1350';$('cTheme').value='light';
+  $('cKick').value='Northeast Technology & Digital';$('cHead').value='Now hiring.';$('cStat').value='';$('cSub').value='Know someone great? We pay referral fees.';$('cCta').value='';$('cSrc').value='';
+  $('cApply').value='vaco.com/about/careers';$('cJobs').value=lines;$('cBars').value='';$('cDumb').value='';$('cTiles').value='';$('cPost').value=posts;logoNote();redraw();scrollPanel();toast('Add locations and your QR code, then confirm the referral-fee line');
+}
+
+
+/* =================== combine posts =================== */
+function pickedItems(){return Object.keys(st.pick).map(function(id){return ITEMS.filter(function(i){return i.id===id})[0]}).filter(Boolean)}
+function comboBar(){var n=Object.keys(st.pick).length,b=$('combo');b.classList.toggle('on',n>0);$('comboN').textContent=n+' selected';$('comboGo').disabled=n<2;$('comboGo').title=n<2?'Pick at least 2':''}
+(function(){var d=document.createElement('div');d.id='combo';d.className='combo';d.innerHTML='<span id="comboN"></span><button class="btn accent" id="comboGo">Combine into one post</button><button class="btn ghost" id="comboClear" style="color:#fff;border-color:rgba(255,255,255,.4)">Clear</button>';document.body.appendChild(d)})();
+document.addEventListener('change',function(e){var p=e.target&&e.target.closest&&e.target.closest('[data-pick]');if(!p)return;if(p.checked)st.pick[p.dataset.pick]=1;else delete st.pick[p.dataset.pick];comboBar()});
+document.addEventListener('click',function(e){
+  if(e.target.closest('#comboClear')){st.pick={};document.querySelectorAll('[data-pick]').forEach(function(c){c.checked=false});comboBar()}
+  if(e.target.closest('#comboGo')){var it=pickedItems();if(it.length>=2)openCombo(it)}
+});
+function comboPost(items,voice){
+  var allJobs=items.every(function(i){return i.kind==='job'});
+  if(allJobs){
+    var body=items.map(function(i){var j=i.job||{},rq=(j.req&&j.req.length)?'\n'+j.req.slice(0,4).map(function(x){return '\u2022 '+x}).join('\n'):'';return i.title+(j.type?' ('+j.type+')':'')+rq}).join('\n\n');
+    return "We're hiring across Northeast Technology & Digital.\n\n"+body+"\n\nInterested, or know someone who fits? Message me, or apply at vaco.com/about/careers.\n\n#Hiring #TechJobs #ITJobs #VacoByHighspring";
+  }
+  var lines=items.map(function(i,k){return (k+1)+'. '+(i.kind==='job'?'Open role: '+i.title+(i.job&&i.job.type?' ('+i.job.type+')':''):'\u201c'+i.title+'\u201d, '+(i.source||'')+' ('+fmt(i.published)+')')}).join('\n');
+  var cnt={};items.forEach(function(i){var c=(i.categories||[])[0]||'_';cnt[c]=(cnt[c]||0)+1});
+  var top=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a]})[0],tie=TIE[top]||TIE._;
+  var ask='What are you seeing on your side?',links=items.map(function(i){return i.url}).filter(Boolean).join('\n');
+  var tags=[];items.forEach(function(i){hashtags(i,voice).split(' ').forEach(function(t){if(t&&tags.indexOf(t)<0)tags.push(t)})});
+  return 'A few things I read this week:\n\n'+lines+'\n\n'+(voice==='plain'?ask:tie+'\n\n'+ask)+(links?'\n\nSources:\n'+links:'')+'\n\n'+tags.slice(0,5).join(' ');
+}
+function openCombo(items){
+  var allJobs=items.every(function(i){return i.kind==='job'});
+  st.cur={id:'combo:'+items.map(function(i){return i.id}).join(','),kind:'example',title:'Combined post',categories:[],source:'',published:'',__ex:{},__combo:items};
+  st.brand=allJobs?'vaco':brandKey(items[0]);st.shuffle=0;st.variant=0;st.photo=null;paintBrand();showComposer();$('permBox').hidden=true;
+  setVoice('tie');$('cTheme').value='light';$('cBars').value='';$('cDumb').value='';$('cTiles').value='';$('cStat').value='';$('cApply').value='';$('cJobs').value='';
+  if(allJobs){
+    $('cLayout').value='joblist';$('cStyle').value='aurora';$('cFmt').value='1080x1350';$('cKick').value='Northeast Technology & Digital';$('cHead').value='Now hiring.';
+    $('cSub').value='Know someone great? We pay referral fees.';$('cCta').value='';$('cSrc').value='';$('cApply').value='vaco.com/about/careers';
+    $('cJobs').value=items.slice(0,7).map(function(i){return ((i.job&&/contract/i.test(i.job.type))?'CONTRACT':'DIRECT HIRE')+' | '+i.title+' | '}).join('\n');
+  }else{
+    $('cLayout').value='headline';$('cStyle').value=STYLES[hash(st.cur.id)%STYLES.length];$('cFmt').value='1200x627';$('cKick').value="This week's reads";
+    $('cHead').value=items.length+' things worth reading this week';
+    var src=[];items.forEach(function(i){if(i.source&&src.indexOf(i.source)<0)src.push(i.source)});$('cSub').value=src.slice(0,4).join(' \u00b7 ');$('cCta').value='Read more';$('cSrc').value='Sources linked in the post';
+  }
+  $('cPost').value=comboPost(items,'tie');logoNote();redraw();scrollPanel();toast('Combined '+items.length+' into one post');
+}
+
+/* =================== visual engine =================== */
+function hexA(h,a){var n=parseInt(h.slice(1),16);return 'rgba('+(n>>16&255)+','+(n>>8&255)+','+(n&255)+','+a+')'}
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function blob(c,x,y,r,col,a){var g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,hexA(col,a));g.addColorStop(0.5,hexA(col,a*0.35));g.addColorStop(1,hexA(col,0));c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill()}
+function glowDot(c,x,y,r,col){c.save();c.shadowColor=col;c.shadowBlur=r*5;c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill();c.shadowBlur=0;c.fillStyle='#FFFFFF';c.beginPath();c.arc(x,y,r*0.45,0,Math.PI*2);c.fill();c.restore()}
+var grainPat=null;
+function grain(c,W,H){
+  if(!grainPat){var n=document.createElement('canvas');n.width=n.height=200;var x=n.getContext('2d'),d=x.createImageData(200,200),r=mulberry(7);
+    for(var i=0;i<d.data.length;i+=4){var v=r()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=26}x.putImageData(d,0,0);grainPat=c.createPattern(n,'repeat')}
+  c.fillStyle=grainPat;c.fillRect(0,0,W,H);
+}
+function artExtra(c,W,H,B,style,R,S,A,A2){
+  var i,j,x,y,k;
+  c.save();
+  if(style==='circuit'){
+    c.lineWidth=Math.max(1.5,S*0.0025);var g=S/24;
+    for(i=0;i<46;i++){x=Math.round(W*(0.3+R()*0.7)/g)*g;y=Math.round(H*R()/g)*g;var px=x,py=y;c.strokeStyle=hexA(i%5?A:A2,0.55);c.beginPath();c.moveTo(x,y);
+      for(j=0;j<3;j++){var d=Math.round(R()*5+2)*g;if(j%2===0)x+=(R()>0.5?1:-1)*d;else y+=(R()>0.5?1:-1)*d;c.lineTo(x,y)}c.stroke();
+      c.fillStyle=hexA(A2,0.9);c.beginPath();c.arc(x,y,S*0.0055,0,7);c.fill();c.beginPath();c.arc(px,py,S*0.0035,0,7);c.fill()}
+  }
+  if(style==='hex'){
+    var hr=S/16,hh=hr*0.866;
+    for(i=0;i<30;i++)for(j=-1;j<22;j++){x=W*0.3+i*hr*1.5;y=j*hh*2+(i%2?hh:0);if(x>W+hr)continue;var tt=(x/W)*0.7+(1-y/H)*0.4,on=R()<tt*0.5;
+      c.beginPath();for(k=0;k<6;k++){var an=Math.PI/3*k;c.lineTo(x+hr*0.92*Math.cos(an),y+hr*0.92*Math.sin(an))}c.closePath();
+      if(on){c.fillStyle=hexA(R()>0.8?A2:A,0.15+R()*0.3);c.fill()}c.strokeStyle=hexA(A,0.22);c.lineWidth=Math.max(1,S*0.0018);c.stroke()}
+  }
+  if(style==='waves'){
+    for(i=0;i<16;i++){var ph=i*0.35,yy=H*(0.18+i*0.04);c.strokeStyle=hexA(i%3?A:A2,0.14+i*0.035);c.lineWidth=S*0.003;c.beginPath();
+      for(x=0;x<=W;x+=W/80){y=yy+Math.sin(x/W*6.5+ph)*H*0.07+Math.sin(x/W*2.3+ph*2)*H*0.05;if(x===0)c.moveTo(x,y);else c.lineTo(x,y)}c.stroke()}
+  }
+  if(style==='blueprint'){
+    c.strokeStyle=hexA(T.white,0.09);c.lineWidth=1;var gs=S/30;
+    for(x=0;x<W;x+=gs){c.beginPath();c.moveTo(x,0);c.lineTo(x,H);c.stroke()}
+    for(y=0;y<H;y+=gs){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke()}
+    c.strokeStyle=hexA(A,0.7);c.lineWidth=S*0.003;var bx=W*0.78,by=H*0.34;
+    [0.30,0.20,0.10].forEach(function(r){c.beginPath();c.arc(bx,by,S*r,0,7);c.stroke()});
+    c.beginPath();c.moveTo(bx-S*0.36,by);c.lineTo(bx+S*0.36,by);c.moveTo(bx,by-S*0.36);c.lineTo(bx,by+S*0.36);c.stroke();
+    c.setLineDash([S*0.012,S*0.012]);c.strokeStyle=hexA(A2,0.7);c.strokeRect(W*0.52,H*0.58,W*0.4,H*0.26);c.setLineDash([]);
+  }
+  if(style==='rays'){
+    var ox=W*0.9,oy=H*0.12,n=22;
+    for(i=0;i<n;i++){var a0=Math.PI*0.5+i*(Math.PI/n)*0.9,a1=a0+Math.PI/n*0.45,L=S*1.6;c.fillStyle=hexA(i%4===0?A2:A,0.05+(i%3)*0.045);c.beginPath();c.moveTo(ox,oy);c.lineTo(ox+L*Math.cos(a0),oy+L*Math.sin(a0));c.lineTo(ox+L*Math.cos(a1),oy+L*Math.sin(a1));c.closePath();c.fill()}
+    glowDot(c,ox,oy,S*0.02,A2);
+  }
+  if(style==='topo'){
+    [[0.78,0.3],[0.6,0.78]].forEach(function(cc,ci){for(var q=1;q<14;q++){c.strokeStyle=hexA(ci?A2:A,0.5-q*0.025);c.lineWidth=S*0.002;c.beginPath();
+      for(var a=0;a<=6.3;a+=0.06){var r2=S*(0.03+q*0.034)*(1+0.16*Math.sin(a*3+q*0.4+ci)+0.08*Math.sin(a*5+q));var xx=W*cc[0]+r2*Math.cos(a),yy2=H*cc[1]+r2*Math.sin(a)*0.8;if(a===0)c.moveTo(xx,yy2);else c.lineTo(xx,yy2)}c.closePath();c.stroke()}})
+  }
+  if(style==='code'){
+    var sn=['SELECT * FROM','def run():','{ "ok": true }','0110 1001','npm run build','if (x > 0)','git push','return data;','import pandas','<div class>','await fetch()','kubectl apply'];
+    c.font='600 '+Math.round(S*0.022)+'px Consolas, Menlo, monospace';c.textBaseline='top';
+    for(i=0;i<46;i++){x=W*(0.3+R()*0.68);y=H*R();c.fillStyle=hexA(R()>0.8?A2:A,0.18+R()*0.4);c.fillText(sn[Math.floor(R()*sn.length)],x,y)}
+  }
+  if(style==='cubes'){
+    var cs=S*0.07;
+    for(i=0;i<22;i++){x=W*(0.45+R()*0.5);y=H*(0.08+R()*0.8);var s2=cs*(0.6+R()*0.9),col=R()>0.7?A2:A;
+      c.fillStyle=hexA(col,0.55);c.beginPath();c.moveTo(x,y);c.lineTo(x+s2,y+s2*0.5);c.lineTo(x,y+s2);c.lineTo(x-s2,y+s2*0.5);c.closePath();c.fill();
+      c.fillStyle=hexA(col,0.28);c.beginPath();c.moveTo(x-s2,y+s2*0.5);c.lineTo(x,y+s2);c.lineTo(x,y+s2*2);c.lineTo(x-s2,y+s2*1.5);c.closePath();c.fill();
+      c.fillStyle=hexA(col,0.14);c.beginPath();c.moveTo(x+s2,y+s2*0.5);c.lineTo(x,y+s2);c.lineTo(x,y+s2*2);c.lineTo(x+s2,y+s2*1.5);c.closePath();c.fill()}
+  }
+  c.restore();
+}
+function art(c,W,H,B,style,R,scrim){
+  var S=Math.min(W,H),A=B.accent,A2=B.accent2;
+  var g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,'#05202F');g.addColorStop(0.55,T.navy);g.addColorStop(1,'#0B3A5C');c.fillStyle=g;c.fillRect(0,0,W,H);
+  c.save();c.beginPath();c.rect(0,0,W,H);c.clip();
+  var cx=W*(0.70+R()*0.18),cy=H*(0.22+R()*0.2);
+  blob(c,cx,cy,S*0.75,A,0.40);blob(c,W*0.95,H*(0.8+R()*0.15),S*0.6,A2,0.28);blob(c,W*0.1,H*1.0,S*0.7,T.teal,0.55);
+  if(style==='aurora'){
+    for(var k=0;k<6;k++){
+      var y0=H*(0.30+k*0.085),amp=H*(0.10+R()*0.12),ph=R()*3;
+      var lg=c.createLinearGradient(W*0.25,0,W,0);lg.addColorStop(0,hexA(A,0));lg.addColorStop(0.5,hexA(k%2?A2:A,0.85-k*0.08));lg.addColorStop(1,hexA(T.white,0.0));
+      c.save();c.strokeStyle=lg;c.lineWidth=S*(0.012-k*0.0009);c.shadowColor=A;c.shadowBlur=S*0.03;
+      c.beginPath();for(var x=W*0.2;x<=W*1.05;x+=W/60){var y=y0+Math.sin(x/W*5+ph)*amp*(x/W)+Math.cos(x/W*9+ph)*amp*0.25;x===W*0.2?c.moveTo(x,y):c.lineTo(x,y)}c.stroke();c.restore();
+    }
+    c.strokeStyle=hexA(T.white,0.06);c.lineWidth=1;var gs=S/18;
+    for(var gx=0;gx<W;gx+=gs){c.beginPath();c.moveTo(gx,0);c.lineTo(gx,H);c.stroke()}
+    for(var gy=0;gy<H;gy+=gs){c.beginPath();c.moveTo(0,gy);c.lineTo(W,gy);c.stroke()}
+    for(var i=0;i<26;i++)glowDot(c,W*(0.35+R()*0.65),H*(0.1+R()*0.85),S*(0.003+R()*0.004),R()>0.5?A:T.white);
+  }
+  if(style==='network'){
+    var N=Math.round(S/22),P=[];
+    for(var i=0;i<N;i++)P.push({x:W*(0.30+R()*0.72),y:H*(-0.02+R()*1.04),r:S*(0.004+R()*R()*0.012),h:R()>0.82});
+    c.lineWidth=Math.max(1,S*0.0012);
+    for(var i=0;i<N;i++)for(var j=i+1;j<N;j++){var dx=P[i].x-P[j].x,dy=P[i].y-P[j].y,d=Math.sqrt(dx*dx+dy*dy);
+      if(d<S*0.24){c.strokeStyle=hexA(P[i].h||P[j].h?A2:A,(1-d/(S*0.24))*0.7);c.beginPath();c.moveTo(P[i].x,P[i].y);c.lineTo(P[j].x,P[j].y);c.stroke()}}
+    P.forEach(function(p){if(p.h){c.strokeStyle=hexA(A2,0.5);c.lineWidth=S*0.002;c.beginPath();c.arc(p.x,p.y,p.r*3.2,0,Math.PI*2);c.stroke();c.beginPath();c.arc(p.x,p.y,p.r*5.5,0,Math.PI*2);c.setLineDash([S*0.006,S*0.01]);c.stroke();c.setLineDash([])}
+      glowDot(c,p.x,p.y,p.r*(p.h?1.6:1),p.h?A2:A)});
+  }
+  if(style==='data'){
+    var step=S/38,ox=W*0.28;
+    for(var x=ox;x<W+step;x+=step)for(var y=-step;y<H+step;y+=step){
+      var t=((x-ox)/(W-ox))*0.6+(1-y/H)*0.5+Math.sin(x/S*7)*Math.cos(y/S*6)*0.25;var r=Math.max(0,Math.min(1,t-0.25))*step*0.46;
+      if(r>0.6){c.fillStyle=hexA(((x/step+y/step)%9<1)?A2:A,0.25+Math.min(1,t)*0.65);c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill()}}
+    for(var k=0;k<4;k++){var bx=W*(0.35+R()*0.6),lg2=c.createLinearGradient(bx,0,bx-H*0.6,H);lg2.addColorStop(0,hexA(T.white,0.0));lg2.addColorStop(0.5,hexA(A,0.9));lg2.addColorStop(1,hexA(T.white,0));
+      c.save();c.strokeStyle=lg2;c.lineWidth=S*0.004;c.shadowColor=A;c.shadowBlur=S*0.025;c.beginPath();c.moveTo(bx,0);c.lineTo(bx-H*0.6,H);c.stroke();c.restore()}
+  }
+  if(style==='glass'){
+    for(var k=0;k<6;k++){
+      var w=S*(0.46-k*0.045),h=S*(0.30-k*0.03),x=W*(0.60+k*0.012)+R()*S*0.04,y=H*(0.12+k*0.12);
+      c.save();c.translate(x,y);c.rotate(-0.32);c.transform(1,0,-0.35,1,0,0);
+      var gg=c.createLinearGradient(0,0,w,h);gg.addColorStop(0,hexA(k%2?A2:A,0.34));gg.addColorStop(1,hexA(T.white,0.04));
+      c.shadowColor=A;c.shadowBlur=S*0.04;c.fillStyle=gg;rr(c,0,0,w,h,S*0.03);c.fill();c.shadowBlur=0;
+      var sg=c.createLinearGradient(0,0,w,0);sg.addColorStop(0,hexA(T.white,0.7));sg.addColorStop(1,hexA(A,0.15));c.strokeStyle=sg;c.lineWidth=Math.max(1.5,S*0.002);rr(c,0,0,w,h,S*0.03);c.stroke();
+      c.fillStyle=hexA(T.white,0.5);for(var d=0;d<3;d++){c.fillRect(w*0.1,h*(0.25+d*0.22),w*(0.5-d*0.12),Math.max(2,S*0.004))}
+      c.restore();
+    }
+  }
+  artExtra(c,W,H,B,style,R,S,A,A2);
+  for(var i=0;i<40;i++){c.fillStyle=hexA(T.white,0.1+R()*0.5);var s=Math.max(1,S*0.0016*R()*2);c.fillRect(W*(0.3+R()*0.7),H*R(),s,s)}
+  c.restore();
+  if(scrim){
+    var sc=c.createLinearGradient(0,0,W*0.82,0);sc.addColorStop(0,hexA(T.navy,0.94));sc.addColorStop(0.55,hexA(T.navy,0.62));sc.addColorStop(1,hexA(T.navy,0));c.fillStyle=sc;c.fillRect(0,0,W,H);
+  }
+  var sb=c.createLinearGradient(0,H*0.74,0,H);sb.addColorStop(0,hexA(T.navy,0));sb.addColorStop(1,hexA(T.navy,0.9));c.fillStyle=sb;c.fillRect(0,H*0.74,W,H*0.26);
+  var vg=c.createRadialGradient(W/2,H/2,S*0.5,W/2,H/2,S*1.0);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(3,14,24,0.5)');c.fillStyle=vg;c.fillRect(0,0,W,H);
+  grain(c,W,H);
+}
+function wrap(ctx,text,maxW){var words=String(text).split(/\s+/),lines=[],cur='';words.forEach(function(w){var t=cur?cur+' '+w:w;if(ctx.measureText(t).width>maxW&&cur){lines.push(cur);cur=w}else cur=t});if(cur)lines.push(cur);return lines}
+function fitText(ctx,text,weight,maxW,maxLines,start,min){
+  var s=start,lines;
+  for(;s>=min;s-=2){ctx.font=weight+' '+s+'px Figtree, Arial, sans-serif';lines=wrap(ctx,text,maxW);if(lines.length<=maxLines)return {size:s,lines:lines}}
+  ctx.font=weight+' '+min+'px Figtree, Arial, sans-serif';lines=wrap(ctx,text,maxW);
+  if(lines.length>maxLines){lines=lines.slice(0,maxLines);lines[maxLines-1]=lines[maxLines-1].replace(/\s*\S*$/,'')+'…'}
+  return {size:min,lines:lines};
+}
+var ALT={split:1,poster:1,checklist:1,bigtype:1,frame:1,spotlight:1};
+function dk(h,f){var n=parseInt(h.slice(1),16);return 'rgb('+Math.round((n>>16&255)*f)+','+Math.round((n>>8&255)*f)+','+Math.round((n&255)*f)+')'}
+function drawAlt(c,s,lg){
+  var W=s.W,H=s.H,B=BRANDS[s.brand],land=W>H,port=H>W*1.2,m=Math.round(W*0.07),mx=W-2*m,lay=s.layout,R=mulberry(hash(s.seed));
+  var F=function(wt,px){return wt+' '+Math.round(px)+'px Figtree, Arial, sans-serif'};
+  var paper='#F4F8FA',ink=T.navy,y=m,fh=W*0.07,fy=H-m*0.9-fh,bottom=fy-W*0.02,kcol=dk(B.accent,0.78);
+  var sp0=String(s.sub||'').split('\u00a6'),subTxt=sp0[0].trim(),list=sp0.slice(1).map(function(x){return x.trim()}).filter(Boolean);
+  if(!list.length)list=subTxt.split(/\.\s+/).map(function(x){return x.trim()}).filter(function(x){return x.length>3}).slice(0,5);
+  c.textBaseline='top';c.textAlign='left';
+  function logo(x,y0,onDark,w,h){if(!lg)return 0;var r=Math.min(w/lg.width,h/lg.height),lw=lg.width*r,lh=lg.height*r;
+    if(!onDark){c.fillStyle=T.navy;rr(c,x-W*0.015,y0-W*0.012,lw+W*0.03,lh+W*0.024,W*0.012);c.fill()}c.drawImage(lg,x,y0,lw,lh);return lh+W*0.03}
+  function kick(x,col){c.fillStyle=col;c.font=F(800,W*0.026);c.fillText(s.kick||'',x,y,W);y+=W*0.05}
+  function head(x,w,lines,st0,mn,col,al){var f=fitText(c,s.head||'',800,w,lines,Math.round(W*st0),Math.round(W*mn)),room=bottom-y-W*(subTxt?0.1:0.03),sz=Math.round(W*st0);
+    while(f.size>Math.round(W*mn)&&f.lines.length*f.size*1.12>room){sz-=4;f=fitText(c,s.head||'',800,w,lines,sz,Math.round(W*mn))}c.fillStyle=col;c.font=F(800,f.size);c.textAlign=al||'left';f.lines.forEach(function(l){c.fillText(l,x,y);y+=f.size*1.12});c.textAlign='left';return f}
+  function body(x,w,lines,col,al,lim){if(!subTxt||/^$/.test(subTxt))return;var f=fitText(c,subTxt,400,w,lines,Math.round(W*0.032),Math.round(W*0.023));c.fillStyle=col;c.font=F(400,f.size);c.textAlign=al||'left';
+    f.lines.forEach(function(l){if(y+f.size*1.4<(lim||bottom)){c.fillText(l,x,y);y+=f.size*1.4}});c.textAlign='left'}
+  function foot(onDark,x0,x1){c.textBaseline='middle';c.fillStyle=onDark?'#8FB3C6':'#587A8C';c.font=F(600,W*0.021);if(s.src)c.fillText(s.src,x0,fy+fh/2,(x1-x0)*0.55);
+    if(s.cta){c.font=F(800,W*0.025);var pw=c.measureText(s.cta).width+W*0.055;c.fillStyle=B.accent;rr(c,x1-pw,fy,pw,fh,fh/2);c.fill();c.fillStyle=T.navy;c.fillText(s.cta,x1-pw+W*0.0275,fy+fh/2+1)}c.textBaseline='top'}
+  if(lay==='split'){
+    c.fillStyle=paper;c.fillRect(0,0,W,H);
+    var px=W*0.56,cw,x1;
+    c.save();c.beginPath();
+    if(port){c.moveTo(0,0);c.lineTo(W,0);c.lineTo(W,H*0.34);c.lineTo(0,H*0.29)}else{c.moveTo(px+W*0.07,0);c.lineTo(W,0);c.lineTo(W,H);c.lineTo(px,H)}
+    c.closePath();c.clip();
+    if(s.photo)photoFx(c,s,0,0,W,H,B);else art(c,W,H,B,s.style,R,false);c.restore();
+    c.strokeStyle=B.accent;c.lineWidth=Math.max(4,W*0.005);c.beginPath();if(port){c.moveTo(0,H*0.29);c.lineTo(W,H*0.34)}else{c.moveTo(px+W*0.07,0);c.lineTo(px,H)}c.stroke();
+    if(port){logo(m,m*0.7,true,W*0.26,H*0.07);y=H*0.40;cw=mx;x1=W-m}else{y=m*0.7;y+=logo(m,y,false,W*0.24,H*0.07);y+=m*0.15;cw=px-m*1.35;x1=px-m*0.35}
+    kick(m,kcol);head(m,cw,port?6:7,port?0.075:0.058,0.03,ink);y+=W*0.015;body(m,cw,port?4:5,'#35586B');foot(false,m,x1);
+  }else if(lay==='poster'){
+    c.fillStyle=paper;c.fillRect(0,0,W,H);var bt=fy-fh*0.5;
+    y=m*0.8;y+=logo(m,y,false,W*0.26,H*0.075);c.fillStyle=B.accent;c.fillRect(m,y,W*0.16,Math.max(8,H*0.011));y+=W*0.05;
+    kick(m,kcol);head(m,mx,land?4:6,land?0.085:0.118,0.05,ink);y+=W*0.02;body(m,mx*0.92,land?2:4,'#35586B',null,bt-W*0.02);
+    c.save();c.beginPath();c.rect(0,bt,W,H-bt);c.clip();if(s.photo)photoFx(c,s,0,bt,W,H-bt,B);else art(c,W,H,B,s.style,R,false);c.restore();
+    c.fillStyle=B.accent;c.fillRect(0,bt,W,Math.max(5,H*0.007));foot(true,m,W-m);
+  }else if(lay==='checklist'){
+    c.fillStyle=paper;c.fillRect(0,0,W,H);var pad=m*0.62,hx=m*0.7,hw=W-2*hx,iw=hw-2*pad;
+    var hf=fitText(c,s.head||'',800,iw,land?2:3,Math.round(W*(land?0.05:0.07)),Math.round(W*0.034)),lh2=lg?W*0.06:0,hh=pad+lh2+(lg?W*0.025:0)+W*0.05+hf.lines.length*hf.size*1.12+pad*0.7;
+    var g=c.createLinearGradient(hx,hx*0.8,hx+hw,hx*0.8+hh);g.addColorStop(0,T.navy);g.addColorStop(1,'#0B3A5C');c.fillStyle=g;rr(c,hx,hx*0.8,hw,hh,W*0.025);c.fill();
+    c.fillStyle=B.accent;c.fillRect(hx,hx*0.8+hh-Math.max(5,W*0.006),hw,Math.max(5,W*0.006));
+    y=hx*0.8+pad;if(lg){y+=logo(hx+pad,y,true,W*0.24,W*0.06)-W*0.005}
+    kick(hx+pad,B.accent);c.fillStyle=T.white;c.font=F(800,hf.size);hf.lines.forEach(function(l){c.fillText(l,hx+pad,y);y+=hf.size*1.12});
+    y=hx*0.8+hh+W*0.03;
+    if(subTxt&&sp0.length>1){c.fillStyle='#35586B';c.font=F(700,W*0.027);c.fillText(subTxt,hx,y,hw);y+=W*0.05}
+    var n=Math.min(list.length,7),gap=W*0.016,avail=bottom-y,rh=Math.min(W*0.13,(avail-gap*(n-1))/Math.max(n,1)),fs=Math.min(W*0.031,rh*0.3);
+    for(var q=0;q<n;q++){c.save();c.shadowColor='rgba(7,41,66,0.12)';c.shadowBlur=W*0.012;c.shadowOffsetY=W*0.004;c.fillStyle='#FFFFFF';rr(c,hx,y,hw,rh,W*0.018);c.fill();c.restore();
+      var cr=rh*0.3;c.fillStyle=B.accent;c.beginPath();c.arc(hx+pad*0.9+cr,y+rh/2,cr,0,7);c.fill();c.fillStyle=T.navy;c.textAlign='center';c.textBaseline='middle';c.font=F(800,cr*1.05);c.fillText(String(q+1),hx+pad*0.9+cr,y+rh/2+1);
+      c.textAlign='left';c.font=F(600,fs);var ls=wrap(c,list[q],hw-pad*1.9-cr*2).slice(0,2),lh=fs*1.25;c.fillStyle=ink;
+      ls.forEach(function(l,k){c.fillText(l,hx+pad*1.3+cr*2,y+rh/2+(k-(ls.length-1)/2)*lh)});c.textBaseline='top';y+=rh+gap}
+    foot(false,hx,W-hx);
+  }else if(lay==='bigtype'){
+    var bg=c.createLinearGradient(0,0,W,H);bg.addColorStop(0,B.accent);bg.addColorStop(1,B.accent2);c.fillStyle=bg;c.fillRect(0,0,W,H);
+    c.fillStyle='rgba(255,255,255,0.12)';c.beginPath();c.arc(W*0.95,H*0.1,W*0.4,0,7);c.fill();c.fillStyle='rgba(7,41,66,0.10)';c.beginPath();c.arc(W*0.05,H*1.0,W*0.45,0,7);c.fill();
+    y=m*0.8;y+=logo(m,y,false,W*0.26,H*0.075);c.fillStyle=T.navy;c.font=F(800,W*0.026);c.fillText((s.kick||'').toUpperCase(),m,y);y+=W*0.065;
+    head(m,mx,land?4:6,land?0.1:0.135,0.06,T.navy);y+=W*0.02;body(m,mx*0.9,land?2:3,'#0B2F48');
+    c.textBaseline='middle';c.fillStyle='#0B2F48';c.font=F(700,W*0.021);if(s.src)c.fillText(s.src,m,fy+fh/2,mx*0.5);
+    if(s.cta){c.font=F(800,W*0.025);var pw=c.measureText(s.cta).width+W*0.055;c.fillStyle=T.navy;rr(c,W-m-pw,fy,pw,fh,fh/2);c.fill();c.fillStyle=T.white;c.fillText(s.cta,W-m-pw+W*0.0275,fy+fh/2+1)}c.textBaseline='top';
+  }else if(lay==='frame'){
+    if(s.photo)photoFx(c,s,0,0,W,H,B);else art(c,W,H,B,s.style,R,false);
+    var hf2=fitText(c,s.head||'',800,mx,land?3:4,Math.round(W*(land?0.058:0.07)),Math.round(W*0.034)),bf=subTxt?fitText(c,subTxt,400,mx*0.92,2,Math.round(W*0.03),Math.round(W*0.022)):null;
+    var th=W*0.05+hf2.lines.length*hf2.size*1.12+(bf?bf.lines.length*bf.size*1.4+W*0.015:0),py=fy-W*0.03-th-W*0.04;
+    var fg=c.createLinearGradient(0,py-H*0.14,0,py+H*0.05);fg.addColorStop(0,hexA(T.navy,0));fg.addColorStop(1,hexA(T.navy,0.93));c.fillStyle=fg;c.fillRect(0,py-H*0.14,W,H*0.19);c.fillStyle=hexA(T.navy,0.93);c.fillRect(0,py+H*0.05-1,W,H-py);
+    c.fillStyle=B.accent;c.fillRect(m,py+H*0.02,W*0.09,Math.max(5,H*0.006));
+    logo(m,m*0.7,false,W*0.26,H*0.075);
+    y=py+H*0.02+W*0.03;kick(m,B.accent);c.fillStyle=T.white;c.font=F(800,hf2.size);hf2.lines.forEach(function(l){c.fillText(l,m,y);y+=hf2.size*1.12});
+    if(bf){y+=W*0.015;c.fillStyle='#D3E4EC';c.font=F(400,bf.size);bf.lines.forEach(function(l){c.fillText(l,m,y);y+=bf.size*1.4})}
+    foot(true,m,W-m);
+  }else{ /* spotlight */
+    c.fillStyle=paper;c.fillRect(0,0,W,H);blob(c,W*0.05,H*0.05,W*0.5,B.accent,0.22);blob(c,W*0.98,H*0.98,W*0.55,B.accent2,0.18);
+    var cx0=m*0.7,cw2=W-2*cx0,cy0=m*0.7,ch2=H-2*cy0;
+    c.save();c.shadowColor='rgba(7,41,66,0.18)';c.shadowBlur=W*0.04;c.shadowOffsetY=W*0.012;c.fillStyle='#FFFFFF';rr(c,cx0,cy0,cw2,ch2,W*0.03);c.fill();c.restore();
+    c.save();rr(c,cx0,cy0,cw2,ch2,W*0.03);c.clip();c.fillStyle=B.accent;c.fillRect(cx0,cy0,cw2,Math.max(8,H*0.014));c.restore();
+    var mid=W/2;y=cy0+m*0.7;
+    if(lg){var r0=Math.min(W*0.26/lg.width,H*0.075/lg.height),lw=lg.width*r0,lh=lg.height*r0;c.fillStyle=T.navy;rr(c,mid-lw/2-W*0.015,y-W*0.012,lw+W*0.03,lh+W*0.024,W*0.012);c.fill();c.drawImage(lg,mid-lw/2,y,lw,lh);y+=lh+W*0.04}
+    c.textAlign='center';c.fillStyle=kcol;c.font=F(800,W*0.026);c.fillText((s.kick||'').toUpperCase(),mid,y);y+=W*0.065;c.textAlign='left';
+    if(s.stat){var sf=fitText(c,s.stat,800,cw2*0.8,1,Math.round(W*0.2),Math.round(W*0.1));c.fillStyle=kcol;c.font=F(800,sf.size);c.textAlign='center';c.fillText(sf.lines[0]||'',mid,y);y+=sf.size*1.1;c.textAlign='left'}
+    head(mid,cw2-m*1.4,land?3:5,s.stat?0.05:0.08,0.04,ink,'center');y+=W*0.02;body(mid,cw2-m*1.6,land?2:4,'#35586B','center',fy-W*0.01);
+    c.textBaseline='middle';c.textAlign='center';c.fillStyle='#587A8C';c.font=F(600,W*0.02);if(s.src)c.fillText(s.src,mid,fy-W*0.01,cw2*0.8);
+    if(s.cta){c.font=F(800,W*0.025);var pw2=c.measureText(s.cta).width+W*0.06;c.fillStyle=B.accent;rr(c,mid-pw2/2,fy+W*0.012,pw2,fh*0.9,fh*0.45);c.fill();c.fillStyle=T.navy;c.fillText(s.cta,mid,fy+W*0.012+fh*0.45+1)}
+    c.textAlign='left';c.textBaseline='top';
+  }
+  c.textBaseline='alphabetic';c.textAlign='left';
+}
+var logoCache={};
+function loadLogo(brand){return new Promise(function(res){
+  var d=localStorage.getItem('lcs_logo_'+brand);if(!d)return res(null);if(logoCache[d])return res(logoCache[d]);
+  var im=new Image();im.onload=function(){logoCache[d]=im;res(im)};im.onerror=function(){res(null)};im.src=d})}
+function fontsReady(){return (document.fonts&&document.fonts.load)?Promise.all([document.fonts.load('800 40px Figtree'),document.fonts.load('600 40px Figtree'),document.fonts.load('400 40px Figtree')]).catch(function(){}):Promise.resolve()}
+function duotone(c,img,x,y,w,h,B){
+  var o=document.createElement('canvas');o.width=Math.round(w);o.height=Math.round(h);var oc=o.getContext('2d');
+  var r=Math.max(o.width/img.width,o.height/img.height),dw=img.width*r,dh=img.height*r;   /* cover-fit: crop, never stretch */
+  oc.drawImage(img,(o.width-dw)/2,(o.height-dh)/2,dw,dh);
+  var d=oc.getImageData(0,0,o.width,o.height),a=d.data,dark=[5,32,47],mid=[parseInt(B.accent.slice(1,3),16),parseInt(B.accent.slice(3,5),16),parseInt(B.accent.slice(5,7),16)],hi=[236,246,250];
+  for(var i=0;i<a.length;i+=4){var l=(0.299*a[i]+0.587*a[i+1]+0.114*a[i+2])/255;l=Math.pow(l,0.9);var t,p,q;
+    if(l<0.55){t=l/0.55;p=dark;q=mid}else{t=(l-0.55)/0.45;p=mid;q=hi}
+    a[i]=p[0]+(q[0]-p[0])*t;a[i+1]=p[1]+(q[1]-p[1])*t;a[i+2]=p[2]+(q[2]-p[2])*t}
+  oc.putImageData(d,0,0);c.drawImage(o,x,y);
+}
+function genS(s,W,H){var cv=document.createElement('canvas');cv.width=W;cv.height=H;art(cv.getContext('2d'),W,H,BRANDS[s.brand],s.style,mulberry(hash(String(s.seed)+'p')),false);var o={};for(var k in s)o[k]=s[k];o.photo=cv;o.treat='tint';return o}
+function photoFx(c,s,x,y,w,h,B){
+  if(s.treat==='tint'){var im=s.photo,r=Math.max(w/im.width,h/im.height),dw=im.width*r,dh=im.height*r;c.save();c.beginPath();c.rect(x,y,w,h);c.clip();c.drawImage(im,x+(w-dw)/2,y+(h-dh)/2,dw,dh);
+    var tg=c.createLinearGradient(x,y,x+w,y+h);tg.addColorStop(0,hexA(T.navy,0.55));tg.addColorStop(1,hexA(B.accent,0.28));c.fillStyle=tg;c.fillRect(x,y,w,h);c.restore()}
+  else duotone(c,s.photo,x,y,w,h,B);
+}
+function paint(cv,s){
+  var W=s.W,H=s.H;cv.width=W;cv.height=H;
+  return fontsReady().then(function(){return loadLogo(s.brand)}).then(function(lg){
+    var c=cv.getContext('2d'),B=BRANDS[s.brand],m=Math.round(W*0.07),land=W>H,S=Math.min(W,H),mx=W-2*m,lay=s.layout,R=mulberry(hash(s.seed));
+    var F=function(wt,px){return wt+' '+Math.round(px)+'px Figtree, Arial, sans-serif'};
+    if(lay==='datacard'){return drawDataCard(c,s,lg)}
+    if(lay==='joblist'){return drawJobList(c,s,lg)}
+    if(ALT[lay]){return drawAlt(c,s,lg)}
+    art(c,W,H,B,s.style,R,lay!=='photo');
+    c.fillStyle=B.accent;c.fillRect(m,m*0.5,W*0.09,Math.max(5,H*0.006));
+    var colW=lay==='photo'?(land?W*0.46:W*0.50):mx;
+    if(lay==='photo'){
+      var px=W*(land?0.42:0.46);
+      c.save();c.beginPath();c.moveTo(px+W*0.1,0);c.lineTo(W,0);c.lineTo(W,H);c.lineTo(px,H);c.closePath();c.clip();
+      if(true){photoFx(c,s.photo?s:genS(s,W,H),px,0,W-px,H,B);var og=c.createLinearGradient(px,0,px+W*0.25,0);og.addColorStop(0,hexA(T.navy,0.55));og.addColorStop(1,hexA(T.navy,0));c.fillStyle=og;c.fillRect(px,0,W,H)}
+      else{var ph=c.createLinearGradient(px,0,W,H);ph.addColorStop(0,hexA(B.accent,0.0));ph.addColorStop(1,hexA(B.accent2,0.25));c.fillStyle=ph;c.fillRect(px,0,W,H)}
+      c.restore();
+      var lp=c.createLinearGradient(0,0,px,0);lp.addColorStop(0,hexA(T.navy,0.97));lp.addColorStop(1,hexA(T.navy,0.9));
+      c.fillStyle=lp;c.beginPath();c.moveTo(0,0);c.lineTo(px+W*0.1,0);c.lineTo(px,H);c.lineTo(0,H);c.closePath();c.fill();
+      c.strokeStyle=B.accent;c.lineWidth=Math.max(3,W*0.004);c.shadowColor=B.accent;c.shadowBlur=W*0.02;c.beginPath();c.moveTo(px+W*0.1,0);c.lineTo(px,H);c.stroke();c.shadowBlur=0;
+      c.fillStyle=B.accent;c.fillRect(m,m*0.5,W*0.09,Math.max(5,H*0.006));
+    }
+    var y=m*1.4;
+    if(lg){var mw=W*0.26,mh=H*(land?0.13:0.075),r=Math.min(mw/lg.width,mh/lg.height);c.drawImage(lg,m,m*0.75,lg.width*r,lg.height*r);y=m*0.75+lg.height*r+m*0.35}
+    c.textBaseline='top';
+    var fh=W*0.07,fy=H-m*0.9-fh,bottom=fy-W*0.02;
+    var kick=s.kick||'';
+    /* ---- layouts ---- */
+    if(lay==='hiring'){
+      c.font=F(800,W*0.026);var kw=c.measureText(kick.toUpperCase()).width+W*0.05,kh=W*0.058;
+      c.fillStyle=B.accent;rr(c,m,y,kw,kh,kh/2);c.fill();c.fillStyle=T.navy;c.textBaseline='middle';c.fillText(kick.toUpperCase(),m+W*0.025,y+kh/2+1);c.textBaseline='top';y+=kh+W*0.035;
+      var hl=fitText(c,s.head,800,mx,land?3:5,Math.round(W*(land?0.075:0.098)),Math.round(W*0.05));
+      c.fillStyle=T.white;c.font=F(800,hl.size);hl.lines.forEach(function(l){c.fillText(l,m,y);y+=hl.size*1.1});y+=W*0.03;
+      var sp0=String(s.sub||'').split('¦'),rqs=sp0.slice(1).map(function(x){return x.trim()}).filter(Boolean);
+      var chips=sp0[0].split('·').map(function(x){return x.trim()}).filter(Boolean),cx=m,ch=W*0.06;c.font=F(700,W*0.028);
+      chips.forEach(function(t){var w=c.measureText(t).width+W*0.05;if(cx+w>W-m){cx=m;y+=ch+W*0.018}
+        if(y+ch>bottom)return;c.fillStyle=hexA(T.white,0.08);rr(c,cx,y,w,ch,ch/2);c.fill();c.strokeStyle=hexA(B.accent,0.9);c.lineWidth=Math.max(2,W*0.002);rr(c,cx,y,w,ch,ch/2);c.stroke();
+        c.fillStyle=T.white;c.textBaseline='middle';c.fillText(t,cx+W*0.025,y+ch/2+1);c.textBaseline='top';cx+=w+W*0.018});
+      if(rqs.length){y+=ch+W*0.04;c.fillStyle=B.accent;c.font=F(800,W*0.024);if('letterSpacing' in c)c.letterSpacing='3px';c.fillText('WHAT YOU’LL NEED',m,y);if('letterSpacing' in c)c.letterSpacing='0px';y+=W*0.05;
+        var avail=bottom-y,n=Math.min(rqs.length,7),fs=Math.round(W*0.031),lh=fs*1.3;
+        for(var q2=0;q2<n;q2++){var ls=wrap(c,rqs[q2],mx-W*0.06);c.font=F(500,fs);ls=wrap(c,rqs[q2],mx-W*0.06);var bh=Math.min(ls.length,2)*lh;
+          if(y+bh>bottom)break;c.fillStyle=B.accent;c.beginPath();c.arc(m+W*0.01,y+fs*0.55,W*0.007,0,7);c.fill();c.fillStyle='#E6F0F5';c.font=F(500,fs);
+          ls.slice(0,2).forEach(function(l,k){c.fillText(l,m+W*0.035,y+k*lh)});y+=bh+W*0.022}}
+    }else if(lay==='stat'){
+      c.fillStyle=B.accent;c.font=F(800,W*0.026);c.fillText(kick,m,y);y+=W*0.026*1.9;
+      var st2=fitText(c,s.stat||'',800,mx,1,Math.round(W*(land?0.30:0.36)),Math.round(W*0.12));
+      var gr=c.createLinearGradient(m,y,m+mx*0.7,y+st2.size);gr.addColorStop(0,B.accent);gr.addColorStop(1,B.accent2);
+      c.save();c.shadowColor=B.accent;c.shadowBlur=W*0.05;c.fillStyle=gr;c.font=F(800,st2.size);c.fillText(st2.lines[0]||'',m,y);c.restore();y+=st2.size*1.05;
+      var hl2=fitText(c,s.head,800,mx*0.9,land?2:3,Math.round(W*0.058),Math.round(W*0.038));c.fillStyle=T.white;c.font=F(800,hl2.size);hl2.lines.forEach(function(l){c.fillText(l,m,y);y+=hl2.size*1.15});y+=W*0.02;
+      if(s.sub){var sp=fitText(c,s.sub,400,mx*0.92,2,Math.round(W*0.03),Math.round(W*0.022));c.fillStyle='#D3E4EC';c.font=F(400,sp.size);sp.lines.forEach(function(l){if(y+sp.size*1.4<bottom){c.fillText(l,m,y);y+=sp.size*1.4}})}
+    }else if(lay==='quote'){
+      c.fillStyle=B.accent;c.font=F(800,W*0.026);c.fillText(kick,m,y);y+=W*0.03;
+      c.save();c.shadowColor=B.accent;c.shadowBlur=W*0.04;c.fillStyle=B.accent;c.font=F(800,W*0.26);c.fillText('“',m-W*0.01,y-W*0.02);c.restore();y+=W*0.17;
+      var q=fitText(c,s.head||'Paste the real client quote here',700,mx,land?5:8,Math.round(W*0.056),Math.round(W*0.03));c.fillStyle=T.white;c.font=F(700,q.size);q.lines.forEach(function(l){c.fillText(l,m,y);y+=q.size*1.28});y+=W*0.025;
+      if(s.sub){c.fillStyle=B.accent2;c.font=F(800,W*0.03);c.fillText('— '+s.sub,m,y,mx)}
+    }else if(lay==='photo'){
+      c.fillStyle=B.accent;c.font=F(800,W*(land?0.024:0.026));c.fillText(kick,m,y,colW-m);y+=W*0.026*1.9;
+      var hp=fitText(c,s.head,800,colW-m,land?6:8,Math.round(W*(land?0.050:0.066)),Math.round(W*0.030));
+      c.fillStyle=T.white;c.font=F(800,hp.size);hp.lines.forEach(function(l){c.fillText(l,m,y);y+=hp.size*1.14});y+=W*0.018;
+      if(s.sub){var sp2=fitText(c,s.sub,400,colW-m,land?3:4,Math.round(W*0.028),Math.round(W*0.021));c.fillStyle='#D3E4EC';c.font=F(400,sp2.size);sp2.lines.forEach(function(l){if(y+sp2.size*1.4<bottom){c.fillText(l,m,y);y+=sp2.size*1.4}})}
+    }else{ /* headline */
+      c.fillStyle=B.accent;c.font=F(800,W*0.026);c.fillText(kick,m,y);y+=W*0.026*1.9;
+      var h1=fitText(c,s.head,800,mx,land?4:6,Math.round(W*(land?0.058:0.078)),Math.round(W*0.04));
+      c.fillStyle=T.white;c.font=F(800,h1.size);h1.lines.forEach(function(l){c.fillText(l,m,y);y+=h1.size*1.14});y+=W*0.02;
+      if(s.sub){var sp3=fitText(c,s.sub,400,mx*0.9,land?2:4,Math.round(W*0.032),Math.round(W*0.024));c.fillStyle='#D3E4EC';c.font=F(400,sp3.size);sp3.lines.forEach(function(l){if(y+sp3.size*1.4<bottom){c.fillText(l,m,y);y+=sp3.size*1.4}})}
+    }
+    /* footer: source left, call to action right */
+    c.textBaseline='middle';c.fillStyle='#8FB3C6';c.font=F(600,W*0.021);
+    var srcMax=lay==='photo'?colW-m:mx*0.52;
+    if(s.src)c.fillText(s.src,m,fy+fh/2,srcMax);
+    if(s.cta){c.font=F(800,W*0.025);var tw=c.measureText(s.cta).width,pw=tw+W*0.055;
+      c.fillStyle=B.accent;rr(c,W-m-pw,fy,pw,fh,fh/2);c.fill();c.fillStyle=T.navy;c.fillText(s.cta,W-m-pw+W*0.0275,fy+fh/2+1)}
+    c.textBaseline='alphabetic';
+  });
+}
+
+
+/* =================== image library: generated backdrops, free-photo search, your own photos =================== */
+var LIBTOPICS=['cloud computing','cybersecurity','artificial intelligence','data center','software developers','team collaboration','network cables','data analytics','quantum computing','robotics','remote work','city skyline technology','server room','circuit board','handshake business'];
+var CARDSPEC={},OVR={};
+function cardPaint(id,spec){CARDSPEC[id]=spec;var o=OVR[id];if(o){if(o.layout)spec.layout=o.layout;if(o.style)spec.style=o.style}return paint($(id),spec)}
+function themeBar(id){
+  var L=[['','Design: as built'],['headline','Headline'],['split','Split panel'],['poster','Poster'],['bigtype','Big type'],['frame','Full-bleed image'],['spotlight','Centered card'],['photo','Photo + text'],['checklist','Checklist cards'],['stat','Big number'],['hiring','Hiring card'],['quote','Quote card']],
+      Sy=[['','Style: as built']].concat(STYLES.map(function(s){return [s,s.charAt(0).toUpperCase()+s.slice(1)]}));
+  function opts(a,v){return a.map(function(x){return '<option value="'+x[0]+'"'+(x[0]===v?' selected':'')+'>'+x[1]+'</option>'}).join('')}
+  var o=OVR[id]||{};
+  return '<div class="row" style="margin:8px 0 2px;gap:6px"><select data-tl="'+id+'" aria-label="Design for this post">'+opts(L,o.layout||'')+'</select><select data-ts="'+id+'" aria-label="Style for this post">'+opts(Sy,o.style||'')+'</select></div>'}
+document.addEventListener('change',function(e){var el=e.target,id=el.dataset&&(el.dataset.tl||el.dataset.ts);if(!id||!CARDSPEC[id])return;
+  OVR[id]=OVR[id]||{};if(el.dataset.tl)OVR[id].layout=el.value;else OVR[id].style=el.value;
+  var sp=CARDSPEC[id],o=OVR[id];var base={};for(var k in sp)base[k]=sp[k];if(!o.layout)base.layout=sp.layout;cardPaint(id,base)});
+/* =================== candidate posts: anonymous, local only (never a name or an employer) =================== */
+var CREG=['North New Jersey','Central New Jersey','NYC','Long Island','Westchester / Hudson Valley','Connecticut'];
+var CPILL=['Cloud Infrastructure & DevOps','Data Analytics & AI','Enterprise Business Applications','Cybersecurity','Other core area'];
+function cands(){try{return JSON.parse(localStorage.getItem('lcs_cands')||'[]')}catch(e){return[]}}
+function saveCands(a){localStorage.setItem('lcs_cands',JSON.stringify(a))}
+function candDef(c){
+  var skills=c.skills.slice(0,6),yrs=c.years?c.years+'+ years':'',meta=[yrs,c.work,c.type].filter(Boolean).join(' · ');
+  var post='Candidate spotlight: '+c.role+'\n\n'+[c.region,meta].filter(Boolean).join(' · ')+'\n\n'+(c.line?c.line+'\n\n':'')+'What they bring:\n'+skills.map(function(x){return '\u2022 '+x}).join('\n')
+   +'\n\nHiring for something like this in '+c.region+'? Message me and I will make an introduction.\n\n#TechTalent #'+c.region.replace(/[^A-Za-z]/g,'')+' #VacoByHighspring';
+  var sub=meta+'\u00a6'+skills.join('\u00a6');
+  return {post:post,spec:{W:1080,H:1350,layout:['checklist','split','spotlight','poster'][hash(c.id)%4],style:STYLES[hash(c.id)%STYLES.length],brand:'vaco',kick:'Candidate spotlight \u00b7 '+c.region+(c.pillar?' · '+c.pillar:''),head:c.role,sub:sub,stat:'',cta:'Message me',src:'Vaco by Highspring',seed:'cand'+c.id,photo:null,theme:'light',bars:'',dumb:'',tiles:'',jobs:'',apply:'',qr:''}}}
+function renderCands(){
+  var a=cands(),h='<div class="row" style="margin:0 0 6px"><b>Candidate posts</b></div><div class="note" style="margin:0 0 12px">Anonymous spotlights of real, local candidates. There is no name or employer field, on purpose. Local means NJ, NYC, Long Island, Hudson Valley and Connecticut only. Write skills in your own words, not copied from a resume.</div>'
+   +'<div class="field"><label for="caRole">Role title</label><input id="caRole" placeholder="e.g. Senior Data Engineer"></div>'
+   +'<div class="two"><div class="field"><label for="caReg">Region</label><select id="caReg">'+CREG.map(function(r){return '<option>'+r+'</option>'}).join('')+'</select></div>'
+   +'<div class="field"><label for="caYrs">Years of experience</label><input id="caYrs" type="number" min="0" max="40" placeholder="8"></div></div>'
+   +'<div class="two"><div class="field"><label for="caWork">Work style</label><select id="caWork"><option>Hybrid</option><option>Onsite</option><option>Remote</option></select></div>'
+   +'<div class="field"><label for="caType">Looking for</label><select id="caType"><option>Contract or direct hire</option><option>Contract</option><option>Direct hire</option></select></div></div>'
+   +'<div class="field"><label for="caPill">Core area (candidate matrix)</label><select id="caPill">'+CPILL.map(function(r){return '<option>'+r+'</option>'}).join('')+'</select></div>'
+   +'<div class="field"><label for="caLine">One line about them (optional)</label><input id="caLine" placeholder="e.g. Moved a legacy warehouse to the cloud and trained the team."></div>'
+   +'<div class="field"><label for="caSkills">Skills (one per line, 3 to 6)</label><textarea id="caSkills" rows="5" placeholder="Python and SQL pipelines\nAzure data services\nStakeholder reporting"></textarea></div>'
+   +'<div class="row" style="margin:0 0 18px"><button class="btn accent" id="caAdd">Add candidate post</button></div>';
+  var wk=a.filter(function(c){return Date.now()-(c.at||0)<7*864e5}),by={};wk.forEach(function(c){by[c.pillar||'Other core area']=(by[c.pillar||'Other core area']||0)+1});
+  h=h.replace('<div class="field"><label for="caRole">','<div class="note" style="margin:0 0 12px"><b>This week: '+wk.length+' of 10</b>. '+CPILL.slice(0,4).map(function(p){return p+' '+(by[p]||0)}).join(' · ')+'</div><div class="field"><label for="caRole">');
+  if(!a.length)h+='<div class="empty">No candidate posts yet. Add one above.</div>';
+  else h+='<div class="exgrid">'+a.map(function(c,k){var d=candDef(c);return '<article class="ex"><canvas id="cdc'+k+'" aria-label="Preview"></canvas><div class="in">'+themeBar('cdc'+k)+'<div class="badges"><span class="b new">Candidate post</span><span class="b">'+esc(c.region)+'</span></div><h3>'+esc(c.role)+'</h3><pre>'+esc(d.post)+'</pre><div class="row"><button class="btn accent" data-cdcopy="'+k+'">Copy text</button><button class="btn ghost" data-dl="cdc'+k+'">Download PNG</button><button class="btn ghost" data-cp="cdc'+k+'">Copy image</button><span class="sp"></span><button class="icon del" data-cddel="'+k+'" aria-label="Delete">'+SVG_DEL+'</button></div></div></article>'}).join('')+'</div>';
+  $('list').innerHTML=h;
+  a.forEach(function(c,k){cardPaint('cdc'+k,candDef(c).spec)})}
+$('list').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+  if(b.id==='caAdd'){var role=$('caRole').value.trim(),sk=$('caSkills').value.split('\n').map(function(x){return x.trim()}).filter(Boolean);
+    if(!role||sk.length<3){toast('Add a role and at least 3 skills');return}
+    if(CREG.indexOf($('caReg').value)<0){toast('Local candidates only');return}
+    var a=cands();a.unshift({id:'c'+Date.now(),role:role,region:$('caReg').value,pillar:$('caPill').value,at:Date.now(),years:$('caYrs').value,work:$('caWork').value,type:$('caType').value,line:$('caLine').value.trim(),skills:sk});saveCands(a);render();toast('Candidate post added');return}
+  if(b.dataset.cddel!==undefined){var a2=cands();a2.splice(+b.dataset.cddel,1);saveCands(a2);render();return}
+  if(b.dataset.cdcopy!==undefined){var c=cands()[+b.dataset.cdcopy];if(c&&navigator.clipboard)navigator.clipboard.writeText(candDef(c).post).then(function(){toast('Post text copied')})}
+});
+var libUrls=[];
+function applyLibImage(im,tint){
+  if(!$('composer')||$('composer').hidden||!st.cur||st.cur.kind==='testimonial'){
+    st.cur={id:'lib'+Date.now(),kind:'example',title:'New post',categories:[],source:'',published:''};st.cur.__ex={};st.shuffle=0;st.variant=0;showComposer();$('permBox').hidden=true;
+    setVoice('plain');$('cKick').value='Technology & Digital';$('cHead').value='Add your headline';$('cSub').value='';$('cCta').value='Learn more';$('cSrc').value='Vaco by Highspring';$('cPost').value='';$('cFmt').value='1080x1080'}
+  st.photo=im;$('rmPhoto').hidden=false;$('cLayout').value='frame';$('cTreat').value=tint?'tint':'duotone';redraw();scrollPanel();toast('Image applied with your brand treatment')}
+function renderLibrary(){
+  libUrls.forEach(function(u){URL.revokeObjectURL(u)});libUrls=[];
+  var h='<div class="row" style="margin:0 0 6px"><b>Creative tech backdrops</b></div><div class="note" style="margin:0 0 10px">Generated in your brand colours, so there is no licence to worry about. Click one to use it as a full-bleed image. Shuffle for new ones.</div>'
+   +'<div class="row" style="margin:0 0 10px"><button class="btn ghost" id="libShuf">Shuffle backdrops</button></div><div class="exgrid" id="libGen">'
+   +STYLES.map(function(s,k){return '<article class="ex"><canvas class="shot" data-lg="'+k+'" width="480" height="360" style="width:100%;display:block"></canvas><div class="in"><h3 style="text-transform:capitalize">'+s+'</h3><div class="row"><button class="btn accent" data-lgu="'+k+'">Use in a post</button></div></div></article>'}).join('')+'</div>'
+   +'<div class="row" style="margin:22px 0 6px"><b>Find free tech photos</b></div><div class="note" style="margin:0 0 10px">Unsplash, Pexels and Pixabay all allow commercial use and editing without credit. Open a search, download one you like, then add it below. The studio recolours it to your brand.</div>'
+   +'<div class="chips">'+LIBTOPICS.map(function(q){var e=encodeURIComponent(q);return '<span class="note" style="display:inline-block;margin:0 10px 8px 0"><b>'+esc(q)+'</b>: <a target="_blank" rel="noopener noreferrer" href="https://unsplash.com/s/photos/'+e.replace(/%20/g,'-')+'">Unsplash</a> · <a target="_blank" rel="noopener noreferrer" href="https://www.pexels.com/search/'+e+'/">Pexels</a> · <a target="_blank" rel="noopener noreferrer" href="https://pixabay.com/images/search/'+e+'/">Pixabay</a></span>'}).join('')+'</div>'
+   +'<div class="row" style="margin:22px 0 10px"><b>My photos</b><span class="sp"></span><label class="btn accent" style="cursor:pointer">Add photos<input type="file" id="addLib" multiple accept="image/*" hidden></label></div>'
+   +'<div class="row" style="margin:0 0 12px"><input id="libUrl" type="url" placeholder="Or paste a direct image link (ends in .jpg or .png)" style="flex:1;min-width:220px"><button class="btn ghost" id="libUrlGo">Add from link</button></div>';
+  if(!LIBIMG.length)h+='<div class="empty">No photos yet. Download a free photo and add it here. They stay in this browser.</div>';
+  else h+='<div class="exgrid">'+LIBIMG.map(function(r){var u=URL.createObjectURL(r.blob);libUrls.push(u);return '<article class="ex"><img class="shot" src="'+u+'" alt="'+esc(r.title)+'"><div class="in"><h3>'+esc(r.title)+'</h3><div class="row"><button class="btn accent" data-lip="'+esc(r.id)+'">Use in a post</button><span class="sp"></span><button class="icon del" data-lid="'+esc(r.id)+'" aria-label="Delete">'+SVG_DEL+'</button></div></div></article>'}).join('')+'</div>';
+  $('list').innerHTML=h;paintLib()}
+var libSeed=1;
+function genBackdrop(k,W,H){var cv=document.createElement('canvas');cv.width=W;cv.height=H;var c=cv.getContext('2d');art(c,W,H,BRANDS[st.brand],STYLES[k],mulberry(hash('lib'+k+'|'+libSeed)),false);return cv}
+function paintLib(){document.querySelectorAll('canvas[data-lg]').forEach(function(cv){var k=+cv.dataset.lg,g=genBackdrop(k,480,360);cv.getContext('2d').drawImage(g,0,0)})}
+function addLibFiles(fs){return Promise.all(fs.map(function(f,k){return dbPut({id:'lib'+Date.now()+'_'+k,at:Date.now()+k,title:f.name.replace(/\.[^.]+$/,''),blob:f,type:f.type,lib:true})})).then(loadSaved).then(function(){render();toast(fs.length+' photo'+(fs.length===1?'':'s')+' added')})}
+$('list').addEventListener('change',function(e){if(e.target.id==='addLib'){addLibFiles(Array.prototype.slice.call(e.target.files||[]).filter(function(f){return f.type.indexOf('image')===0}))}});
+$('list').addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  if(b.id==='libShuf'){libSeed++;paintLib();return}
+  if(b.dataset.lgu!==undefined){var k=+b.dataset.lgu,g=genBackdrop(k,1600,1200),im=new Image();im.onload=function(){$('cStyle').value=STYLES[k];applyLibImage(im,true)};im.src=g.toDataURL('image/jpeg',0.9);return}
+  if(b.dataset.lip){var r=LIBIMG.filter(function(x){return x.id===b.dataset.lip})[0];if(!r)return;var u=URL.createObjectURL(r.blob),im2=new Image();im2.onload=function(){applyLibImage(im2,false)};im2.src=u;return}
+  if(b.dataset.lid){dbDel(b.dataset.lid).then(loadSaved).then(render);return}
+  if(b.id==='libUrlGo'){var url=($('libUrl').value||'').trim();if(!/^https?:\/\//i.test(url)){toast('Paste a full image link');return}
+    var im3=new Image();im3.crossOrigin='anonymous';im3.onload=function(){try{var cv=document.createElement('canvas');cv.width=im3.naturalWidth;cv.height=im3.naturalHeight;cv.getContext('2d').drawImage(im3,0,0);
+      cv.toBlob(function(bl){dbPut({id:'lib'+Date.now(),at:Date.now(),title:url.split('/').pop().split('?')[0].slice(0,40)||'Photo',blob:bl,type:'image/jpeg',lib:true}).then(loadSaved).then(function(){render();toast('Photo added')})},'image/jpeg',0.92)}catch(x){toast('That site blocks copying. Download it and use Add photos.')}};
+    im3.onerror=function(){toast('Could not load that link. Download it and use Add photos.')};im3.src=url}
+});
+/* =================== saved library (IndexedDB, stays in this browser) =================== */
+var SAVED=[],DBP=null,savedUrls=[];
+function dbOpen(){if(DBP)return DBP;DBP=new Promise(function(res,rej){var r=indexedDB.open('lcs',1);r.onupgradeneeded=function(){r.result.createObjectStore('saved',{keyPath:'id'})};r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}});return DBP}
+function dbAll(){return dbOpen().then(function(db){return new Promise(function(res){var q=db.transaction('saved').objectStore('saved').getAll();q.onsuccess=function(){res(q.result||[])};q.onerror=function(){res([])}})})}
+function dbPut(o){return dbOpen().then(function(db){return new Promise(function(res,rej){var t=db.transaction('saved','readwrite');t.objectStore('saved').put(o);t.oncomplete=res;t.onerror=rej})})}
+function dbDel(id){return dbOpen().then(function(db){return new Promise(function(res){var t=db.transaction('saved','readwrite');t.objectStore('saved').delete(id);t.oncomplete=res;t.onerror=res})})}
+var LIBIMG=[];
+function loadSaved(){return dbAll().then(function(a){a.sort(function(x,y){return y.at-x.at});SAVED=a.filter(function(r){return !r.lib});LIBIMG=a.filter(function(r){return r.lib})}).catch(function(){SAVED=[];LIBIMG=[]})}
+function renderSaved(){
+  savedUrls.forEach(function(u){URL.revokeObjectURL(u)});savedUrls=[];
+  var h='<div class="row" style="margin:0 0 14px"><label class="btn accent" style="cursor:pointer">Add my own designs<input type="file" id="addDesign" multiple accept="image/*,video/mp4" hidden></label><span class="note">Your PNGs and videos are stored in this browser only.</span></div>';
+  if(!SAVED.length)h+='<div class="empty">Nothing saved yet. Use <b>Save to library</b> in the composer, or add your own designs here.</div>';
+  else h+='<div class="exgrid">'+SAVED.map(function(r){var u=URL.createObjectURL(r.blob);savedUrls.push(u);var vid=/video/.test(r.type||'');
+    return '<article class="ex">'+(vid?'<video src="'+u+'" controls preload="metadata" style="width:100%;display:block;background:#000"></video>':'<img class="shot" src="'+u+'" alt="'+esc(r.title)+'">')
+     +'<div class="in"><h3>'+esc(r.title)+'</h3><div class="note">'+(r.own?'Your design':'Saved post')+' · '+esc(fmt(new Date(r.at).toISOString()))+'</div>'+(r.post?'<pre>'+esc(r.post)+'</pre>':'')
+     +'<div class="row">'+(r.spec?'<button class="btn accent" data-saved-open="'+esc(r.id)+'">Open in composer</button>':'')+(vid?'':'<button class="btn ghost" data-saved-copy="'+esc(r.id)+'">Copy image</button>')
+     +'<a class="btn ghost" download="'+esc(r.title)+(vid?'.mp4':'.png')+'" href="'+u+'">Download</a><span class="sp"></span><button class="icon del" data-saved-del="'+esc(r.id)+'" aria-label="Delete">'+SVG_DEL+'</button></div></div></article>'}).join('')+'</div>';
+  $('list').innerHTML=h;
+}
+$('list').addEventListener('change',function(e){
+  if(e.target.id!=='addDesign')return;var fs=Array.prototype.slice.call(e.target.files||[]);
+  Promise.all(fs.map(function(f,k){return dbPut({id:'own'+Date.now()+'_'+k,at:Date.now()+k,title:f.name.replace(/\.[^.]+$/,''),blob:f,type:f.type,own:true,post:''})})).then(loadSaved).then(function(){render();toast(fs.length+' design'+(fs.length===1?'':'s')+' saved')});
+});
+$('saveLib').onclick=function(){if(!gate())return;redraw().then(function(){$('cv').toBlob(function(b){var sp=readSpec();delete sp.photo;delete sp.qr;
+  dbPut({id:'s'+Date.now(),at:Date.now(),title:($('cHead').value||'Post').replace(/\|/g,' ').slice(0,60),blob:b,type:'image/png',post:$('cPost').value,spec:sp,voice:$('cVoice').value}).then(loadSaved).then(function(){tabCounts();toast('Saved to library')})})})};
+function openSaved(id){
+  var r=SAVED.filter(function(x){return x.id===id})[0];if(!r||!r.spec)return;var sp=r.spec;
+  st.cur={id:r.id,kind:'example',title:r.title,categories:[],source:'',published:''};st.cur.__ex={};st.brand=sp.brand;st.shuffle=0;st.variant=0;st.photo=null;paintBrand();showComposer();st.seedOv=sp.seed;
+  $('permBox').hidden=true;$('cFmt').value=sp.W+'x'+sp.H;$('cLayout').value=sp.layout;$('cStyle').value=sp.style;$('cKick').value=sp.kick;$('cHead').value=sp.head;$('cStat').value=sp.stat;$('cSub').value=sp.sub;$('cCta').value=sp.cta;$('cSrc').value=sp.src;
+  $('cTheme').value=sp.theme||'light';$('cBars').value=sp.bars||'';$('cDumb').value=sp.dumb||'';$('cTiles').value=sp.tiles||'';$('cJobs').value=sp.jobs||'';$('cApply').value=sp.apply||'';setVoice(r.voice||'sales');$('cPost').value=r.post||'';logoNote();redraw();scrollPanel();
+}
+function deleteSaved(id){dbDel(id).then(loadSaved).then(function(){render();toast('Deleted from library')})}
+function copySaved(id){var r=SAVED.filter(function(x){return x.id===id})[0];if(!r)return;
+  createImageBitmap(r.blob).then(function(bm){var c=document.createElement('canvas');c.width=bm.width;c.height=bm.height;c.getContext('2d').drawImage(bm,0,0);
+    c.toBlob(function(b){if(navigator.clipboard&&window.ClipboardItem)navigator.clipboard.write([new ClipboardItem({'image/png':b})]).then(function(){toast('Image copied. Paste it into LinkedIn with Ctrl+V')}).catch(function(){toast('Copy blocked here. Use Download')});else toast('Use Download')})})}
+
+loadSaved().then(function(){paintBrand();kpis();render()});
+})();
+</script>
+</body>
+</html>
