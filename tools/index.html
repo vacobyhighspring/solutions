@@ -223,17 +223,16 @@ link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0
 const ico=(k)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg>`;
 const CATS=[
 {id:'daily',n:'Daily Tools',d:'What you open every day',c:'#2DBFF9',i:'bolt'},
-{id:'sales',n:'Sales Tools',d:'Comp, goals and planning your year',c:'#F95C15',i:'calc'},
 {id:'acct',n:'Account Planning',d:'Who to call, why now, and where they sit in your territory',c:'#1A8FCF',i:'map'},
 {id:'client',n:'Content & Sales Collateral',d:'Client-ready pages, guides, case studies and LinkedIn content',c:'#0F8A5F',i:'globe'},
-{id:'start',n:'Training & Hiring',d:'Onboard new producers and grow the team',c:'#6B4FB8',i:'team'}];
+{id:'start',n:'Training, Hiring & Career Development',d:'Onboarding, recruiting the team, comp plans and goal setting',c:'#6B4FB8',i:'team'}];
 const NH='../new-hire/';
 // t,u,cat,d,types,kw,flags(q=quick,x=external,l=locked),share
 const T=[
 ['New Hire Training Guide',NH,'start','Your first 90 days: how we sell, prospecting word tracks, job order intake, pricing and the recruiting playbook.',['Guide'],'onboarding training playbook first 90 days new hire mindset relationship who we are service lines vt vf vr vs org chart differentiators why us pitch demand drivers springboard t&d learning resources build your list triggers cadence blitz outreach cold call script email voicemail word tracks objections discovery meeting onsite grow account job order req intake qualify priority sla recruiting sourcing candidates close candidate submit offer checklist','q',[['Word tracks',NH+'#s5'],['Job order intake',NH+'#job'],['Pricing & GM',NH+'#price'],['Resources',NH+'#kit']]],
-['Commission & GM Calculator','../commission/','sales','Catalyst, Accelerated Player and Perm Draw plans, guarantee and Year 1 comp.',['Calculator'],'commission comp pay plan catalyst accelerated perm draw guarantee earnings','q'],
+['Commission & GM Calculator','../commission/','start','Catalyst, Accelerated Player and Perm Draw plans, guarantee and Year 1 comp.',['Calculator'],'commission comp pay plan catalyst accelerated perm draw guarantee earnings','q'],
 ['Gross Margin Calculator','../gross-margin/','daily','Pay rate, burden, bill rate, margin and markup, plus your share. Target 34% GM or an 85% markup.',['Calculator'],'gm margin markup bill rate pay rate burden price a contractor pricing spread target 34% 85%','q'],
-['2027 Goal Setting','../goal-2027/','sales','This year, your 2027 target, the increase needed and top-producer benchmarks.',['Tool'],'goals targets plan 2027 benchmark'],
+['2027 Goal Setting','../goal-2027/','start','This year, your 2027 target, the increase needed and top-producer benchmarks.',['Tool'],'goals targets plan 2027 benchmark'],
 ['LinkedIn Content Studio','../linkedin-studio/','client','Ready-to-post, sourced LinkedIn posts and branded images: market news, hiring posts, capability and candidate spotlights.',['Tool'],'linkedin posts content social images hiring candidate spotlight capability market news templates','q'],
 ['Candidate Matrix (password)','../candidate-matrix/','daily','VT Northeast local candidate matrix: 685 candidates, radius search, short ROI bios, submitted status. Password protected, internal use only.',['Tool'],'candidate matrix bios local talent radius search submitted vmc recruiter northeast philly south jersey connecticut','l'],
 ['Northeast Technology Talent Solutions','../technology/capabilities/','client','One page: our Northeast recruiting, how we work and Highspring services. PDF version included.',['Web page','PDF'],'capabilities one page overview talent advisory managed services data ai pitch leave behind pdf','q','technology/capabilities/',[['PDF','../technology/capabilities/Northeast-Technology-Talent-Solutions.pdf']]],
