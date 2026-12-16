@@ -1228,7 +1228,8 @@ body.cmp .tl>div span{white-space:normal!important;font-size:9.5px!important}}
 <div class="svx2"><b>Share your numbers</b><p>Copies a link with everything you entered &mdash; GM, deals, competitor plans, and your goal &mdash; so the other person opens it already filled in.</p><button type="button" class="btn o" id="svs">Copy my numbers link</button></div>
 <div class="svx3"><b>Saved on this device</b><p>Your numbers save automatically in this browser, so they&#8217;re here next time you open the page. Nothing is sent anywhere. <span id="svSaved"></span></p><button type="button" class="lnk" id="svClr">Clear my saved numbers</button></div>
 <div class="svb"><button type="button" class="btn g" id="svp">Print or save as PDF</button><button type="button" class="btn g" id="svd">&darr; Download site</button></div></div></div>
-<script>document.documentElement.className+=" js";(function(){var $=function(i){return document.getElementById(i);};
+<script>try{if(!/[?&]s=/.test(location.search))['vh_calc_state','vh-usegm','vh-comm-myplan','vh-comm-cmp'].forEach(function(k){localStorage.removeItem(k)});}catch(e){}if('scrollRestoration' in history)history.scrollRestoration='manual';window.scrollTo(0,0);
+document.documentElement.className+=" js";(function(){var $=function(i){return document.getElementById(i);};
 function num(v){v=String(v).replace(/[^0-9.\-]/g,"");var n=parseFloat(v);return isNaN(n)?0:n;}
 function usd(n,d){return (n<0?"-":"")+"$"+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:d||0,maximumFractionDigits:d||0});}
 function pct(n){return (Math.round(n*1000)/10)+"%";}
@@ -1246,7 +1247,7 @@ function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp
 /* ===== commission plans (mirrors the workbook) ===== */
 function toTiers(bands){var lo=0;return bands.map(function(b){var t={lo:lo,hi:b[0],r:b[1]};lo=b[0];return t;});}
 function gmForComm(p,target){if(target<=0)return 0;var lo=0,hi=5e7;for(var i=0;i<60;i++){var mid=(lo+hi)/2;if(tiered(mid,p.tiers,p.retro).c>=target)hi=mid;else lo=mid;}return hi;}
-var PSH=1,PSHO=null,GDEF=250000,USEGM=false;try{USEGM=localStorage.getItem("vh-usegm")==="1";}catch(e){}function tiered(g,tiers,retro){if(tiers&&tiers._perm){var pg=g*PSH,cg=g-pg,o=tiered0(pg,tiers,retro);o.c+=cg*tiers._perm;o.pg=pg;o.cg=cg;return o;}return tiered0(g,tiers,retro);} function tiered0(g,tiers,retro){var c=0,rows=[],reach=null;tiers.forEach(function(t){var amt=Math.max(Math.min(g,t.hi)-t.lo,0);rows.push({lo:t.lo,hi:t.hi,r:t.r,amt:amt});if(!retro)c+=amt*t.r;if(g>t.lo&&g<=t.hi)reach=t;});
+var PSH=1,PSHO=null,GDEF=0,USEGM=false;try{USEGM=localStorage.getItem("vh-usegm")==="1";}catch(e){}function tiered(g,tiers,retro){if(tiers&&tiers._perm){var pg=g*PSH,cg=g-pg,o=tiered0(pg,tiers,retro);o.c+=cg*tiers._perm;o.pg=pg;o.cg=cg;return o;}return tiered0(g,tiers,retro);} function tiered0(g,tiers,retro){var c=0,rows=[],reach=null;tiers.forEach(function(t){var amt=Math.max(Math.min(g,t.hi)-t.lo,0);rows.push({lo:t.lo,hi:t.hi,r:t.r,amt:amt});if(!retro)c+=amt*t.r;if(g>t.lo&&g<=t.hi)reach=t;});
  if(retro){if(!reach){tiers.forEach(function(t){if(g>t.hi)reach=t;});}c=reach?g*reach.r:0;}return {c:c,rows:rows,reach:reach};}
 var BASE_PLANS=[
  {k:"cat",n:"Catalyst Commission Plan",col:"#1A8FCF",bands:[[200000,.06],[350000,.16],[600000,.18],[900000,.20],[1200000,.25],[1500000,.30],[Infinity,.35]],bonus:true},
