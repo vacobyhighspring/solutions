@@ -1514,19 +1514,19 @@ $("reset").addEventListener("click",function(){showEx(false);FIELDS.forEach(func
 $("copy").addEventListener("click",function(){if(!PLAN){toast("Fill in steps 1–3 first");return;}var done=function(){toast("Plan copied");};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(PLAN).then(done,function(){fallback();});else fallback();function fallback(){var ta=document.createElement("textarea");ta.value=PLAN;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}catch(e){toast("Couldn’t copy");}ta.remove();}});
 // shared parser: pages = [[{s,x,y}]]  -> {producers:{name:[{t,client,hrs,gm,yours,cr}]}}
 function pdsrParse(pages){
-  var out={},order=[];
+  var out={},order=[],prod=null,miss=0;
   pages.forEach(function(items){
     items=items.filter(function(i){return i.s&&i.s.trim();});
     // group into lines by y
     items.sort(function(a,b){return b.y-a.y||a.x-b.x;});
     var lines=[];items.forEach(function(i){var L=lines.length?lines[lines.length-1]:null;if(L&&Math.abs(L.y-i.y)<2.5)L.it.push(i);else lines.push({y:i.y,it:[i]});});
     lines.forEach(function(L){L.it.sort(function(a,b){return a.x-b.x;});L.txt=L.it.map(function(i){return i.s.trim();}).join(" ").replace(/\s+/g," ").trim();});
-    var cx=null,px=null,prod=null,last=null;
+    var cx=null,px=null,last=null; /* producer carries over page breaks: the PDSR only prints the header once */
     lines.forEach(function(L){
       var t=L.txt,m;
       if((m=t.match(/^Producer:\s*(.+?)(\s{2,}|\s+Regular Hours|$)/))){prod=m[1].replace(/\s+Regular Hours.*$/,"").trim();if(!out[prod]){out[prod]=[];order.push(prod);}last=null;return;}
       L.it.forEach(function(i){var s=i.s.trim();if(s==="Consultant"&&cx==null)cx=i.x;if(s==="Placement"&&px==null)px=i.x;});
-      m=t.match(/^(.*?)\s*(a0T[A-Za-z0-9]{12,18})\s+\S+\s+\S+\s+(TS\d+)\s+([A-Z])\s+(.*?)\s+(\d{1,2}\/\d{1,2}\/\d{4})\s+(\d{1,2}\/\d{1,2}\/\d{4})\s+(\d+(?:\.\d+)?)%\s+(.*)$/);
+      m=t.match(/^(.*?)\s*(a0T[A-Za-z0-9]{12,18})\s+(?:\S+\s+){0,4}?(TS\d+)\s+([A-Z])\s+(.*?)\s+(\d{1,2}\/\d{1,2}\/\d{2,4})\s+(\d{1,2}\/\d{1,2}\/\d{2,4})\s+(\d+(?:\.\d+)?)%\s+(.*)$/);
       if(m&&prod){
         var nums=m[9].replace(/[$,]/g,"").split(/\s+/).map(function(v){return parseFloat(v.replace("%",""));});
         // hours, rate, otHrs, otRate, other, totRev, pay, otPay, fringe, otherCost, totCost, yourGM, markup, gm%
@@ -1534,6 +1534,7 @@ function pdsrParse(pages){
         last={pid:m[2],client:m[1].trim(),type:m[4],t:m[5].trim(),cr:parseFloat(m[8]),hrs:hrs,ot:ot,gm:regGM,yours:nums[11]||0};
         out[prod].push(last);return;
       }
+      if(/a0T[A-Za-z0-9]{12,18}/.test(t)&&/TS\d+/.test(t)){miss++;last=null;return;}
       // continuation line (wrapped client or consultant name)
       if(last&&/^[A-Za-z0-9 ,.'&()\/-]{1,60}$/.test(t)&&t.indexOf(":")<0&&t.length<60){
         L.it.forEach(function(i){var s=i.s.trim();if(cx!=null&&i.x>=cx-15)last.t=(last.t+" "+s).replace(/\s+/g," ");else if(px==null||i.x<px-5)last.client=(last.client+" "+s).replace(/\s+/g," ");});
@@ -1545,7 +1546,7 @@ function pdsrParse(pages){
   // aggregate per producer by placement id
   var res=order.map(function(p){var by={},L=[];out[p].forEach(function(r){var k=r.pid+"|"+r.t;if(!by[k]){by[k]={t:r.t,client:r.client,type:r.type,cr:r.cr,hrs:0,ot:0,gm:0,yours:0};L.push(by[k]);}var a=by[k];a.hrs+=r.hrs;a.ot+=r.ot;a.gm+=r.gm;a.yours+=r.yours;});
     L.forEach(function(a){a.gmhr=a.hrs>0?a.gm/a.hrs:0;a.t=pdsrName(a.t);});return {name:p,rows:L};});
-  return res;
+  res.miss=miss;return res;
 }
 function pdsrName(n){var m=n.match(/^([^,]+),\s*(.+)$/);var f=m?m[2]+" "+m[1]:n;return f.toLowerCase().replace(/(^|[\s'-])([a-z])/g,function(a,b,c){return b+c.toUpperCase();}).replace(/\bIii\b/,"III").replace(/\bIi\b/,"II");}
 
@@ -1553,7 +1554,7 @@ var PDSR=null,PDJS="vendor/";
 function loadPdfJs(){return new Promise(function(ok,no){if(window.pdfjsLib)return ok(window.pdfjsLib);var sc=document.createElement("script");sc.src=PDJS+"pdf.min.js";sc.onload=function(){window.pdfjsLib.GlobalWorkerOptions.workerSrc=PDJS+"pdf.worker.min.js";ok(window.pdfjsLib);};sc.onerror=function(){no(new Error("load"));};document.head.appendChild(sc);});}
 function readPdsr(file){var box=$("impBox");box.hidden=false;box.innerHTML='<div class="note">Reading '+esc(file.name)+'&hellip;</div>';
  file.arrayBuffer().then(function(buf){return loadPdfJs().then(function(lib){return lib.getDocument({data:new Uint8Array(buf)}).promise;});}).then(function(doc){var ps=[];for(var i=1;i<=doc.numPages;i++)ps.push(doc.getPage(i).then(function(pg){return pg.getTextContent();}).then(function(tc){return tc.items.map(function(it){return {s:it.str,x:it.transform[4],y:it.transform[5]};});}));return Promise.all(ps);})
- .then(function(pages){var r=pdsrParse(pages).filter(function(p){return p.rows.length;});if(!r.length){box.innerHTML='<div class="note">We couldn&#8217;t find any consultants in that file. Make sure it&#8217;s the PDSR (Producer Detail Summary Report) PDF.</div>';return;}PDSR=r;var who=$("who").value.trim(),ix=matchProd(r,who);
+ .then(function(pages){var r0=pdsrParse(pages),r=r0.filter(function(p){return p.rows.length;});window.PDSR_MISS=r0.miss||0;if(!r.length){box.innerHTML='<div class="note">We couldn&#8217;t find any consultants in that file. Make sure it&#8217;s the PDSR (Producer Detail Summary Report) PDF.</div>';return;}PDSR=r;var who=$("who").value.trim(),ix=matchProd(r,who);
   if(ix<0){impAsk(who);return;}
   drawImp(ix);})
  .catch(function(){box.innerHTML='<div class="note">We couldn&#8217;t read that PDF. Try downloading the PDSR again, or add your consultants by hand below.</div>';});}
@@ -1574,7 +1575,7 @@ function drawImp(ix){var p=PDSR[ix],box=$("impBox");p.rows.forEach(function(c){i
  '<table><thead><tr><th><input type="checkbox" id="impAll" checked aria-label="Select all"></th><th>Consultant</th><th>Client</th><th style="text-align:right">GM per hour</th><th style="text-align:right">Your % on deal</th><th style="text-align:right">Regular hours this report</th><th style="text-align:right">Hours a week we&#8217;ll use</th></tr></thead><tbody>'+
  p.rows.map(function(c,i){var d=haveName(c.t),ok=c.hrs>0&&!d;return '<tr'+(d?' class="dup"':'')+'><td><input type="checkbox" data-ii="'+i+'"'+(ok?' checked':'')+'></td><td>'+esc(c.t)+(d?' <i>(already in your book)</i>':'')+'</td><td>'+esc(c.client)+'</td><td class="n"><span class="ie">$<input data-ie="gmhr" data-ii="'+i+'" inputmode="decimal" value="'+(Math.round(c.gmhr*100)/100)+'" aria-label="GM per hour"></span></td><td class="n"><span class="ie"><input data-ie="cr" data-ii="'+i+'" inputmode="decimal" value="'+c.cr+'" aria-label="Your % on deal">%</span></td><td class="n">'+one(c.hrs)+(c.ot>0?' <i>(+'+one(c.ot)+' OT)</i>':'')+'</td><td class="n"><span class="ie"><input data-ie="hw" data-ii="'+i+'" inputmode="decimal" value="'+c.hw+'" aria-label="Hours a week">'+(c.hrs>0&&c.hrs<35?' <i>PT</i>':'')+'</span></td></tr>';}).join("")+'</tbody></table>'+
  '<p class="note">GM per hour is the whole deal at regular hours (bill rate minus pay rate and costs) &mdash; overtime is left out of projections. Anyone under 35 regular hours is kept at their actual hours (part-time); everyone else is set to 40. Your % on the deal is applied on top. <b>You can change GM per hour, your % and hours a week before you add them.</b> Consultants with no hours on this report start unchecked.</p>'+
- '<div class="if"><span>End dates stay blank (all year) &mdash; set each one after you add them.</span><span><button type="button" class="btn o" id="impX">Cancel</button> <button type="button" class="btn" id="impGo">Add to my book</button></span></div>';}
+ (window.PDSR_MISS?'<p class="note"><b>'+window.PDSR_MISS+' line'+(window.PDSR_MISS===1?'':'s')+' on the report couldn&#8217;t be read.</b> Add any missing consultants by hand below.</p>':'')+'<div class="if"><span>End dates stay blank (all year) &mdash; set each one after you add them.</span><span><button type="button" class="btn o" id="impX">Cancel</button> <button type="button" class="btn" id="impGo">Add to my book</button></span></div>';}
 $("impBtn").addEventListener("click",function(){$("impIn").click();});
 $("impIn").addEventListener("change",function(){var f=this.files[0];if(f)readPdsr(f);this.value="";});
 (function(){var z=$("impZone");["dragenter","dragover"].forEach(function(ev){z.addEventListener(ev,function(e){e.preventDefault();z.classList.add("drag");});});["dragleave","drop"].forEach(function(ev){z.addEventListener(ev,function(e){e.preventDefault();z.classList.remove("drag");});});z.addEventListener("drop",function(e){var f=e.dataTransfer.files[0];if(f)readPdsr(f);});})();
